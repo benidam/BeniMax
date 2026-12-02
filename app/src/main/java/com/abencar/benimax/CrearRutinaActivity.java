@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
@@ -97,7 +98,10 @@ public class CrearRutinaActivity extends AppCompatActivity {
                                 .add(rutina)
                                         .addOnSuccessListener(documentReference -> {
                                             //si sale bien avisamos y limpiamos la lista para poder añadir una nueva lista a posteriori
-                                            Toast.makeText(CrearRutinaActivity.this, "Rutina guardada en tu perfil!",Toast.LENGTH_SHORT).show();
+                                            Snackbar.make(contenedorEjercicios, R.string.routine_saved, Snackbar.LENGTH_SHORT)
+                                                    .setBackgroundTint(getColor(R.color.emerald))
+                                                    .setTextColor(getColor(R.color.canvas))
+                                                    .show();
 
                                             listaEjSeleccionados.clear();
                                             contenedorEjercicios.removeAllViews();
@@ -135,10 +139,9 @@ public class CrearRutinaActivity extends AppCompatActivity {
                 String ejercicioSeleccionado = listaEjercicios.get(which);
                 listaEjSeleccionados.add(ejercicioSeleccionado);
 
-                TextView nuevoTextoEjercicio = new TextView(CrearRutinaActivity.this);
-                nuevoTextoEjercicio.setText("• " + ejercicioSeleccionado);
-                nuevoTextoEjercicio.setTextSize(18);
-                nuevoTextoEjercicio.setPadding(0, 16, 0, 16);
+                TextView nuevoTextoEjercicio = (TextView) getLayoutInflater().inflate(
+                        R.layout.item_ejercicio, contenedorEjercicios, false);
+                nuevoTextoEjercicio.setText(ejercicioSeleccionado);
                 contenedorEjercicios.addView(nuevoTextoEjercicio);
             }
         });

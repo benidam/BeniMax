@@ -47,16 +47,9 @@ public class MisRutinasActivity extends AppCompatActivity {
                             ArrayList<String> ejercicios = (ArrayList<String>) documento.get("ejercicios");
 
                             // 3. Fabricamos un botón nuevo para esta rutina
-                            Button btnRutina = new Button(MisRutinasActivity.this);
+                            Button btnRutina = (Button) getLayoutInflater().inflate(
+                                    R.layout.item_rutina, contenedorRutinas, false);
                             btnRutina.setText(nombreRutina);
-                            btnRutina.setTextSize(18);
-                            // Un poco de margen para que no estén pegados
-                            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                                    LinearLayout.LayoutParams.MATCH_PARENT,
-                                    LinearLayout.LayoutParams.WRAP_CONTENT
-                            );
-                            params.setMargins(0, 0, 0, 16);
-                            btnRutina.setLayoutParams(params);
 
                             // 4. El puente: ¿Qué pasa al pulsar el botón?
                             btnRutina.setOnClickListener(v -> {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatButton
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/Outline"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_routine"
+    android:minHeight="72dp"
+    android:gravity="start|center_vertical"
+    android:padding="18dp"
+    android:textSize="19sp"
+    android:drawableEnd="@drawable/ic_arrow"
+    android:drawablePadding="12dp" />

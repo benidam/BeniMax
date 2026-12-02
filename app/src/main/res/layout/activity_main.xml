@@ -1,40 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="32dp"
-    android:gravity="center"
-    tools:context=".MainActivity">
-
-    <!-- El Título / Logo de BeniMax -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BeniMax"
-        android:textSize="56sp"
-        android:textStyle="bold"
-        android:textColor="#2196F3"
-        android:layout_marginBottom="64dp" />
-
-
-    <Button
-        android:id="@+id/btnCrearRutina"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:background="@color/canvas">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Crear Rutina"
-        android:textSize="18sp"
-        android:padding="16dp"
-        android:layout_marginBottom="24dp" />
-
-
-    <Button
-        android:id="@+id/btnComenzarEntreno"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Comenzar Entreno"
-        android:textSize="18sp"
-        android:padding="16dp" />
-
-</LinearLayout>
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:focusableInTouchMode="true">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Brand"
+            android:text="@string/brand"
+            android:layout_marginTop="16dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/ScreenTitle"
+            android:text="@string/home"
+            android:layout_marginTop="24dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            style="@style/Panel"
+            android:layout_marginTop="16dp">
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_fire"
+                android:importantForAccessibility="no" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/BodyText"
+                android:text="@string/start_desc"
+                android:layout_marginTop="12dp" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Action"
+                android:id="@+id/btnComenzarEntreno"
+                android:text="@string/start"
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            style="@style/Panel"
+            android:layout_marginTop="16dp">
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_barbell"
+                android:importantForAccessibility="no" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/BodyText"
+                android:text="@string/create_desc"
+                android:layout_marginTop="12dp" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Outline"
+                android:id="@+id/btnCrearRutina"
+                android:text="@string/create"
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

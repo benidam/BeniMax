@@ -1,3 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BeniMax</string>
+    <string name="brand">BENIMAX</string>
+    <string name="login">Accede a tu cuenta</string>
+    <string name="email">Correo electrónico</string>
+    <string name="email_hint">nombre@ejemplo.es</string>
+    <string name="password">Contraseña</string>
+    <string name="password_hint">Tu contraseña</string>
+    <string name="enter">Entrar</string>
+    <string name="register">Crear cuenta</string>
+    <string name="home">Tu entrenamiento</string>
+    <string name="start">Comenzar entrenamiento</string>
+    <string name="start_desc">Elige una rutina y registra tus series.</string>
+    <string name="create">Crear nueva rutina</string>
+    <string name="create_desc">Combina ejercicios del catálogo.</string>
+    <string name="routines">Mis rutinas</string>
+    <string name="routines_desc">Elige la rutina que vas a entrenar hoy.</string>
+    <string name="routine_label">NOMBRE DE LA RUTINA</string>
+    <string name="routine_hint">Ej. Torso y espalda</string>
+    <string name="exercises">Ejercicios</string>
+    <string name="add">Añadir ejercicio</string>
+    <string name="save">Guardar rutina</string>
+    <string name="active">EJERCICIO ACTUAL</string>
+    <string name="fallback">Ejercicio</string>
+    <string name="rest">DESCANSO</string>
+    <string name="more">+30 s</string>
+    <string name="timer">00:00</string>
+    <string name="series">Registro de serie</string>
+    <string name="weight">PESO (KG)</string>
+    <string name="reps">REPS</string>
+    <string name="rir">RIR</string>
+    <string name="dash">—</string>
+    <string name="save_set">Guardar serie y descansar</string>
+    <string name="next">Siguiente ejercicio</string>
+    <string name="routine_saved">Rutina guardada en tu perfil</string>
 </resources>

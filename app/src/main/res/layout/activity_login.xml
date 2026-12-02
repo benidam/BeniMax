@@ -1,67 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="32dp"
-    android:gravity="center">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BeniMax"
-        android:textColor="#2196F3"
-        android:textSize="56sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp" />
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Iniciar Sesión"
-        android:textColor="#2196F3"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="48dp" />
-
-    <EditText
-        android:id="@+id/etCorreo"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:background="@color/canvas">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Correo electrónico"
-        android:inputType="textEmailAddress"
-        android:textSize="20sp"
-        android:padding="16dp"
-        android:layout_marginBottom="16dp" />
-
-    <EditText
-        android:id="@+id/etContra"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Contraseña"
-        android:inputType="textPassword"
-        android:textSize="20sp"
-        android:padding="16dp"
-        android:layout_marginBottom="32dp" />
-
-    <Button
-        android:id="@+id/btnValidarlog"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="#4CAF50"
-        android:padding="16dp"
-        android:text="Entrar"
-        android:textSize="18sp"
-        android:layout_marginBottom="16dp"/>
-
-    <Button
-        android:id="@+id/btnRegistrarse"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="#FF9800"
-        android:padding="16dp"
-        android:text="Registrarse"
-        android:textSize="18sp" />
-
-</LinearLayout>
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:focusableInTouchMode="true">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Brand"
+            android:text="@string/brand"
+            android:layout_marginTop="16dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            style="@style/Panel"
+            android:layout_marginTop="24dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/PanelTitle"
+                android:text="@string/login"
+                android:id="@+id/textView" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Label"
+                android:text="@string/email"
+                android:labelFor="@id/etCorreo"
+                android:layout_marginTop="24dp" />
+            <androidx.appcompat.widget.AppCompatEditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/etCorreo"
+                style="@style/Input"
+                android:hint="@string/email_hint"
+                android:inputType="textEmailAddress"
+                android:layout_marginTop="6dp"
+                android:autofillHints="emailAddress" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Label"
+                android:text="@string/password"
+                android:labelFor="@id/etContra"
+                android:layout_marginTop="16dp" />
+            <androidx.appcompat.widget.AppCompatEditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/etContra"
+                style="@style/Input"
+                android:hint="@string/password_hint"
+                android:inputType="textPassword"
+                android:layout_marginTop="6dp"
+                android:autofillHints="password" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Action"
+                android:id="@+id/btnValidarlog"
+                android:text="@string/enter"
+                android:layout_marginTop="24dp" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Outline"
+                android:id="@+id/btnRegistrarse"
+                android:text="@string/register"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

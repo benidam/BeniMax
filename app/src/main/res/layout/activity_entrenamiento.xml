@@ -1,98 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
-
-    <TextView
-        android:id="@+id/tvEjercicioActual"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Press Banca Inclinado"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="#2196F3"
-        android:textAlignment="center"
-        android:layout_marginTop="32dp"
-        android:layout_marginBottom="32dp" />
-
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:background="@color/canvas">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="3"
-        android:layout_marginBottom="32dp">
-
-        <EditText
-            android:id="@+id/etPeso"
-            android:layout_width="0dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:focusableInTouchMode="true">
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="Kg"
-            android:inputType="numberDecimal"
-            android:textAlignment="center"
-            android:textSize="20sp"/>
-
-        <EditText
-            android:id="@+id/etReps"
-            android:layout_width="0dp"
+            android:orientation="vertical"
+            style="@style/Panel"
+            android:layout_marginTop="0dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Label"
+                android:text="@string/active"
+                android:drawableStart="@drawable/ic_barbell"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/ScreenTitle"
+                android:text="@string/fallback"
+                android:id="@+id/tvEjercicioActual"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="Reps"
-            android:inputType="number"
-            android:textAlignment="center"
-            android:textSize="20sp"/>
-
-        <EditText
-            android:id="@+id/etRir"
-            android:layout_width="0dp"
+            android:orientation="vertical"
+            style="@style/Panel"
+            android:layout_marginTop="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Label"
+                android:text="@string/rest"
+                android:drawableStart="@drawable/ic_clock"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/ScreenTitle"
+                android:text="@string/timer"
+                android:id="@+id/tvTemporizador"
+                android:fontFamily="monospace"
+                android:textSize="48sp"
+                android:textColor="@color/emerald"
+                android:gravity="center"
+                android:layout_marginTop="4dp" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/Outline"
+                android:id="@+id/btnMasTiempo"
+                android:text="@string/more"
+                android:minWidth="88dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="RIR"
-            android:inputType="number"
-            android:textAlignment="center"
-            android:textSize="20sp"/>
+            android:orientation="vertical"
+            style="@style/Panel"
+            android:layout_marginTop="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/PanelTitle"
+                android:text="@string/series" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                android:layout_marginTop="16dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="0dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Label"
+                        android:text="@string/weight"
+                        android:labelFor="@id/etPeso" />
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/etPeso"
+                        style="@style/Input"
+                        android:hint="@string/dash"
+                        android:inputType="numberDecimal"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:padding="4dp"
+                        android:textSize="24sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Label"
+                        android:text="@string/reps"
+                        android:labelFor="@id/etReps" />
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/etReps"
+                        style="@style/Input"
+                        android:hint="@string/dash"
+                        android:inputType="number"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:padding="4dp"
+                        android:textSize="24sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Label"
+                        android:text="@string/rir"
+                        android:labelFor="@id/etRir" />
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/etRir"
+                        style="@style/Input"
+                        android:hint="@string/dash"
+                        android:inputType="number"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:padding="4dp"
+                        android:textSize="24sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Action"
+            android:id="@+id/btnGuardarSerie"
+            android:text="@string/save_set"
+            android:layout_marginTop="20dp" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Outline"
+            android:id="@+id/btnSiguienteEjercicio"
+            android:text="@string/next"
+            android:layout_marginTop="10dp" />
     </LinearLayout>
-
-
-    <TextView
-        android:id="@+id/tvTemporizador"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="02:00"
-        android:textSize="56sp"
-        android:textStyle="bold"
-        android:textColor="#FF9800"
-        android:textAlignment="center"
-        android:layout_marginBottom="24dp"
-        android:visibility="gone" />
-
-
-
-    <Button
-        android:id="@+id/btnGuardarSerie"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Guardar Serie y Descansar"
-        android:textSize="18sp"
-        android:padding="16dp"
-        android:backgroundTint="#4CAF50" />
-
-    <Button
-        android:id="@+id/btnMasTiempo"
-        android:text="+ 30s"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="18sp"
-        android:layout_marginBottom="16dp" />
-
-    <Button
-        android:id="@+id/btnSiguienteEjercicio"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Siguiente Ejercicio"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="#FF9800" />
-
-</LinearLayout>
+</ScrollView>
