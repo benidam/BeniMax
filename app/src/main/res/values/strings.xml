@@ -34,4 +34,14 @@
     <string name="save_set">Guardar serie y descansar</string>
     <string name="next">Siguiente ejercicio</string>
     <string name="routine_saved">Rutina guardada en tu perfil</string>
+    <string name="catalogo_cargando">Cargando ejercicios…</string>
+    <string name="catalogo_seleccionar">Selecciona un ejercicio</string>
+    <string name="catalogo_vacio">El catálogo todavía no contiene ejercicios.</string>
+    <string name="catalogo_formato">Los ejercicios recibidos carecen de un nombre válido.</string>
+    <string name="catalogo_reintentar">Volver a cargar el catálogo</string>
+    <string name="catalogo_sin_conexion">No se ha podido obtener el catálogo del servidor. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="catalogo_cache">Mostrando los ejercicios guardados en este dispositivo.</string>
+    <string name="catalogo_permiso">Firestore ha denegado la lectura del catálogo.</string>
+    <string name="catalogo_error">No se ha podido cargar el catálogo. Vuelve a intentarlo.</string>
+    <string name="catalogo_sesion">Inicia sesión para acceder al catálogo.</string>
 </resources>

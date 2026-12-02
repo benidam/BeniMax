@@ -1,6 +1,7 @@
 package com.abencar.benimax;
 
-import android.content.DialogInterface;
+import android.content.Intent;
+import android.util.Log;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -15,7 +16,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,7 +26,9 @@ import java.util.Map;
 
 public class CrearRutinaActivity extends AppCompatActivity {
 
-    ArrayList<String> listaEjercicios = new ArrayList<>();
+    private static final String TAG = "CatalogoEjercicios";
+    private Button btnAnadirEjercicio;
+    private TextView estadoCatalogo;
 
     ArrayList<String> listaEjSeleccionados = new ArrayList<>();
 
@@ -44,29 +49,100 @@ public class CrearRutinaActivity extends AppCompatActivity {
         contenedorEjercicios = findViewById(R.id.contenedorEjercicios);
         db =  FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
+        if (mAuth.getCurrentUser() == null) {
+            Toast.makeText(this, R.string.catalogo_sesion, Toast.LENGTH_LONG).show();
+            startActivity(new Intent(this, LoginActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            finish();
+            return;
+        }
         userID = mAuth.getCurrentUser().getUid();
 
         etNombreRutina = findViewById(R.id.etNombreRutina);
 
-        configurarBotonAnadir();
+        btnAnadirEjercicio = findViewById(R.id.btnAnadirEjercicio);
+        estadoCatalogo = findViewById(R.id.estadoCatalogo);
         configurarBotonGuardar();
+        cargarCatalogo();
+    }
 
+    private void cargarCatalogo() {
+        btnAnadirEjercicio.setEnabled(false);
+        btnAnadirEjercicio.setText(R.string.add);
+        estadoCatalogo.setText(R.string.catalogo_cargando);
+        estadoCatalogo.setVisibility(View.VISIBLE);
 
-        db.collection("catalogo_ejercicios")
-                .get()
-                .addOnCompleteListener(task -> {
-                    if(task.isSuccessful()){
+        db.collection("catalogo_ejercicios").get().addOnCompleteListener(task -> {
+            if (isFinishing() || isDestroyed()) return;
 
-                        for(QueryDocumentSnapshot documentos : task.getResult()){
-                            String nombreEjercicio = documentos.getString("nombre");
-                            listaEjercicios.add(nombreEjercicio);
-                        }
-
-                    }else {
-                        Toast.makeText(CrearRutinaActivity.this,"Error al cargar el catálogo", Toast.LENGTH_SHORT).show();
+            if (!task.isSuccessful()) {
+                Exception error = task.getException();
+                int mensaje = R.string.catalogo_error;
+                if (error instanceof FirebaseFirestoreException) {
+                    FirebaseFirestoreException.Code codigo = ((FirebaseFirestoreException) error).getCode();
+                    Log.w(TAG, "Lectura de catalogo_ejercicios: " + codigo, error);
+                    switch (codigo) {
+                        case PERMISSION_DENIED:
+                            mensaje = R.string.catalogo_permiso;
+                            break;
+                        case UNAUTHENTICATED:
+                            mensaje = R.string.catalogo_sesion;
+                            break;
+                        case UNAVAILABLE:
+                        case DEADLINE_EXCEEDED:
+                            mensaje = R.string.catalogo_sin_conexion;
+                            break;
+                        default:
+                            break;
                     }
-                });
+                } else {
+                    Log.w(TAG, "Error al leer catalogo_ejercicios", error);
+                }
+                permitirReintento(mensaje);
+                return;
+            }
 
+            QuerySnapshot resultado = task.getResult();
+            String[] nombres = leerNombres(resultado);
+            boolean desdeCache = resultado.getMetadata().isFromCache();
+            if (nombres.length == 0) {
+                int mensaje = R.string.catalogo_formato;
+                if (resultado.isEmpty()) {
+                    mensaje = desdeCache ? R.string.catalogo_sin_conexion : R.string.catalogo_vacio;
+                }
+                permitirReintento(mensaje);
+                return;
+            }
+
+            if (desdeCache) {
+                estadoCatalogo.setText(R.string.catalogo_cache);
+            } else {
+                estadoCatalogo.setVisibility(View.GONE);
+            }
+            btnAnadirEjercicio.setOnClickListener(v -> mostrarDialogoEjercicios(nombres));
+            btnAnadirEjercicio.setEnabled(true);
+        });
+    }
+
+    private String[] leerNombres(QuerySnapshot resultado) {
+        ArrayList<String> nombres = new ArrayList<>();
+        for (QueryDocumentSnapshot documento : resultado) {
+            Object nombre = documento.get("nombre");
+            if (nombre instanceof String && !((String) nombre).trim().isEmpty()) {
+                nombres.add((String) nombre);
+            }
+        }
+        if (nombres.size() != resultado.size()) {
+            Log.w(TAG, "Documentos sin nombre de ejercicio válido: " + (resultado.size() - nombres.size()));
+        }
+        return nombres.toArray(new String[0]);
+    }
+
+    private void permitirReintento(int mensaje) {
+        estadoCatalogo.setText(mensaje);
+        btnAnadirEjercicio.setText(R.string.catalogo_reintentar);
+        btnAnadirEjercicio.setOnClickListener(v -> cargarCatalogo());
+        btnAnadirEjercicio.setEnabled(true);
     }
 
     private void configurarBotonGuardar() {
@@ -115,39 +191,17 @@ public class CrearRutinaActivity extends AppCompatActivity {
         });
     }
 
-    private void configurarBotonAnadir() {
-        Button btnAnadirEjercicio = findViewById(R.id.btnAnadirEjercicio);
-        btnAnadirEjercicio.setOnClickListener(new View.OnClickListener(){
-            @Override
-            public void onClick(View v) {
-                mostrarDialogoEjercicios();
-            }
-        });
+    private void mostrarDialogoEjercicios(String[] nombres) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.catalogo_seleccionar)
+                .setItems(nombres, (dialog, which) -> {
+                    String ejercicioSeleccionado = nombres[which];
+                    listaEjSeleccionados.add(ejercicioSeleccionado);
+                    TextView fila = (TextView) getLayoutInflater().inflate(
+                            R.layout.item_ejercicio, contenedorEjercicios, false);
+                    fila.setText(ejercicioSeleccionado);
+                    contenedorEjercicios.addView(fila);
+                })
+                .show();
     }
-
-    private void mostrarDialogoEjercicios() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Selecciona un ejercicio");
-
-        //converti el arrayl a array normal para sacarlo por pantalla
-
-        String[] arrayDialogo = listaEjercicios.toArray(new String[0]);
-
-        builder.setItems(arrayDialogo, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                String ejercicioSeleccionado = listaEjercicios.get(which);
-                listaEjSeleccionados.add(ejercicioSeleccionado);
-
-                TextView nuevoTextoEjercicio = (TextView) getLayoutInflater().inflate(
-                        R.layout.item_ejercicio, contenedorEjercicios, false);
-                nuevoTextoEjercicio.setText(ejercicioSeleccionado);
-                contenedorEjercicios.addView(nuevoTextoEjercicio);
-            }
-        });
-
-        builder.show();
-    }
-
 }
-
