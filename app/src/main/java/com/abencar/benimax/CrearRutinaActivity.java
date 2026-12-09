@@ -26,9 +26,11 @@ import java.util.Map;
 
 public class CrearRutinaActivity extends AppCompatActivity {
 
+    static final String EXTRA_ABRIR_CATALOGO = "com.abencar.benimax.ABRIR_CATALOGO";
     private static final String TAG = "CatalogoEjercicios";
     private Button btnAnadirEjercicio;
     private TextView estadoCatalogo;
+    private boolean abrirCatalogoAlCargar;
 
     ArrayList<String> listaEjSeleccionados = new ArrayList<>();
 
@@ -62,6 +64,12 @@ public class CrearRutinaActivity extends AppCompatActivity {
 
         btnAnadirEjercicio = findViewById(R.id.btnAnadirEjercicio);
         estadoCatalogo = findViewById(R.id.estadoCatalogo);
+        // El acceso Biblioteca espera a que la consulta habitual haya entregado los nombres.
+        if (savedInstanceState == null) {
+            abrirCatalogoAlCargar = getIntent().getBooleanExtra(EXTRA_ABRIR_CATALOGO, false);
+        } else {
+            abrirCatalogoAlCargar = savedInstanceState.getBoolean(EXTRA_ABRIR_CATALOGO);
+        }
         configurarBotonGuardar();
         cargarCatalogo();
     }
@@ -121,6 +129,9 @@ public class CrearRutinaActivity extends AppCompatActivity {
             }
             btnAnadirEjercicio.setOnClickListener(v -> mostrarDialogoEjercicios(nombres));
             btnAnadirEjercicio.setEnabled(true);
+            if (abrirCatalogoAlCargar) {
+                mostrarDialogoEjercicios(nombres);
+            }
         });
     }
 
@@ -192,16 +203,27 @@ public class CrearRutinaActivity extends AppCompatActivity {
     }
 
     private void mostrarDialogoEjercicios(String[] nombres) {
-        new AlertDialog.Builder(this)
+        AlertDialog.Builder selector = new AlertDialog.Builder(this)
                 .setTitle(R.string.catalogo_seleccionar)
                 .setItems(nombres, (dialog, which) -> {
+                    abrirCatalogoAlCargar = false;
                     String ejercicioSeleccionado = nombres[which];
                     listaEjSeleccionados.add(ejercicioSeleccionado);
                     TextView fila = (TextView) getLayoutInflater().inflate(
                             R.layout.item_ejercicio, contenedorEjercicios, false);
                     fila.setText(ejercicioSeleccionado);
                     contenedorEjercicios.addView(fila);
-                })
-                .show();
+                });
+        if (abrirCatalogoAlCargar) {
+            // Si solo venías a consultar la biblioteca, Atrás vuelve al Dashboard.
+            selector.setOnCancelListener(dialog -> finish());
+        }
+        selector.show();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle estado) {
+        super.onSaveInstanceState(estado);
+        estado.putBoolean(EXTRA_ABRIR_CATALOGO, abrirCatalogoAlCargar);
     }
 }

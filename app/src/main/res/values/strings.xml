@@ -44,4 +44,17 @@
     <string name="catalogo_permiso">Firestore ha denegado la lectura del catálogo.</string>
     <string name="catalogo_error">No se ha podido cargar el catálogo. Vuelve a intentarlo.</string>
     <string name="catalogo_sesion">Inicia sesión para acceder al catálogo.</string>
+    <string name="dashboard_saludo">¡Hola!</string>
+    <string name="dashboard_saludo_nombre">¡Hola, %1$s!</string>
+    <string name="dashboard_elegir_rutina">Elegir rutina</string>
+    <string name="dashboard_accesos">Accesos rápidos</string>
+    <string name="dashboard_crear">Crear rutina</string>
+    <string name="dashboard_biblioteca">Biblioteca de ejercicios</string>
+    <string name="dashboard_entrenar">Entrenar</string>
+    <string name="dashboard_resumen">Resumen de actividad</string>
+    <string name="dashboard_entrenamientos">Entrenamientos registrados</string>
+    <string name="dashboard_semana">Actividad semanal</string>
+    <string name="dashboard_ultimo">Último entrenamiento</string>
+    <string name="dashboard_sin_datos">Sin datos</string>
+    <string name="dashboard_sin_historial">Tus series se guardan por rutina. El historial por sesiones aún no está disponible.</string>
 </resources>

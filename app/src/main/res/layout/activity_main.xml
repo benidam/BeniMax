@@ -1,78 +1,245 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true"
-    android:background="@color/canvas">
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp"
-        android:focusableInTouchMode="true">
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            style="@style/Brand"
-            android:text="@string/brand"
-            android:layout_marginTop="16dp" />
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            style="@style/ScreenTitle"
-            android:text="@string/home"
-            android:layout_marginTop="24dp" />
+    android:background="@color/canvas"
+    android:fitsSystemWindows="true">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintWidth_max="680dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            style="@style/Panel"
-            android:layout_marginTop="16dp">
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_fire"
-                android:importantForAccessibility="no" />
+            android:padding="20dp">
+
             <TextView
-                android:layout_width="match_parent"
+                style="@style/Brand"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                style="@style/BodyText"
-                android:text="@string/start_desc"
-                android:layout_marginTop="12dp" />
-            <androidx.appcompat.widget.AppCompatButton
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/Action"
-                android:id="@+id/btnComenzarEntreno"
-                android:text="@string/start"
-                android:layout_marginTop="16dp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            style="@style/Panel"
-            android:layout_marginTop="16dp">
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_barbell"
-                android:importantForAccessibility="no" />
+                android:text="@string/brand"
+                android:textColor="@color/lima"
+                android:textSize="22sp" />
+
             <TextView
+                android:id="@+id/tvSaludo"
+                style="@style/ScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/BodyText"
-                android:text="@string/create_desc"
-                android:layout_marginTop="12dp" />
-            <androidx.appcompat.widget.AppCompatButton
+                android:layout_marginTop="6dp"
+                android:text="@string/dashboard_saludo" />
+
+            <LinearLayout
+                style="@style/Panel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Outline"
-                android:id="@+id/btnCrearRutina"
-                android:text="@string/create"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_entreno_dashboard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PanelTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home" />
+
+                        <TextView
+                            style="@style/BodyText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/start_desc" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="68dp"
+                        android:layout_height="64dp"
+                        android:layout_marginStart="10dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/mancuerna_dashboard" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnComenzarEntreno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:minHeight="54dp"
+                    android:text="@string/dashboard_elegir_rutina"
+                    android:textAllCaps="false"
+                    android:textColor="@color/canvas"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/lima"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_arrow"
+                    app:iconGravity="textEnd"
+                    app:iconTint="@color/canvas" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/PanelTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/dashboard_accesos" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMisRutinas"
+                    style="@style/AccesoDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/routines"
+                    app:icon="@drawable/ic_rutinas" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCrearRutina"
+                    style="@style/AccesoDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/dashboard_crear"
+                    app:icon="@drawable/ic_anadir" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBiblioteca"
+                    style="@style/AccesoDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/dashboard_biblioteca"
+                    app:icon="@drawable/ic_biblioteca" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEntrenar"
+                    style="@style/AccesoDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/dashboard_entrenar"
+                    app:icon="@drawable/ic_barbell" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp">
+
+                <TextView
+                    style="@style/PanelTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_resumen" />
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:shrinkColumns="0"
+                    android:stretchColumns="0">
+                    <TableRow
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical">
+                        <TextView
+                            style="@style/NombreMetricaDashboard"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_entrenamientos" />
+
+                        <TextView
+                            android:id="@+id/tvEntrenamientosRegistrados"
+                            style="@style/BodyText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="@string/dashboard_sin_datos" />
+                    </TableRow>
+
+                    <TableRow
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical">
+                        <TextView
+                            style="@style/NombreMetricaDashboard"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_semana" />
+
+                        <TextView
+                            android:id="@+id/tvActividadSemanal"
+                            style="@style/BodyText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="@string/dashboard_sin_datos" />
+                    </TableRow>
+
+                    <TableRow
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical">
+                        <TextView
+                            style="@style/NombreMetricaDashboard"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_ultimo" />
+
+                        <TextView
+                            android:id="@+id/tvUltimoEntrenamiento"
+                            style="@style/BodyText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="@string/dashboard_sin_datos" />
+                    </TableRow>
+                </TableLayout>
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/dashboard_sin_historial"
+                    android:textSize="14sp" />
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
