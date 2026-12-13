@@ -51,10 +51,23 @@
     <string name="dashboard_crear">Crear rutina</string>
     <string name="dashboard_biblioteca">Biblioteca de ejercicios</string>
     <string name="dashboard_entrenar">Entrenar</string>
-    <string name="dashboard_resumen">Resumen de actividad</string>
-    <string name="dashboard_entrenamientos">Entrenamientos registrados</string>
-    <string name="dashboard_semana">Actividad semanal</string>
-    <string name="dashboard_ultimo">Último entrenamiento</string>
-    <string name="dashboard_sin_datos">Sin datos</string>
-    <string name="dashboard_sin_historial">Tus series se guardan por rutina. El historial por sesiones aún no está disponible.</string>
+    <string name="dashboard_resumen">Tus rutinas</string>
+    <string name="dashboard_ultima_rutina">Última rutina creada · %1$s</string>
+    <string name="rutinas_cargando">Cargando tus rutinas…</string>
+    <string name="rutinas_sincronizando">Sincronizando tus rutinas…</string>
+    <string name="rutinas_sin_conexion">Pendiente de conexión para actualizar tus rutinas.</string>
+    <string name="rutinas_cache">Mostrando las rutinas disponibles en este dispositivo.</string>
+    <string name="rutinas_error">No se han podido cargar tus rutinas.</string>
+    <string name="rutinas_vacio">Aún no tienes rutinas guardadas. Puedes crear la primera desde el inicio.</string>
+    <string name="rutina_sin_nombre">Rutina sin nombre</string>
+    <string name="rutina_creada">Creada el %1$s</string>
+    <string name="rutina_vacia">Esta rutina no tiene ejercicios disponibles.</string>
+    <plurals name="rutinas_guardadas">
+        <item quantity="one">%d rutina guardada</item>
+        <item quantity="other">%d rutinas guardadas</item>
+    </plurals>
+    <plurals name="numero_ejercicios">
+        <item quantity="one">%d ejercicio</item>
+        <item quantity="other">%d ejercicios</item>
+    </plurals>
 </resources>

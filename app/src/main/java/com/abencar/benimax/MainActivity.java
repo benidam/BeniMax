@@ -7,10 +7,18 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.MetadataChanges;
+import com.google.firebase.firestore.QuerySnapshot;
 
 public class MainActivity extends AppCompatActivity {
+
+    private ListenerRegistration escuchaRutinas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +46,73 @@ public class MainActivity extends AppCompatActivity {
         } else {
             saludo.setText(getString(R.string.dashboard_saludo_nombre, nombre.trim()));
         }
+        mostrarResumen(usuario.getUid());
+    }
+
+    private void mostrarResumen(String uid) {
+        TextView total = findViewById(R.id.tvTotalRutinas);
+        TextView ultima = findViewById(R.id.tvUltimaRutina);
+        total.setText(R.string.rutinas_cargando);
+        ultima.setVisibility(View.GONE);
+
+        escuchaRutinas = FirebaseFirestore.getInstance().collection("usuarios").document(uid)
+                .collection("rutinas").addSnapshotListener(MetadataChanges.INCLUDE, (rutinas, error) -> {
+                    ultima.setVisibility(View.GONE);
+                    if (error != null || rutinas == null) {
+                        total.setText(R.string.rutinas_error);
+                        return;
+                    }
+                    // La caché puede contener solo parte de la colección.
+                    if (rutinas.getMetadata().isFromCache()) {
+                        total.setText(R.string.rutinas_sin_conexion);
+                        return;
+                    }
+                    if (rutinas.getMetadata().hasPendingWrites()) {
+                        total.setText(R.string.rutinas_sincronizando);
+                        return;
+                    }
+                    if (rutinas.isEmpty()) {
+                        total.setText(R.string.rutinas_vacio);
+                        return;
+                    }
+                    int cantidad = rutinas.size();
+                    total.setText(getResources().getQuantityString(
+                            R.plurals.rutinas_guardadas, cantidad, cantidad));
+                    String nombre = nombreUltimaRutina(rutinas);
+                    if (nombre != null) {
+                        ultima.setText(getString(R.string.dashboard_ultima_rutina, nombre));
+                        ultima.setVisibility(View.VISIBLE);
+                    }
+                });
+    }
+
+    private String nombreUltimaRutina(QuerySnapshot rutinas) {
+        Timestamp fechaMasReciente = null;
+        String nombre = null;
+        for (DocumentSnapshot rutina : rutinas) {
+            Object fecha = rutina.get("fecha");
+            // Una rutina antigua sin fecha podría ser la más reciente.
+            if (!(fecha instanceof Timestamp)) return null;
+            Timestamp actual = (Timestamp) fecha;
+            int orden = fechaMasReciente == null ? 1 : actual.compareTo(fechaMasReciente);
+            if (orden > 0) {
+                fechaMasReciente = actual;
+                Object valor = rutina.get("nombre");
+                nombre = valor instanceof String ? ((String) valor).trim() : null;
+            } else if (orden == 0) {
+                nombre = null;
+            }
+        }
+        return nombre == null || nombre.isEmpty() ? null : nombre;
+    }
+
+    @Override
+    protected void onStop() {
+        if (escuchaRutinas != null) {
+            escuchaRutinas.remove();
+            escuchaRutinas = null;
+        }
+        super.onStop();
     }
 
     private void configurarAccesos() {

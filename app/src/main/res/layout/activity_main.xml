@@ -22,21 +22,30 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <TextView
-                style="@style/Brand"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/brand"
-                android:textColor="@color/lima"
-                android:textSize="22sp" />
-
-            <TextView
-                android:id="@+id/tvSaludo"
-                style="@style/ScreenTitle"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/dashboard_saludo" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSaludo"
+                    style="@style/ScreenTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/dashboard_saludo" />
+
+                <ImageView
+                    android:layout_width="96dp"
+                    android:layout_height="62dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_card"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/benimax_logo" />
+            </LinearLayout>
 
             <LinearLayout
                 style="@style/Panel"
@@ -168,77 +177,23 @@
                     android:layout_height="wrap_content"
                     android:text="@string/dashboard_resumen" />
 
-                <TableLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:shrinkColumns="0"
-                    android:stretchColumns="0">
-                    <TableRow
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-                        <TextView
-                            style="@style/NombreMetricaDashboard"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/dashboard_entrenamientos" />
-
-                        <TextView
-                            android:id="@+id/tvEntrenamientosRegistrados"
-                            style="@style/BodyText"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="end"
-                            android:text="@string/dashboard_sin_datos" />
-                    </TableRow>
-
-                    <TableRow
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-                        <TextView
-                            style="@style/NombreMetricaDashboard"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/dashboard_semana" />
-
-                        <TextView
-                            android:id="@+id/tvActividadSemanal"
-                            style="@style/BodyText"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="end"
-                            android:text="@string/dashboard_sin_datos" />
-                    </TableRow>
-
-                    <TableRow
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-                        <TextView
-                            style="@style/NombreMetricaDashboard"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/dashboard_ultimo" />
-
-                        <TextView
-                            android:id="@+id/tvUltimoEntrenamiento"
-                            style="@style/BodyText"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="end"
-                            android:text="@string/dashboard_sin_datos" />
-                    </TableRow>
-                </TableLayout>
-
                 <TextView
+                    android:id="@+id/tvTotalRutinas"
                     style="@style/BodyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/dashboard_sin_historial"
-                    android:textSize="14sp" />
+                    android:layout_marginTop="10dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/rutinas_cargando"
+                    android:textColor="@color/ink" />
+
+                <TextView
+                    android:id="@+id/tvUltimaRutina"
+                    style="@style/BodyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

@@ -2,79 +2,112 @@ package com.abencar.benimax;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
+import android.text.TextUtils;
+import android.text.format.DateFormat;
+import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MisRutinasActivity extends AppCompatActivity {
 
-    private FirebaseFirestore db;
-    private FirebaseAuth mAuth;
-    private String userID;
-
-    // 1. El cajón visual donde meteremos los botones
     private LinearLayout contenedorRutinas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_mis_rutinas); // Asegúrate de que el XML se llame así
-
-        // 2. Enlazamos el cajón
+        setContentView(R.layout.activity_mis_rutinas);
         contenedorRutinas = findViewById(R.id.contenedorRutinas);
+        TextView estado = findViewById(R.id.estadoRutinas);
 
-        db = FirebaseFirestore.getInstance();
-        mAuth = FirebaseAuth.getInstance();
-        userID = mAuth.getCurrentUser().getUid();
+        FirebaseUser usuario = FirebaseAuth.getInstance().getCurrentUser();
+        if (usuario == null) {
+            startActivity(new Intent(this, LoginActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            finish();
+            return;
+        }
 
-        db.collection("usuarios").document(userID).collection("rutinas")
-                .get()
-                .addOnCompleteListener(task -> {
-                    if(task.isSuccessful()){
-
-                        for(QueryDocumentSnapshot documento : task.getResult()){
-                            // Extraemos los datos de la caja
-                            String nombreRutina = documento.getString("nombre");
-                            String idRutina = documento.getId();
-                            ArrayList<String> ejercicios = (ArrayList<String>) documento.get("ejercicios");
-
-                            // 3. Fabricamos un botón nuevo para esta rutina
-                            Button btnRutina = (Button) getLayoutInflater().inflate(
-                                    R.layout.item_rutina, contenedorRutinas, false);
-                            btnRutina.setText(nombreRutina);
-
-                            // 4. El puente: ¿Qué pasa al pulsar el botón?
-                            btnRutina.setOnClickListener(v -> {
-                                if (ejercicios != null && !ejercicios.isEmpty()) {
-                                    Intent intent = new Intent(MisRutinasActivity.this, EntrenamientoActivity.class);
-
-                                    // Le mandamos el ID de la rutina para que sepa dónde guardar las series
-                                    intent.putExtra("CLAVE_ID_RUTINA", idRutina);
-
-                                    // Para arrancar, le mandamos el PRIMER ejercicio de la lista (posición 0)
-                                    intent.putExtra("CLAVE_LISTA_EJ", ejercicios);
-
-                                    startActivity(intent);
-                                } else {
-                                    Toast.makeText(MisRutinasActivity.this, "Esta rutina está vacía", Toast.LENGTH_SHORT).show();
-                                }
-                            });
-
-                            // 5. Inyectamos el botón en la pantalla
-                            contenedorRutinas.addView(btnRutina);
-                        }
-
+        FirebaseFirestore.getInstance().collection("usuarios").document(usuario.getUid())
+                .collection("rutinas").get().addOnCompleteListener(task -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (!task.isSuccessful()) {
+                        estado.setText(R.string.rutinas_error);
+                        return;
+                    }
+                    QuerySnapshot rutinas = task.getResult();
+                    boolean desdeCache = rutinas.getMetadata().isFromCache();
+                    if (rutinas.isEmpty()) {
+                        estado.setText(desdeCache ? R.string.rutinas_sin_conexion : R.string.rutinas_vacio);
+                        return;
+                    }
+                    if (desdeCache) {
+                        estado.setText(R.string.rutinas_cache);
                     } else {
-                        Toast.makeText(MisRutinasActivity.this, "Error al cargar tus rutinas", Toast.LENGTH_SHORT).show();
+                        estado.setVisibility(View.GONE);
+                    }
+                    for (QueryDocumentSnapshot documento : rutinas) {
+                        mostrarRutina(documento);
                     }
                 });
+    }
+
+    private void mostrarRutina(QueryDocumentSnapshot documento) {
+        View tarjeta = getLayoutInflater().inflate(R.layout.item_rutina, contenedorRutinas, false);
+        TextView titulo = tarjeta.findViewById(R.id.nombreRutina);
+        TextView subtitulo = tarjeta.findViewById(R.id.detalleRutina);
+
+        Object nombre = documento.get("nombre");
+        if (nombre instanceof String && !((String) nombre).trim().isEmpty()) {
+            titulo.setText((String) nombre);
+        } else {
+            titulo.setText(R.string.rutina_sin_nombre);
+        }
+
+        ArrayList<String> ejercicios = new ArrayList<>();
+        Object campo = documento.get("ejercicios");
+        if (campo instanceof List<?>) {
+            for (Object valor : (List<?>) campo) {
+                if (valor instanceof String && !((String) valor).trim().isEmpty()) {
+                    ejercicios.add((String) valor);
+                }
+            }
+        }
+        ArrayList<String> detalles = new ArrayList<>();
+        if (campo instanceof List<?> && ejercicios.size() == ((List<?>) campo).size()) {
+            int cantidad = ejercicios.size();
+            detalles.add(getResources().getQuantityString(R.plurals.numero_ejercicios, cantidad, cantidad));
+        }
+        Object fecha = documento.get("fecha");
+        if (fecha instanceof Timestamp) {
+            String dia = DateFormat.getDateFormat(this).format(((Timestamp) fecha).toDate());
+            detalles.add(getString(R.string.rutina_creada, dia));
+        }
+        subtitulo.setText(TextUtils.join(" · ", detalles));
+        subtitulo.setVisibility(detalles.isEmpty() ? View.GONE : View.VISIBLE);
+
+        tarjeta.setOnClickListener(v -> {
+            if (ejercicios.isEmpty()) {
+                Toast.makeText(this, R.string.rutina_vacia, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Intent intent = new Intent(this, EntrenamientoActivity.class);
+            intent.putExtra("CLAVE_ID_RUTINA", documento.getId());
+            intent.putStringArrayListExtra("CLAVE_LISTA_EJ", ejercicios);
+            startActivity(intent);
+        });
+        contenedorRutinas.addView(tarjeta);
     }
 }

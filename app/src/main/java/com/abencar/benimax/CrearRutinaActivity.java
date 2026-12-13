@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.util.Log;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -13,6 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -27,6 +29,7 @@ import java.util.Map;
 public class CrearRutinaActivity extends AppCompatActivity {
 
     static final String EXTRA_ABRIR_CATALOGO = "com.abencar.benimax.ABRIR_CATALOGO";
+    private static final String ESTADO_EJERCICIOS = "ejerciciosSeleccionados";
     private static final String TAG = "CatalogoEjercicios";
     private Button btnAnadirEjercicio;
     private TextView estadoCatalogo;
@@ -69,6 +72,10 @@ public class CrearRutinaActivity extends AppCompatActivity {
             abrirCatalogoAlCargar = getIntent().getBooleanExtra(EXTRA_ABRIR_CATALOGO, false);
         } else {
             abrirCatalogoAlCargar = savedInstanceState.getBoolean(EXTRA_ABRIR_CATALOGO);
+            ArrayList<String> seleccion = savedInstanceState.getStringArrayList(ESTADO_EJERCICIOS);
+            if (seleccion != null) {
+                for (String nombre : seleccion) anadirEjercicio(nombre);
+            }
         }
         configurarBotonGuardar();
         cargarCatalogo();
@@ -203,16 +210,13 @@ public class CrearRutinaActivity extends AppCompatActivity {
     }
 
     private void mostrarDialogoEjercicios(String[] nombres) {
-        AlertDialog.Builder selector = new AlertDialog.Builder(this)
+        ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,
+                R.layout.item_ejercicio, R.id.nombreEjercicio, nombres);
+        AlertDialog.Builder selector = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.catalogo_seleccionar)
-                .setItems(nombres, (dialog, which) -> {
+                .setAdapter(adaptador, (dialog, posicion) -> {
                     abrirCatalogoAlCargar = false;
-                    String ejercicioSeleccionado = nombres[which];
-                    listaEjSeleccionados.add(ejercicioSeleccionado);
-                    TextView fila = (TextView) getLayoutInflater().inflate(
-                            R.layout.item_ejercicio, contenedorEjercicios, false);
-                    fila.setText(ejercicioSeleccionado);
-                    contenedorEjercicios.addView(fila);
+                    anadirEjercicio(nombres[posicion]);
                 });
         if (abrirCatalogoAlCargar) {
             // Si solo venías a consultar la biblioteca, Atrás vuelve al Dashboard.
@@ -221,9 +225,18 @@ public class CrearRutinaActivity extends AppCompatActivity {
         selector.show();
     }
 
+    private void anadirEjercicio(String nombre) {
+        listaEjSeleccionados.add(nombre);
+        View fila = getLayoutInflater().inflate(R.layout.item_ejercicio, contenedorEjercicios, false);
+        TextView titulo = fila.findViewById(R.id.nombreEjercicio);
+        titulo.setText(nombre);
+        contenedorEjercicios.addView(fila);
+    }
+
     @Override
     protected void onSaveInstanceState(Bundle estado) {
         super.onSaveInstanceState(estado);
+        estado.putStringArrayList(ESTADO_EJERCICIOS, new ArrayList<>(listaEjSeleccionados));
         estado.putBoolean(EXTRA_ABRIR_CATALOGO, abrirCatalogoAlCargar);
     }
 }
