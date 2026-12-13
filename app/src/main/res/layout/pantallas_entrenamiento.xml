@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pantallasEntreno"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:fitsSystemWindows="true">
+
+    <include layout="@layout/activity_entrenamiento" />
+
+    <ScrollView
+        android:id="@+id/pantallaResumen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/ScreenTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/resumen_titulo" />
+
+            <TextView
+                android:id="@+id/resumenRutina"
+                style="@style/PanelTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/lima" />
+
+            <TextView
+                android:id="@+id/resumenTotales"
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="6dp"
+                android:padding="16dp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/avisoResumen"
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/PanelTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/resumen_series" />
+
+            <TextView
+                android:id="@+id/resumenEjercicios"
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="6dp"
+                android:padding="16dp"
+                android:textColor="@color/ink" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCerrarEntreno"
+                style="@style/Action"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="@color/lima"
+                android:text="@string/salir_entreno" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnContinuarEntreno"
+                style="@style/Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/continuar_entreno" />
+        </LinearLayout>
+    </ScrollView>
+</ViewFlipper>

@@ -1,0 +1,179 @@
+package com.abencar.benimax;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+// Estado de un entrenamiento abierto. La rutina guardada nunca se modifica.
+final class Entrenamiento implements Serializable {
+    final String uid;
+    final String rutinaId;
+    final String id = UUID.randomUUID().toString();
+    final long inicio;
+    final List<Ejercicio> ejercicios = new ArrayList<>();
+    final Descanso descanso = new Descanso();
+    int indice;
+    Serie pendiente;
+
+    Entrenamiento(String uid, String rutinaId, List<String> nombres, long inicio) {
+        this.uid = uid;
+        this.rutinaId = rutinaId;
+        this.inicio = inicio;
+        // Dos apariciones del mismo ejercicio tienen registros independientes.
+        for (String nombre : nombres) ejercicios.add(new Ejercicio(nombre));
+    }
+
+    static final class Ejercicio implements Serializable {
+        final String nombre;
+        final List<Serie> series = new ArrayList<>();
+        int objetivo = 3;
+        int segundos = 120;
+        String peso = "", reps = "", rir = "";
+        String pesoPrevisto = "", repsPrevistas = "";
+
+        Ejercicio(String nombre) {
+            this.nombre = nombre;
+        }
+
+        boolean completo() {
+            return series.size() >= objetivo;
+        }
+
+        void configurar(int cantidad, String carga, String repeticiones, int descanso) {
+            if (cantidad < 1 || cantidad < series.size() || cantidad > 99
+                    || descanso < 0 || descanso > 3600) throw new IllegalArgumentException();
+            if (!carga.isEmpty()) leerPeso(carga);
+            if (!repeticiones.isEmpty() && Integer.parseInt(repeticiones) <= 0) {
+                throw new IllegalArgumentException();
+            }
+            if (peso.isEmpty() || peso.equals(pesoPrevisto)) peso = carga;
+            if (reps.isEmpty() || reps.equals(repsPrevistas)) reps = repeticiones;
+            objetivo = cantidad;
+            pesoPrevisto = carga;
+            repsPrevistas = repeticiones;
+            segundos = descanso;
+        }
+    }
+
+    static double leerPeso(String valor) {
+        double peso = Double.parseDouble(valor.replace(',', '.'));
+        if (!Double.isFinite(peso) || peso < 0 || peso > 99999) throw new IllegalArgumentException();
+        return peso;
+    }
+
+    static final class Serie implements Serializable {
+        final double peso;
+        final int reps, rir;
+
+        Serie(Ejercicio ejercicio) {
+            peso = leerPeso(ejercicio.peso);
+            reps = Integer.parseInt(ejercicio.reps);
+            rir = Integer.parseInt(ejercicio.rir);
+            if (reps <= 0 || rir < 0) throw new IllegalArgumentException();
+        }
+    }
+
+    Ejercicio actual() {
+        return ejercicios.get(indice);
+    }
+
+    boolean mover(int paso) {
+        int destino = indice + paso;
+        if (pendiente != null || destino < 0 || destino >= ejercicios.size()) return false;
+        indice = destino;
+        return true;
+    }
+
+    // Reintentar una serie siempre apunta al mismo documento, incluso tras un giro.
+    String claveSerie() {
+        return id + "_" + indice + "_" + (actual().series.size() + 1);
+    }
+
+    boolean prepararSerie() {
+        if (pendiente != null || actual().completo()) return false;
+        pendiente = new Serie(actual());
+        return true;
+    }
+
+    void resolver(boolean guardada, long ahora) {
+        if (pendiente == null) return;
+        Ejercicio ejercicio = actual();
+        if (guardada) {
+            ejercicio.series.add(pendiente);
+            ejercicio.reps = ejercicio.repsPrevistas;
+            ejercicio.rir = "";
+            if (!ejercicio.pesoPrevisto.isEmpty()) ejercicio.peso = ejercicio.pesoPrevisto;
+            descanso.iniciar(ejercicio.segundos * 1000L, ahora);
+        }
+        pendiente = null;
+    }
+
+    int totalSeries() {
+        int total = 0;
+        for (Ejercicio e : ejercicios) total += e.objetivo;
+        return total;
+    }
+
+    int realizadas() {
+        int total = 0;
+        for (Ejercicio e : ejercicios) total += e.series.size();
+        return total;
+    }
+
+    int completados() {
+        int total = 0;
+        for (Ejercicio e : ejercicios) if (e.completo()) total++;
+        return total;
+    }
+
+    // Los ejercicios que se saltan siguen pendientes aunque se llegue al último.
+    int ejerciciosPendientes() {
+        return ejercicios.size() - completados();
+    }
+
+    int seriesPendientes() {
+        return totalSeries() - realizadas();
+    }
+
+    double volumen() {
+        double total = 0;
+        for (Ejercicio e : ejercicios) {
+            for (Serie serie : e.series) total += serie.peso * serie.reps;
+        }
+        return total;
+    }
+
+    static final class Descanso implements Serializable {
+        private long fin;
+        private long pausa;
+
+        void iniciar(long duracion, long ahora) {
+            pausa = 0;
+            fin = duracion > 0 ? ahora + duracion : 0;
+        }
+
+        boolean activo() {
+            return fin != 0;
+        }
+
+        long restante(long ahora) {
+            return activo() ? Math.max(0, fin - ahora) : pausa;
+        }
+
+        void pausar(long ahora) {
+            pausa = restante(ahora);
+            fin = 0;
+        }
+
+        void ampliar(long ahora) {
+            if (pausa > 0) pausa += 30000;
+            else iniciar(restante(ahora) + 30000, ahora);
+        }
+
+        void saltar() {
+            pausa = 0;
+            fin = 0;
+        }
+    }
+}

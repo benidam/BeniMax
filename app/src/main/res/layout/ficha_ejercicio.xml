@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fichaEjercicio"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/volverBiblioteca"
+                style="@style/VolverBiblioteca" />
+
+            <TextView
+                style="@style/PanelTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/ficha_titulo" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/imagenFicha"
+            android:layout_width="match_parent"
+            android:layout_height="176dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_card"
+            android:clipToOutline="true"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/nombreFicha"
+            style="@style/ScreenTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/grupoFicha"
+            style="@style/DatoFicha"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/lima" />
+
+        <TextView
+            android:id="@+id/musculosFicha"
+            style="@style/DatoFicha" />
+
+        <TextView
+            android:id="@+id/equipoFicha"
+            style="@style/DatoFicha" />
+
+        <TextView
+            android:id="@+id/ejecucionFicha"
+            style="@style/DatoFicha" />
+
+        <TextView
+            android:id="@+id/sinDescripcion"
+            style="@style/DatoFicha"
+            android:textColor="@color/muted"
+            android:text="@string/ficha_sin_datos" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/videoPropio"
+            style="@style/BotonFicha"
+            android:text="@string/ver_video" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/videoYoutube"
+            style="@style/BotonFicha"
+            android:text="@string/ver_youtube" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/crearConEjercicio"
+            style="@style/Action"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/lima"
+            android:text="@string/iniciar_con_ejercicio" />
+    </LinearLayout>
+</ScrollView>

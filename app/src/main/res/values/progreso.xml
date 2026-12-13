@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mi_progreso">Mi progreso</string>
+    <string name="peso_corporal">Peso corporal</string>
+    <string name="peso_hint">Peso en kg</string>
+    <string name="registrar_peso">Registrar</string>
+    <string name="peso_invalido">Introduce un peso entre 0,001 y 999,999 kg, con hasta tres decimales.</string>
+    <string name="peso_cargando">Consultando tus mediciones…</string>
+    <string name="peso_guardando">Esperando confirmación del registro…</string>
+    <string name="peso_guardado">Peso registrado</string>
+    <string name="peso_sin_permiso">Tu cuenta aún no tiene permiso para acceder al registro de peso.</string>
+    <string name="peso_error_lectura">No se han podido consultar las mediciones. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="peso_error_envio">No se pudo guardar el peso. Puedes volver a intentarlo.</string>
+    <string name="peso_pendiente">Hay un registro pendiente de confirmación. Vuelve a consultar el historial antes de registrar otro peso.</string>
+    <string name="peso_sesion">Inicia sesión para consultar tu progreso.</string>
+    <string name="peso_reintentar">Volver a consultar</string>
+    <string name="peso_vacio">Registra tu primer peso para empezar a ver tu evolución.</string>
+    <string name="peso_ultimo">ÚLTIMO PESO</string>
+    <string name="peso_en_kg">%1$s kg</string>
+    <string name="peso_diferencia">%1$s kg respecto al anterior</string>
+    <string name="peso_sin_cambios">Sin cambios respecto al anterior</string>
+    <string name="peso_falta_otro">Con una segunda medición podrás ver la diferencia y la gráfica.</string>
+    <string name="peso_grafica">Evolución en kg</string>
+    <string name="peso_periodo">Últimas %1$d mediciones</string>
+    <string name="peso_historial">Historial</string>
+    <string name="peso_anteriores">Ver registros anteriores</string>
+</resources>

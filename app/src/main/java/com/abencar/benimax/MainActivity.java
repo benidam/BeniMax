@@ -125,10 +125,9 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnCrearRutina).setOnClickListener(v ->
                 startActivity(new Intent(this, CrearRutinaActivity.class)));
 
-        findViewById(R.id.btnBiblioteca).setOnClickListener(v -> {
-            Intent biblioteca = new Intent(this, CrearRutinaActivity.class);
-            biblioteca.putExtra(CrearRutinaActivity.EXTRA_ABRIR_CATALOGO, true);
-            startActivity(biblioteca);
-        });
+        findViewById(R.id.btnBiblioteca).setOnClickListener(v ->
+                startActivity(new Intent(this, BibliotecaActivity.class)));
+        findViewById(R.id.btnMiProgreso).setOnClickListener(v ->
+                startActivity(new Intent(this, MiProgresoActivity.class)));
     }
 }

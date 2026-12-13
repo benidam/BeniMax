@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ajustes_ejercicio">Configurar ejercicio</string>
+    <string name="cantidad_series">Series previstas (1–99)</string>
+    <string name="reps_previstas">Repeticiones previstas · opcional</string>
+    <string name="carga_prevista">Peso de trabajo en kg · opcional</string>
+    <string name="segundos_descanso">Descanso en segundos (0–3600, 0 lo desactiva)</string>
+    <string name="anterior_ej">Anterior</string>
+    <string name="siguiente_ej">Siguiente</string>
+    <string name="iniciar">Iniciar</string>
+    <string name="pausar">Pausar</string>
+    <string name="reanudar">Reanudar</string>
+    <string name="saltar">Saltar</string>
+    <string name="fin_entreno">Finalizar entrenamiento</string>
+    <string name="aplicar">Aplicar</string>
+    <string name="guardando">Esperando confirmación…</string>
+    <string name="ej_completo">Ejercicio completado</string>
+    <string name="posicion">Ejercicio %1$d de %2$d</string>
+    <string name="serie_actual">Serie %1$d de %2$d</string>
+    <string name="progreso_entreno">Series realizadas %1$d/%2$d\nSeries restantes %3$d · Ejercicios restantes %4$d</string>
+    <string name="serie_detalle">%1$d.  %2$s kg × %3$d · RIR %4$d</string>
+    <string name="fin_descanso">¡Descanso terminado!</string>
+    <string name="error_serie">Revisa el peso, las repeticiones y el RIR. Las repeticiones deben ser mayores que cero.</string>
+    <string name="error_envio">No se pudo guardar la serie. Revisa la conexión y vuelve a intentarlo.</string>
+    <string name="error_config">Revisa los valores. El objetivo debe incluir todas las series ya guardadas.</string>
+    <string name="sin_rutina">Vuelve a elegir una rutina con tu sesión iniciada.</string>
+    <string name="resumen_titulo">Resumen del entrenamiento</string>
+    <string name="resumen_datos">Ejercicios completados  %1$d/%2$d\nSeries realizadas  %3$d/%4$d\nDuración  %5$s</string>
+    <string name="resumen_series">Series por ejercicio</string>
+    <string name="resumen_fila">%1$d. %2$s · %3$d/%4$d</string>
+    <string name="descanso_pausa">Descanso en pausa</string>
+    <string name="descanso_configurado">Descanso previsto · %1$s</string>
+    <string name="descanso_listo">Descanso finalizado</string>
+    <string name="descanso_desactivado">Descanso automático desactivado</string>
+    <string name="solo_guardar">Guardar serie</string>
+    <string name="volumen">\nVolumen de carga  %1$s kg</string>
+    <string name="continuar_entreno">Continuar</string>
+    <string name="salir_entreno">Finalizar</string>
+    <string name="pendiente_salida">Hay una serie pendiente de confirmación. Si sales, podría sincronizarse más tarde. El resumen solo incluye las series confirmadas.</string>
+    <string name="objetivo_reps">%1$s repeticiones</string>
+    <string name="objetivo_peso">%1$s kg</string>
+    <string name="objetivo_plan">Objetivo · %1$s</string>
+    <string name="series_completas">%1$d de %1$d series completadas</string>
+    <string name="confirmacion_desconocida">Se interrumpió el guardado. No se pudo verificar la última serie.</string>
+</resources>

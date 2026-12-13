@@ -1,197 +1,375 @@
 package com.abencar.benimax;
 
-import android.content.Intent;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
+import android.widget.ViewFlipper;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.auth.FirebaseAuth;
+
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import java.util.HashMap;
-import java.util.Map;
-
 public class EntrenamientoActivity extends AppCompatActivity {
-
-    private EditText etPeso, etReps, etRir;
-    private TextView tvEjercicioActual, tvTemporizador;
-    private int numeroSerie = 1;
-    private CountDownTimer temporizadorDescanso;
-
-    private FirebaseFirestore db;
-    private long tiempoRestanteMilisegundos = 0;
-
-    private String nombreEjercicioActual;
-
-    private FirebaseAuth mAuth;
-
-    private String userID;
-
-    private String idRutinaActual;
-
-    private ArrayList<String> listaEjerciciosRutina;
-    private int indiceEjercicioActual = 0;
+    private static final String ESTADO = "entrenamiento";
+    private static final String EN_RESUMEN = "enResumen";
+    private static final int DIRECTO = 0;
+    private static final int RESUMEN = 1;
+    private Entrenamiento sesion;
+    private RegistroSeries registro;
+    private EditText peso, reps, rir;
+    private TextView reloj;
+    private Button guardar, pausa;
+    private CountDownTimer contador;
+    private String nombreRutina;
+    private ViewFlipper pantallas;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_entrenamiento);
-
-        tvEjercicioActual = findViewById(R.id.tvEjercicioActual);
-        tvTemporizador = findViewById(R.id.tvTemporizador);
-        etPeso = findViewById(R.id.etPeso);
-        etReps = findViewById(R.id.etReps);
-        etRir = findViewById(R.id.etRir);
-        Button btnGuardarSerie = findViewById(R.id.btnGuardarSerie);
-        Button btnMasTiempo = findViewById(R.id.btnMasTiempo);
-        Button btnSiguienteEjercicio = findViewById(R.id.btnSiguienteEjercicio);
-        db = FirebaseFirestore.getInstance();
-        mAuth = FirebaseAuth.getInstance();
-        userID = mAuth.getCurrentUser().getUid();
-
-        Intent intenRecibido = this.getIntent();
-        idRutinaActual = intenRecibido.getStringExtra("CLAVE_ID_RUTINA");
-        listaEjerciciosRutina = intenRecibido.getStringArrayListExtra("CLAVE_LISTA_EJ");
-
-            // Comprobamos que la lista ha llegado bien y no está vacía
-        if (listaEjerciciosRutina != null && !listaEjerciciosRutina.isEmpty()) {
-            nombreEjercicioActual = listaEjerciciosRutina.get(indiceEjercicioActual);
-            tvEjercicioActual.setText(nombreEjercicioActual);
+    protected void onCreate(Bundle estado) {
+        super.onCreate(estado);
+        String uid = FirebaseAuth.getInstance().getUid();
+        String id = getIntent().getStringExtra("CLAVE_ID_RUTINA");
+        ArrayList<String> nombres = getIntent().getStringArrayListExtra("CLAVE_LISTA_EJ");
+        if (uid == null || TextUtils.isEmpty(id) || nombres == null || nombres.isEmpty()) {
+            cerrarPorSesion();
+            return;
         }
 
-        btnGuardarSerie.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                guardarSerie();
+        registro = new ViewModelProvider(this).get(RegistroSeries.class);
+        if (registro.entrenamiento == null) {
+            Entrenamiento anterior = estado == null ? null : (Entrenamiento) estado.getSerializable(ESTADO);
+            registro.entrenamiento = anterior == null
+                    ? new Entrenamiento(uid, id, nombres, ahora()) : anterior;
+            // Tras la muerte del proceso ya no hay callback. El reintento conserva el mismo ID.
+            if (anterior != null && anterior.pendiente != null) {
+                anterior.resolver(false, ahora());
+                Toast.makeText(this, R.string.confirmacion_desconocida, Toast.LENGTH_LONG).show();
             }
-        });
+        }
+        sesion = registro.entrenamiento;
+        if (!uid.equals(sesion.uid) || !id.equals(sesion.rutinaId)) {
+            cerrarPorSesion();
+            return;
+        }
 
-        btnMasTiempo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                masTiempo();
-            }
+        setContentView(R.layout.pantallas_entrenamiento);
+        pantallas = findViewById(R.id.pantallasEntreno);
+        nombreRutina = getIntent().getStringExtra("CLAVE_NOMBRE_RUTINA");
+        if (TextUtils.isEmpty(nombreRutina)) nombreRutina = getString(R.string.rutina_sin_nombre);
+        texto(R.id.tvRutina, nombreRutina);
+        peso = findViewById(R.id.etPeso);
+        reps = findViewById(R.id.etReps);
+        rir = findViewById(R.id.etRir);
+        guardar = findViewById(R.id.btnGuardarSerie);
+        reloj = findViewById(R.id.tvTemporizador);
+        pausa = findViewById(R.id.btnPausa);
+        configurarBotones();
+        mostrarEjercicio();
+        if (estado != null && estado.getBoolean(EN_RESUMEN)) resumen();
+        registro.resultado.observe(this, exito -> {
+            if (exito == null) return;
+            registro.resultado.setValue(null);
+            if (pantallas.getDisplayedChild() == RESUMEN) actualizarResumen();
+            if (!exito) Toast.makeText(this, R.string.error_envio, Toast.LENGTH_LONG).show();
+            mostrarEjercicio();
+            actualizarReloj();
         });
+    }
 
-        btnSiguienteEjercicio.setOnClickListener(new View.OnClickListener() {
+    private void cerrarPorSesion() {
+        Toast.makeText(this, R.string.sin_rutina, Toast.LENGTH_SHORT).show();
+        finish();
+    }
+
+    private void configurarBotones() {
+        guardar.setOnClickListener(v -> guardarSerie());
+        findViewById(R.id.btnAnterior).setOnClickListener(v -> mover(-1));
+        findViewById(R.id.btnSiguienteEjercicio).setOnClickListener(v -> mover(1));
+        findViewById(R.id.btnConfigurar).setOnClickListener(v -> configurarEjercicio());
+        findViewById(R.id.btnFinalizar).setOnClickListener(v -> resumen());
+        findViewById(R.id.btnContinuarEntreno).setOnClickListener(v -> continuar());
+        findViewById(R.id.btnCerrarEntreno).setOnClickListener(v -> finish());
+        pausa.setOnClickListener(v -> alternarDescanso());
+        findViewById(R.id.btnMasTiempo).setOnClickListener(v -> {
+            sesion.descanso.ampliar(ahora());
+            actualizarReloj();
+        });
+        findViewById(R.id.btnSaltar).setOnClickListener(v -> {
+            sesion.descanso.saltar();
+            actualizarReloj();
+        });
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
-            public void onClick(View v) {
-                siguienteEjercicio();
+            public void handleOnBackPressed() {
+                if (pantallas.getDisplayedChild() == RESUMEN) continuar();
+                else resumen();
             }
         });
     }
 
-    private void masTiempo() {
-        if (temporizadorDescanso != null) {
-            temporizadorDescanso.cancel();
-        }
-
-        tiempoRestanteMilisegundos = tiempoRestanteMilisegundos + 30000;
-        iniciarDescanso();
+    private void texto(int id, String valor) {
+        TextView vista = findViewById(id);
+        vista.setText(valor);
+        vista.setVisibility(valor.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
+    private void mostrarEjercicio() {
+        Entrenamiento.Ejercicio e = sesion.actual();
+        int total = sesion.ejercicios.size();
+        texto(R.id.tvPosicion, getString(R.string.posicion, sesion.indice + 1, total));
+        texto(R.id.tvEjercicioActual, e.nombre);
+        texto(R.id.tvSerie, e.completo() ? getString(R.string.series_completas, e.objetivo)
+                : getString(R.string.serie_actual, e.series.size() + 1, e.objetivo));
+        mostrarProgreso();
+        mostrarDetalles(e);
 
-    private void guardarSerie () {
-            Map<String,Object> serie = new HashMap<>();
-            String pesoStr = etPeso.getText().toString().replace(",", ".");
-            String repsStr = etReps.getText().toString();
-            String rirStr = etRir.getText().toString();
+        boolean libre = sesion.pendiente == null;
+        boolean editable = libre && !e.completo();
+        peso.setText(e.peso);
+        reps.setText(e.reps);
+        rir.setText(e.rir);
+        peso.setEnabled(editable);
+        reps.setEnabled(editable);
+        rir.setEnabled(editable);
+        guardar.setEnabled(editable);
+        int accion = e.segundos == 0 ? R.string.solo_guardar : R.string.save_set;
+        if (e.completo()) accion = R.string.ej_completo;
+        guardar.setText(libre ? accion : R.string.guardando);
+        findViewById(R.id.btnConfigurar).setEnabled(libre);
+        findViewById(R.id.btnAnterior).setEnabled(libre && sesion.indice > 0);
+        findViewById(R.id.btnSiguienteEjercicio).setEnabled(libre && sesion.indice < total - 1);
+    }
 
-            if (pesoStr.isEmpty() || repsStr.isEmpty() || rirStr.isEmpty()) {
-                Toast.makeText(this, "Rellena todos los datos para guardar la serie", Toast.LENGTH_SHORT).show();
+    private void mostrarProgreso() {
+        int hechas = sesion.realizadas();
+        int total = sesion.totalSeries();
+        ProgressBar barra = findViewById(R.id.progreso);
+        barra.setMax(total);
+        barra.setProgress(hechas);
+        texto(R.id.tvProgreso, getString(R.string.progreso_entreno, hechas, total,
+                sesion.seriesPendientes(), sesion.ejerciciosPendientes()));
+    }
+
+    private void mostrarDetalles(Entrenamiento.Ejercicio e) {
+        ArrayList<String> objetivos = new ArrayList<>();
+        if (!e.pesoPrevisto.isEmpty()) objetivos.add(getString(R.string.objetivo_peso, e.pesoPrevisto));
+        if (!e.repsPrevistas.isEmpty()) objetivos.add(getString(R.string.objetivo_reps, e.repsPrevistas));
+        texto(R.id.tvObjetivo, objetivos.isEmpty() ? "" :
+                getString(R.string.objetivo_plan, TextUtils.join(" · ", objetivos)));
+        ArrayList<String> filas = new ArrayList<>();
+        for (Entrenamiento.Serie serie : e.series) {
+            filas.add(getString(R.string.serie_detalle, filas.size() + 1,
+                    NumberFormat.getInstance().format(serie.peso), serie.reps, serie.rir));
+        }
+        texto(R.id.tvGuardadas, TextUtils.join("\n", filas));
+    }
+
+    private void guardarBorrador() {
+        Entrenamiento.Ejercicio e = sesion.actual();
+        e.peso = peso.getText().toString().trim();
+        e.reps = reps.getText().toString().trim();
+        e.rir = rir.getText().toString().trim();
+    }
+
+    private void mover(int paso) {
+        guardarBorrador();
+        if (sesion.mover(paso)) {
+            mostrarEjercicio();
+            actualizarReloj();
+            findViewById(R.id.pantallaEntreno).scrollTo(0, 0);
+        }
+    }
+
+    private void guardarSerie() {
+        guardarBorrador();
+        try {
+            if (!sesion.prepararSerie()) return;
+        } catch (IllegalArgumentException error) {
+            Toast.makeText(this, R.string.error_serie, Toast.LENGTH_LONG).show();
+            return;
+        }
+        mostrarEjercicio();
+        registro.guardar();
+    }
+
+    private void configurarEjercicio() {
+        guardarBorrador();
+        Entrenamiento.Ejercicio e = sesion.actual();
+        View vista = getLayoutInflater().inflate(R.layout.dialogo_objetivos, null);
+        EditText cantidad = vista.findViewById(R.id.cantidad);
+        EditText carga = vista.findViewById(R.id.carga);
+        EditText previstas = vista.findViewById(R.id.previstas);
+        EditText segundos = vista.findViewById(R.id.segundos);
+        cantidad.setText(String.valueOf(e.objetivo));
+        carga.setText(e.pesoPrevisto);
+        previstas.setText(e.repsPrevistas);
+        segundos.setText(String.valueOf(e.segundos));
+
+        AlertDialog dialogo = new MaterialAlertDialogBuilder(this).setTitle(e.nombre)
+                .setView(vista).setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.aplicar, null).show();
+        dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            try {
+                e.configurar(Integer.parseInt(cantidad.getText().toString()),
+                        carga.getText().toString(), previstas.getText().toString(),
+                        Integer.parseInt(segundos.getText().toString()));
+            } catch (IllegalArgumentException error) {
+                Toast.makeText(this, R.string.error_config, Toast.LENGTH_LONG).show();
                 return;
             }
+            dialogo.dismiss();
+            mostrarEjercicio();
+            actualizarReloj();
+        });
+    }
 
-            String mensaje = "Serie " + numeroSerie + " guardada: " + pesoStr + "kg x " + repsStr + " (RIR " + rirStr + ")";
-            Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
+    private long ahora() {
+        return SystemClock.elapsedRealtime();
+    }
 
-            serie.put("ejercicio", nombreEjercicioActual);
-            serie.put("Serie", numeroSerie);
-            serie.put("peso", Double.parseDouble(pesoStr));
-            serie.put("reps", Integer.parseInt(repsStr));
-            serie.put("rir", Integer.parseInt(rirStr));
-
-            db.collection("usuarios").document(userID).collection("rutinas").document(idRutinaActual).collection("series").add(serie)
-                    .addOnSuccessListener(documentReference -> {
-
-                numeroSerie++;
-                etReps.setText("");
-                etRir.setText("");
-                etReps.requestFocus();
-
-                // Iniciamos el descanso justo después de guardar la serie
-                tiempoRestanteMilisegundos=120000; // VOLVEMOS A RESTABLECER EL CONTADOR A 2 MINS , ANTES DE EMPEZAR UNA SERIE NUEVA
-                iniciarDescanso();
-
-            }).addOnFailureListener(e -> {
-                Toast.makeText(EntrenamientoActivity.this,"Error de conexión: "+ e.getMessage(), Toast.LENGTH_SHORT).show();
-            });
-
-        }
-
-        private void iniciarDescanso () {
-            if (temporizadorDescanso != null) {
-                temporizadorDescanso.cancel();
-            }
-
-            tvTemporizador.setVisibility(View.VISIBLE);
-
-            temporizadorDescanso = new CountDownTimer(tiempoRestanteMilisegundos, 1000) {
-                @Override
-                public void onTick(long millisUntilFinished) {
-
-                    tiempoRestanteMilisegundos = millisUntilFinished;
-
-                    int minutos = (int) (millisUntilFinished / 1000) / 60;
-                    int segundos = (int) (millisUntilFinished / 1000) % 60;
-
-                    String tiempoFormateado = String.format(Locale.getDefault(), "%02d:%02d", minutos, segundos);
-                    tvTemporizador.setText(tiempoFormateado);
-                }
-
-                @Override
-                public void onFinish() {
-                    tvTemporizador.setText("¡A DARLE CAÑA!");
-                    Toast.makeText(EntrenamientoActivity.this, "¡Fin del descanso! Toca faenar.", Toast.LENGTH_LONG).show();
-                }
-            }.start();
-        }
-
-    private void siguienteEjercicio() {
-        indiceEjercicioActual++; // Sumamos 1 para pasar a la siguiente posición
-
-        // Comprobamos si aún quedan ejercicios en la lista
-        if (indiceEjercicioActual < listaEjerciciosRutina.size()) {
-            // Actualizamos el nombre en la variable y en la pantalla
-            nombreEjercicioActual = listaEjerciciosRutina.get(indiceEjercicioActual);
-            tvEjercicioActual.setText(nombreEjercicioActual);
-
-            // Reiniciamos la serie a 1 y limpiamos los campos
-            numeroSerie = 1;
-            etPeso.setText("");
-            etReps.setText("");
-            etRir.setText("");
-
-            Toast.makeText(this, "Pasamos a: " + nombreEjercicioActual, Toast.LENGTH_SHORT).show();
+    private void alternarDescanso() {
+        long instante = ahora();
+        Entrenamiento.Descanso descanso = sesion.descanso;
+        if (descanso.activo()) {
+            descanso.pausar(instante);
         } else {
-            // Ya no hay más ejercicios en el array
-            Toast.makeText(this, "¡Rutina Completada! Eres una bestia.", Toast.LENGTH_LONG).show();
-            finish(); // Cierra la pantalla de entrenamiento y vuelve a Mis Rutinas
+            long tiempo = descanso.restante(instante);
+            descanso.iniciar(tiempo > 0 ? tiempo : sesion.actual().segundos * 1000L, instante);
+        }
+        actualizarReloj();
+    }
+
+    private String formatoTiempo(long segundos) {
+        return String.format(Locale.getDefault(), "%02d:%02d", segundos / 60, segundos % 60);
+    }
+
+    private void actualizarReloj() {
+        if (contador != null) contador.cancel();
+        Entrenamiento.Descanso descanso = sesion.descanso;
+        long restante = descanso.restante(ahora());
+        boolean activo = descanso.activo();
+        int segundos = sesion.actual().segundos;
+        TextView estado = findViewById(R.id.estadoDescanso);
+        if (activo) {
+            estado.setText(R.string.rest);
+            pausa.setText(R.string.pausar);
+        } else if (restante > 0) {
+            estado.setText(R.string.descanso_pausa);
+            pausa.setText(R.string.reanudar);
+        } else {
+            estado.setText(segundos == 0 ? getString(R.string.descanso_desactivado)
+                    : getString(R.string.descanso_configurado, formatoTiempo(segundos)));
+            pausa.setText(R.string.iniciar);
+        }
+        pausa.setEnabled(restante > 0 || segundos > 0);
+        findViewById(R.id.btnSaltar).setEnabled(restante > 0);
+        reloj.setText(formatoTiempo((restante + 999) / 1000));
+        if (!activo) return;
+        contador = new CountDownTimer(restante, 250) {
+            @Override
+            public void onTick(long ms) {
+                reloj.setText(formatoTiempo((ms + 999) / 1000));
+            }
+
+            @Override
+            public void onFinish() {
+                descanso.saltar();
+                actualizarReloj();
+                estado.setText(R.string.descanso_listo);
+                Toast.makeText(EntrenamientoActivity.this, R.string.fin_descanso, Toast.LENGTH_LONG).show();
+                avisar();
+            }
+        };
+        contador.start();
+    }
+
+    private void avisar() {
+        AudioManager audio = getSystemService(AudioManager.class);
+        if (audio == null || audio.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) return;
+        try {
+            ToneGenerator tono = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 65);
+            tono.startTone(ToneGenerator.TONE_PROP_BEEP, 220);
+            new android.os.Handler(getMainLooper()).postDelayed(tono::release, 300);
+        } catch (RuntimeException error) {
+            // El aviso visual sigue disponible si el dispositivo no admite el tono.
+            android.util.Log.w("BeniMax", "No se pudo emitir el aviso", error);
         }
     }
 
-        @Override
-        protected void onDestroy () {
-            super.onDestroy();
-            if (temporizadorDescanso != null) {
-                temporizadorDescanso.cancel();
-            }
+    private void actualizarResumen() {
+        texto(R.id.resumenRutina, nombreRutina);
+        String mensaje = getString(R.string.resumen_datos, sesion.completados(),
+                sesion.ejercicios.size(), sesion.realizadas(), sesion.totalSeries(),
+                formatoTiempo((ahora() - sesion.inicio) / 1000));
+        if (sesion.realizadas() > 0) {
+            mensaje += getString(R.string.volumen, NumberFormat.getInstance().format(sesion.volumen()));
         }
+        texto(R.id.resumenTotales, mensaje);
+        texto(R.id.avisoResumen, sesion.pendiente == null ? "" : getString(R.string.pendiente_salida));
+
+        ArrayList<String> filas = new ArrayList<>();
+        for (Entrenamiento.Ejercicio e : sesion.ejercicios) {
+            filas.add(getString(R.string.resumen_fila, filas.size() + 1, e.nombre,
+                    e.series.size(), e.objetivo));
+        }
+        texto(R.id.resumenEjercicios, TextUtils.join("\n", filas));
     }
+
+    private void resumen() {
+        guardarBorrador();
+        InputMethodManager teclado = getSystemService(InputMethodManager.class);
+        if (teclado != null) teclado.hideSoftInputFromWindow(peso.getWindowToken(), 0);
+        actualizarResumen();
+        pantallas.setDisplayedChild(RESUMEN);
+        findViewById(R.id.pantallaResumen).scrollTo(0, 0);
+    }
+
+    private void continuar() {
+        pantallas.setDisplayedChild(DIRECTO);
+        actualizarReloj();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle estado) {
+        if (peso != null) {
+            guardarBorrador();
+            estado.putSerializable(ESTADO, sesion);
+            estado.putBoolean(EN_RESUMEN, pantallas.getDisplayedChild() == RESUMEN);
+        }
+        super.onSaveInstanceState(estado);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (sesion == null || isFinishing()) return;
+        if (!sesion.uid.equals(FirebaseAuth.getInstance().getUid())) {
+            cerrarPorSesion();
+            return;
+        }
+        actualizarReloj();
+    }
+
+    @Override
+    protected void onStop() {
+        if (contador != null) contador.cancel();
+        super.onStop();
+    }
+}

@@ -105,6 +105,7 @@ public class MisRutinasActivity extends AppCompatActivity {
             }
             Intent intent = new Intent(this, EntrenamientoActivity.class);
             intent.putExtra("CLAVE_ID_RUTINA", documento.getId());
+            intent.putExtra("CLAVE_NOMBRE_RUTINA", titulo.getText().toString());
             intent.putStringArrayListExtra("CLAVE_LISTA_EJ", ejercicios);
             startActivity(intent);
         });

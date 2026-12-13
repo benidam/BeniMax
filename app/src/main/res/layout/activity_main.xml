@@ -40,11 +40,9 @@
                     android:layout_width="96dp"
                     android:layout_height="62dp"
                     android:layout_marginStart="12dp"
-                    android:background="@drawable/bg_card"
-                    android:clipToOutline="true"
                     android:contentDescription="@string/app_name"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/benimax_logo" />
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/benimax_logo_alfa" />
             </LinearLayout>
 
             <LinearLayout
@@ -164,6 +162,17 @@
                     android:text="@string/dashboard_entrenar"
                     app:icon="@drawable/ic_barbell" />
             </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMiProgreso"
+                style="@style/AccesoDashboard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:minHeight="58dp"
+                android:text="@string/mi_progreso"
+                app:icon="@drawable/ic_progreso"
+                app:iconGravity="textStart" />
 
             <LinearLayout
                 style="@style/Panel"

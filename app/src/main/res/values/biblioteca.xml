@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="biblioteca">Biblioteca</string>
+    <string name="buscar_ejercicio">Buscar ejercicios</string>
+    <string name="volver">Volver</string>
+    <string name="filtro_grupo">Grupo muscular</string>
+    <string name="filtro_equipo">Equipamiento</string>
+    <string name="sin_filtro">Todos</string>
+    <string name="sin_resultados">No hay ejercicios con esos criterios.</string>
+    <string name="limpiar_filtros">Limpiar búsqueda y filtros</string>
+    <string name="ficha_titulo">Ficha del ejercicio</string>
+    <string name="musculos_ficha">Músculos implicados</string>
+    <string name="ejecucion_ficha">Ejecución</string>
+    <string name="ficha_sin_datos">Este ejercicio aún no tiene una descripción en el catálogo.</string>
+    <string name="ver_youtube">Ver demostración en YouTube</string>
+    <string name="ver_video">Ver vídeo de BeniMax</string>
+    <string name="video_error">No se ha podido abrir el vídeo en este dispositivo.</string>
+    <string name="iniciar_con_ejercicio">Crear rutina con este ejercicio</string>
+
+    <style name="VolverBiblioteca" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:src">@drawable/ic_arrow</item>
+        <item name="android:rotation">180</item>
+        <item name="android:tint">@color/lima</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:contentDescription">@string/volver</item>
+    </style>
+    <style name="FiltroBiblioteca" parent="Outline">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:drawableEnd">@drawable/ic_arrow</item>
+        <item name="android:drawableTint">@color/lima</item>
+        <item name="android:drawablePadding">6dp</item>
+    </style>
+    <style name="DatoFicha" parent="BodyText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+    <style name="BotonFicha" parent="Outline">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+</resources>
