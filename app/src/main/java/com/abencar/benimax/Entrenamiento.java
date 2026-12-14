@@ -11,6 +11,9 @@ final class Entrenamiento implements Serializable {
     final String rutinaId;
     final String id = UUID.randomUUID().toString();
     final long inicio;
+    // El reloj del dispositivo da la fecha. El reloj monotónico mide el tiempo transcurrido.
+    final long fechaInicio = System.currentTimeMillis();
+    long fechaFin;
     final List<Ejercicio> ejercicios = new ArrayList<>();
     final Descanso descanso = new Descanso();
     int indice;
@@ -91,8 +94,15 @@ final class Entrenamiento implements Serializable {
     }
 
     boolean prepararSerie() {
-        if (pendiente != null || actual().completo()) return false;
+        if (fechaFin != 0 || pendiente != null || actual().completo()) return false;
         pendiente = new Serie(actual());
+        return true;
+    }
+
+    boolean cerrar(long ahora) {
+        if (pendiente != null || realizadas() == 0 || ahora < inicio) return false;
+        // Los reintentos conservan el instante del primer cierre.
+        if (fechaFin == 0) fechaFin = fechaInicio + (ahora - inicio);
         return true;
     }
 

@@ -51,6 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/Label"
+            android:id="@+id/etiquetaCarga"
             android:labelFor="@id/carga"
             android:text="@string/carga_prevista"
             android:layout_marginTop="8dp"/>
@@ -70,6 +71,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/Label"
+            android:id="@+id/etiquetaSegundos"
             android:labelFor="@id/segundos"
             android:text="@string/segundos_descanso"
             android:layout_marginTop="8dp"/>

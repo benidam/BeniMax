@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esTitular(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /catalogo_ejercicios/{ejercicioId} {
+      allow get, list: if request.auth != null;
+    }
+
+    match /usuarios/{uid}/rutinas/{rutinaId} {
+      allow list, create: if esTitular(uid);
+
+      match /series/{serieId} {
+        allow create: if esTitular(uid);
+      }
+    }
+
+    match /usuarios/{uid}/sesiones/{sesionId} {
+      function sesionValida() {
+        let d = request.resource.data;
+        let campos = ['uid', 'rutinaId', 'nombreRutina', 'inicioMs', 'finMs', 'duracionMs', 'series'];
+        return d.keys().hasAll(campos) && d.keys().hasOnly(campos)
+          && d.uid == uid
+          && d.rutinaId is string && d.rutinaId.size() > 0
+          && d.nombreRutina is string && d.nombreRutina.size() > 0
+          && d.inicioMs is int && d.inicioMs > 0
+          && d.finMs is int && d.finMs >= d.inicioMs
+          && d.duracionMs is int && d.duracionMs == d.finMs - d.inicioMs
+          && d.series is list && d.series.size() > 0;
+      }
+
+      allow get: if esTitular(uid);
+      allow list: if esTitular(uid) && request.query.limit <= 21;
+      allow create: if esTitular(uid) && sesionValida();
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="historial">Historial</string>
+    <string name="sesion_vacia">Todavía no hay series confirmadas. Si finalizas ahora, no se creará una sesión.</string>
+    <string name="sesion_guardada">Entrenamiento guardado en el historial</string>
+    <string name="sesion_enviando">Guardando sesión…</string>
+    <string name="sesion_error">No se pudo confirmar la sesión. Las series guardadas se conservan. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="sesion_permiso">Falta permiso para guardar la sesión en el historial. Las series confirmadas siguen guardadas en la rutina.</string>
+    <string name="sesion_conflicto">Ya existe una sesión con este identificador y datos diferentes. Se ha conservado la original.</string>
+    <string name="sesion_reintentar">Reintentar guardado</string>
+    <string name="sesion_salir">Salir sin guardar la sesión</string>
+    <string name="sesion_confirmar_salida">¿Salir sin completar el guardado en el historial? Se conservarán las series ya confirmadas en la rutina.</string>
+    <string name="historial_semana">Esta semana</string>
+    <string name="historial_lista">Entrenamientos</string>
+    <string name="historial_cargas">Evolución de cargas y récords</string>
+    <string name="historial_cargando">Consultando entrenamientos…</string>
+    <string name="historial_vacio">Aún no tienes sesiones guardadas. Completa al menos una serie y finaliza el entrenamiento para verlo aquí.</string>
+    <string name="historial_permiso">Tu cuenta aún no tiene permiso para consultar el historial.</string>
+    <string name="historial_error">No se pudo consultar el historial. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="historial_invalido">Hay una sesión con datos incompletos. No se pueden calcular estadísticas fiables.</string>
+    <string name="historial_reintentar">Volver a consultar</string>
+    <string name="historial_mas">Ver entrenamientos anteriores</string>
+    <string name="historial_semana_incompleta">Carga más entrenamientos para completar la semana.</string>
+    <string name="historial_semana_resumen">Sesiones  %1$d   ·   Series  %2$d\nTiempo  %3$s   ·   Volumen  %4$s kg</string>
+    <string name="historial_fila">%1$s\n%2$s  ·  %3$d series  ·  %4$s kg</string>
+    <string name="historial_detalle">Inicio  %1$s\nFin  %2$s\nDuración  %3$s\nSeries  %4$d   ·   Volumen  %5$s kg</string>
+    <string name="historial_comparacion">\n\nRespecto al %1$s\nSeries  %2$+d   ·   Volumen  %3$s kg</string>
+    <string name="historial_sin_anterior">\n\nNo hay otra sesión anterior de esta rutina.</string>
+    <string name="historial_falta_anterior">\n\nCarga más sesiones para buscar la anterior de esta rutina.</string>
+    <string name="historial_ejercicio">\n\n%1$d. %2$s</string>
+    <string name="historial_serie">\n%1$d.  %2$s kg × %3$d  ·  RIR %4$d</string>
+    <string name="historial_marca">Récord de carga registrado\n%1$s kg  ·  %2$s</string>
+    <string name="historial_sin_marca">Sin cargas positivas registradas.</string>
+    <string name="historial_marca_pendiente">Carga las sesiones anteriores para verificar el récord.</string>
+    <string name="historial_maximos">\n\nCarga máxima por sesión</string>
+    <string name="historial_carga">\n%1$s  ·  %2$s kg</string>
+    <string name="historial_duracion">%1$d h %2$02d min %3$02d s</string>
+    <string name="historial_minutos">%1$d min %2$02d s</string>
+</resources>

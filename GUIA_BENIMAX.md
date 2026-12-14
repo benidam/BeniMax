@@ -21,25 +21,28 @@ Cada Activity carga su XML con `setContentView(...)` y localiza los controles co
 | Clase Java | XML principal | Responsabilidad |
 |---|---|---|
 | `LoginActivity` | `activity_login.xml` | Registra cuentas e inicia sesión con correo y contraseña. Al entrar correctamente abre el Dashboard y cierra el login. |
-| `MainActivity` | `activity_main.xml` | Muestra el saludo, la tarjeta de entrenamiento, los cinco accesos y el resumen de actividad. |
-| `CrearRutinaActivity` | `activity_crear_rutina.xml` | Carga el catálogo, permite elegir ejercicios y guarda una rutina con nombre. Cada ejercicio elegido ocupa una fila `item_ejercicio.xml`. |
+| `MainActivity` | `activity_main.xml` | Muestra el saludo, la tarjeta de entrenamiento, los seis accesos y el resumen de rutinas. |
+| `CrearRutinaActivity` | `activity_crear_rutina.xml`, `item_rutina.xml` y `dialogo_objetivos.xml` | Crea y edita el plan. El selector mantiene las filas de catálogo de `item_ejercicio.xml`. |
 | `BibliotecaActivity` | `activity_biblioteca.xml`, `item_biblioteca.xml` y `ficha_ejercicio.xml` | Busca, filtra y muestra fichas sin tener que crear una rutina. |
 | `MiProgresoActivity` | `activity_mi_progreso.xml`, `cabecera_progreso.xml`, `item_peso.xml` y `pie_progreso.xml` | Registra y consulta el peso corporal del titular. `GraficaPeso` dibuja la evolución. |
-| `MisRutinasActivity` | `activity_mis_rutinas.xml` | Lee las rutinas del usuario y crea un botón `item_rutina.xml` por rutina. Al pulsarlo abre el entrenamiento si contiene ejercicios. |
-| `EntrenamientoActivity` | `activity_entrenamiento.xml` | Registra peso, repeticiones y RIR de cada serie. Inicia el descanso tras el guardado y permite pasar al siguiente ejercicio. |
+| `MisRutinasActivity` | `activity_mis_rutinas.xml` e `item_rutina.xml` | Según el acceso elegido, muestra el gestor con menús o el selector de entrenamiento con vista previa. |
+| `EntrenamientoActivity` | `pantallas_entrenamiento.xml` y `activity_entrenamiento.xml` | Registra series, controla el descanso y muestra el resumen. Al confirmar el cierre intenta guardar la sesión. |
+| `HistorialActivity` | `activity_historial.xml` e `item_rutina.xml` | Muestra las sesiones finalizadas, la actividad semanal y la evolución de las cargas. |
 
 ## 3. Sigue una pulsación desde el Dashboard
 
-El login ya envía al usuario a `MainActivity`. Un **Intent** indica qué Activity debe abrir Android y puede llevar datos. En `MainActivity.configurarAccesos()` puedes seguir los seis botones.
+El login ya envía al usuario a `MainActivity`. Un **Intent** indica qué Activity debe abrir Android y puede llevar datos. En `MainActivity.configurarAccesos()` puedes seguir los siete botones.
 
 | Acción | Qué se abre | Qué ocurre después |
 |---|---|---|
-| **Elegir rutina**, **Entrenar** o **Mis rutinas** | `MisRutinasActivity` | El usuario elige una rutina. La pantalla pasa su ID y su lista de ejercicios a `EntrenamientoActivity` con las claves `CLAVE_ID_RUTINA` y `CLAVE_LISTA_EJ`. |
+| **Elegir rutina** o **Entrenar** | `MisRutinasActivity` con `EXTRA_ENTRENAR` | Muestra las activas. Al pulsar **Iniciar entrenamiento** vuelve a comprobar el plan con el servidor y lo envía a `EntrenamientoActivity` mediante `Rutina.EXTRA`. |
+| **Mis rutinas** | `MisRutinasActivity` | Toca una tarjeta para consultar. El menú permite editar o archivar. En **Rutinas archivadas** se puede restaurar. |
 | **Crear rutina** | `CrearRutinaActivity` | El usuario escribe un nombre y pulsa **Añadir ejercicio** para abrir el catálogo. |
 | **Mi progreso** | `MiProgresoActivity` | Consulta el historial personal. Tras una lectura autorizada, **Registrar** permite guardar el peso actual. |
+| **Historial** | `HistorialActivity` | Muestra las sesiones por fecha de cierre. Pulsa una para consultar el detalle o elige **Evolución de cargas y récords** para consultar un ejercicio. |
 | **Biblioteca de ejercicios** | `BibliotecaActivity` | Pulsa una tarjeta para ver su ficha. Atrás conserva la búsqueda. **Crear rutina con este ejercicio** envía el nombre en `EXTRA_EJERCICIO`. Solo **Guardar rutina** escribe el borrador en Firestore. |
 
-Los tres botones de entrenamiento y rutinas comparten la acción `elegirRutina`. Entrar directamente en `EntrenamientoActivity` saltaría el paso que proporciona el ID y los ejercicios. La biblioteca y el selector comparten `CatalogoEjercicios.cargar()`. Cada pantalla permite reintentar la lectura si falla.
+En el editor, toca un ejercicio para cambiar las series y las repeticiones. Su menú permite subirlo, bajarlo o quitarlo del borrador. **Guardar cambios** confirma el plan. La biblioteca y el selector comparten `CatalogoEjercicios.cargar()`. Cada pantalla permite reintentar la lectura si falla.
 
 ## 4. Cómo se conecta con Firebase
 
@@ -52,17 +55,22 @@ Authentication identifica al usuario que ha iniciado sesión. `getCurrentUser()`
 | Ruta | Datos que usa el código | Dónde seguir la operación |
 |---|---|---|
 | `catalogo_ejercicios/{id}` | Lee `nombre` y aprovecha los campos opcionales disponibles. | `CatalogoEjercicios.cargar()` y `EjercicioCatalogo` |
-| `usuarios/{uid}/pesos/{registroId}` | Ruta propuesta de peso corporal con `pesoGramos` y `fecha` del servidor. Pendiente de autorización de reglas. | `HistorialPeso` y `RegistroPeso` |
-| `usuarios/{uid}/rutinas/{rutinaId}` | Al guardar, crea un documento con `nombre`, la lista `ejercicios` y `fecha` de creación. Al listar, recupera el ID del documento y los ejercicios de la rutina. | `CrearRutinaActivity.configurarBotonGuardar()` y `MisRutinasActivity.onCreate()` |
+| `usuarios/{uid}/pesos/{registroId}` | Registro privado con `pesoGramos` y `fecha` del servidor. El historial solicita hasta 31 mediciones por consulta. | `HistorialPeso` y `RegistroPeso` |
+| `usuarios/{uid}/rutinas/{rutinaId}` | Conserva `nombre`, `ejercicios` y `fecha`. Añade `objetivos` por posición y `archivada`. Una rutina antigua se considera activa con tres series por ejercicio y repeticiones sin definir. | `Rutina.leer()`, `Rutina.datosPlan()` y `RutinasUsuario` |
 | `usuarios/{uid}/rutinas/{rutinaId}/series/{serieId}` | Guarda `ejercicio`, `Serie`, `peso`, `reps` y `rir`. La S de `Serie` es mayúscula en los documentos existentes. | `EntrenamientoActivity.guardarSerie()` y `RegistroSeries.guardar()` |
+| `usuarios/{uid}/sesiones/{sesionId}` | Cierre independiente con los datos de la rutina y las series confirmadas. La ruta requiere permisos propios. | `RegistroSeries.finalizar()`, `SesionGuardada` e `HistorialSesiones` |
 
-Las rutinas usan `add(...)`. Cada serie utiliza `set(...)` con un identificador estable para los reintentos. Para leer, llama a `get()` y procesa el resultado en un callback. Es una operación asíncrona. En el catálogo, el botón de selección se habilita cuando ya hay nombres que mostrar.
+Las altas de rutinas usan `add(...)`. Al editar, archivar o restaurar, una transacción compara la versión abierta con la del servidor antes de actualizar el mismo documento. Los permisos se definen en [firestore.rules](firestore.rules). Cada serie utiliza `set(...)` con un identificador estable para los reintentos. En el catálogo, el botón de selección se habilita cuando ya hay nombres que mostrar.
+
+### Historial de entrenamientos
+
+El primer botón de finalización abre un resumen provisional. Desde ahí se puede continuar o confirmar el cierre. Solo el cierre con series confirmadas crea una sesión. Al reintentar, la transacción consulta el mismo identificador y comprueba el contenido antes de crear el documento. Se piden como máximo 21 sesiones por consulta para mostrar 20 y detectar si hay otra página. Consulta el [informe de la fase 4](docs/INFORME_FASE_4.md) y las [comprobaciones de Firestore](docs/VERIFICACION_FIRESTORE.md).
 
 ### Mi progreso
 
 `RegistroPeso` convierte la entrada en kilos, con coma o punto, a gramos enteros. `HistorialPeso` comprueba la cuenta activa, utiliza el UID en la ruta y conserva el envío durante los cambios de orientación. El historial consulta el servidor de 30 en 30. La gráfica muestra hasta las 30 últimas mediciones. La diferencia se calcula entre las dos más recientes y puede ser positiva, negativa o cero.
 
-La copia local de reglas todavía no incluye la nueva ruta. Si se deniega el acceso, la app desactiva el guardado y permite volver a consultar. La [propuesta de permisos](docs/PROPUESTA_PESOS.md) incluye las pruebas pendientes con dos cuentas.
+Las reglas de peso corporal permiten listar las mediciones del titular y crear registros con hora del servidor. Si se deniega el acceso, la app desactiva el guardado y permite volver a consultar. Las propuestas de fases anteriores se conservan como referencia histórica. El archivo que utiliza `firebase.json` es [firestore.rules](firestore.rules).
 
 ### Campos opcionales de la biblioteca
 
@@ -86,13 +94,13 @@ Los filtros se construyen a partir de los valores encontrados. Si no existen se 
 
 Al entrar o volver al Dashboard, `MainActivity.onStart()` comprueba la sesión. Si falta, abre el login. Si hay usuario, lee `getDisplayName()` de Firebase Authentication. Cuando ese nombre contiene texto, el saludo lo incluye. Las cuentas creadas con el formulario actual solo proporcionan correo y contraseña, por lo que es normal ver **¡Hola!**.
 
-El Dashboard escucha las rutinas del usuario mientras está visible. Muestra su cantidad y, cuando hay fechas válidas y una fecha más reciente inequívoca, el nombre de la última rutina creada. Si la información procede de la caché o hay escrituras pendientes, indica el estado de sincronización. Una rutina puede utilizarse varias veces y su fecha de creación no indica cuándo se entrenó.
+El Dashboard escucha las rutinas del usuario mientras está visible. Cuenta las activas y, cuando hay fechas válidas y una fecha más reciente inequívoca, muestra la última creada de ese grupo. Si la información procede de la caché o hay escrituras pendientes, indica el estado de sincronización. Una rutina puede utilizarse varias veces y su fecha de creación no indica cuándo se entrenó.
 
 ## 7. Tu primera modificación
 
 Para cambiar **Elegir rutina** por otro texto, busca `dashboard_elegir_rutina` en `strings.xml`. En `activity_main.xml` verás que `btnComenzarEntreno` utiliza ese recurso. La pulsación seguirá llegando al mismo lugar porque Java utiliza el ID del botón.
 
-Para cambiar los cinco accesos a la vez, edita `AccesoDashboard` en `styles.xml`. El acento del Dashboard se llama `lima` en `colors.xml`. Para mover una tarjeta, abre `activity_main.xml` en la vista **Split** de Android Studio y observa el resultado junto al XML.
+Para cambiar los seis accesos a la vez, edita `AccesoDashboard` en `styles.xml`. El acento del Dashboard se llama `lima` en `colors.xml`. Para mover una tarjeta, abre `activity_main.xml` en la vista **Split** de Android Studio y observa el resultado junto al XML.
 
 ## 8. Cómo ampliar la aplicación
 

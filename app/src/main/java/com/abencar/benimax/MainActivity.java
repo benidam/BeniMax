@@ -14,7 +14,9 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.MetadataChanges;
-import com.google.firebase.firestore.QuerySnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -71,14 +73,18 @@ public class MainActivity extends AppCompatActivity {
                         total.setText(R.string.rutinas_sincronizando);
                         return;
                     }
-                    if (rutinas.isEmpty()) {
+                    List<DocumentSnapshot> activas = new ArrayList<>();
+                    for (DocumentSnapshot rutina : rutinas) {
+                        if (!Boolean.TRUE.equals(rutina.get("archivada"))) activas.add(rutina);
+                    }
+                    if (activas.isEmpty()) {
                         total.setText(R.string.rutinas_vacio);
                         return;
                     }
-                    int cantidad = rutinas.size();
+                    int cantidad = activas.size();
                     total.setText(getResources().getQuantityString(
                             R.plurals.rutinas_guardadas, cantidad, cantidad));
-                    String nombre = nombreUltimaRutina(rutinas);
+                    String nombre = nombreUltimaRutina(activas);
                     if (nombre != null) {
                         ultima.setText(getString(R.string.dashboard_ultima_rutina, nombre));
                         ultima.setVisibility(View.VISIBLE);
@@ -86,7 +92,7 @@ public class MainActivity extends AppCompatActivity {
                 });
     }
 
-    private String nombreUltimaRutina(QuerySnapshot rutinas) {
+    private String nombreUltimaRutina(List<DocumentSnapshot> rutinas) {
         Timestamp fechaMasReciente = null;
         String nombre = null;
         for (DocumentSnapshot rutina : rutinas) {
@@ -117,10 +123,12 @@ public class MainActivity extends AppCompatActivity {
 
     private void configurarAccesos() {
         // El entrenamiento empieza eligiendo la rutina que contiene sus ejercicios.
-        View.OnClickListener elegirRutina = v -> startActivity(new Intent(this, MisRutinasActivity.class));
+        View.OnClickListener elegirRutina = v -> startActivity(new Intent(this, MisRutinasActivity.class)
+                .putExtra(MisRutinasActivity.EXTRA_ENTRENAR, true));
         findViewById(R.id.btnComenzarEntreno).setOnClickListener(elegirRutina);
         findViewById(R.id.btnEntrenar).setOnClickListener(elegirRutina);
-        findViewById(R.id.btnMisRutinas).setOnClickListener(elegirRutina);
+        findViewById(R.id.btnMisRutinas).setOnClickListener(v ->
+                startActivity(new Intent(this, MisRutinasActivity.class)));
 
         findViewById(R.id.btnCrearRutina).setOnClickListener(v ->
                 startActivity(new Intent(this, CrearRutinaActivity.class)));
@@ -129,5 +137,7 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, BibliotecaActivity.class)));
         findViewById(R.id.btnMiProgreso).setOnClickListener(v ->
                 startActivity(new Intent(this, MiProgresoActivity.class)));
+        findViewById(R.id.btnHistorial).setOnClickListener(v ->
+                startActivity(new Intent(this, HistorialActivity.class)));
     }
 }

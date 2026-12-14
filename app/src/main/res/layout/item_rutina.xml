@@ -35,10 +35,21 @@
     </LinearLayout>
 
     <ImageView
+        android:id="@+id/flechaRutina"
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:layout_marginStart="12dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_arrow"
         android:tint="@color/lima" />
+
+    <ImageButton
+        android:id="@+id/opcionesRutina"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_opciones"
+        android:contentDescription="@string/opciones"
+        android:visibility="gone" />
 </LinearLayout>

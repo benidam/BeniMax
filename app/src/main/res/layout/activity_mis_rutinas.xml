@@ -13,17 +13,28 @@
         android:padding="20dp"
         android:focusableInTouchMode="true">
         <TextView
+            android:id="@+id/tituloRutinas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/ScreenTitle"
             android:text="@string/routines"
             android:layout_marginTop="16dp" />
         <TextView
+            android:id="@+id/descripcionRutinas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/BodyText"
             android:text="@string/routines_desc"
             android:layout_marginTop="8dp" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnArchivo"
+            style="@style/Outline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="@color/lima"
+            android:text="@string/rutinas_archivadas"
+            android:visibility="gone" />
         <TextView
             android:id="@+id/estadoRutinas"
             style="@style/BodyText"

@@ -1,6 +1,6 @@
 # Mi progreso · Propuesta de permisos para Firestore
 
-**Estado pendiente de aprobación.** Esta propuesta se entrega separada de `firestore.rules`. El archivo `firebase.json` sigue apuntando a las reglas originales.
+**Propuesta histórica.** La versión integrada en [firestore.rules](../firestore.rules) también limita las lecturas a 31 mediciones por petición. Consulta la [verificación de Firestore](VERIFICACION_FIRESTORE.md) para conocer las pruebas posteriores.
 
 ## Datos y motivo
 

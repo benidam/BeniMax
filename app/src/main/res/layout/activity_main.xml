@@ -163,16 +163,32 @@
                     app:icon="@drawable/ic_barbell" />
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnMiProgreso"
-                style="@style/AccesoDashboard"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:minHeight="58dp"
-                android:text="@string/mi_progreso"
-                app:icon="@drawable/ic_progreso"
-                app:iconGravity="textStart" />
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMiProgreso"
+                    style="@style/AccesoDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/mi_progreso"
+                    app:icon="@drawable/ic_progreso" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHistorial"
+                    style="@style/AccesoDashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/historial"
+                    app:icon="@drawable/ic_clock" />
+            </LinearLayout>
 
             <LinearLayout
                 style="@style/Panel"

@@ -10,68 +10,80 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class CrearRutinaActivity extends AppCompatActivity {
-
     static final String EXTRA_EJERCICIO = "com.abencar.benimax.EJERCICIO";
-    private static final String ESTADO_EJERCICIOS = "ejerciciosSeleccionados";
-    private Button btnAnadirEjercicio;
+    private Button btnAnadirEjercicio, guardar;
     private TextView estadoCatalogo;
-
-    ArrayList<String> listaEjSeleccionados = new ArrayList<>();
-
-    // Declaramos el cajón vacío a nivel de clase para poder usarlo en cualquier parte
-    LinearLayout contenedorEjercicios;
+    private LinearLayout contenedorEjercicios;
     private EditText etNombreRutina;
+    private Rutina original, borrador;
+    private RutinasUsuario datos;
+    private Guardado guardado;
 
-    private FirebaseFirestore db;
-
-    private FirebaseAuth mAuth;
-    private String userID;
-    private String nombreRecogido;
+    // Si se gira la pantalla, esperamos la misma escritura en vez de enviar otra.
+    public static class Guardado extends ViewModel {
+        Task<Boolean> pendiente;
+    }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_crear_rutina);
-        contenedorEjercicios = findViewById(R.id.contenedorEjercicios);
-        db =  FirebaseFirestore.getInstance();
-        mAuth = FirebaseAuth.getInstance();
-        if (mAuth.getCurrentUser() == null) {
-            Toast.makeText(this, R.string.catalogo_sesion, Toast.LENGTH_LONG).show();
+    protected void onCreate(Bundle estado) {
+        super.onCreate(estado);
+        String uid = FirebaseAuth.getInstance().getUid();
+        original = (Rutina) getIntent().getSerializableExtra(Rutina.EXTRA);
+        if (uid == null || (original != null && !uid.equals(original.uid))) {
             startActivity(new Intent(this, LoginActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
             finish();
             return;
         }
-        userID = mAuth.getCurrentUser().getUid();
-
+        setContentView(R.layout.activity_crear_rutina);
+        contenedorEjercicios = findViewById(R.id.contenedorEjercicios);
         etNombreRutina = findViewById(R.id.etNombreRutina);
-
         btnAnadirEjercicio = findViewById(R.id.btnAnadirEjercicio);
         estadoCatalogo = findViewById(R.id.estadoCatalogo);
-        // La ficha puede iniciar un borrador, sin guardarlo ni repetirlo al girar.
-        if (savedInstanceState == null) {
-            String nombre = getIntent().getStringExtra(EXTRA_EJERCICIO);
-            if (nombre != null && !nombre.trim().isEmpty()) anadirEjercicio(nombre);
-        } else {
-            ArrayList<String> seleccion = savedInstanceState.getStringArrayList(ESTADO_EJERCICIOS);
-            if (seleccion != null) {
-                for (String nombre : seleccion) anadirEjercicio(nombre);
-            }
+        guardar = findViewById(R.id.btnGuardarRutina);
+        datos = new RutinasUsuario(uid);
+        guardado = new ViewModelProvider(this).get(Guardado.class);
+
+        if (original != null) {
+            ((TextView) findViewById(R.id.tituloEditorRutina)).setText(R.string.rutina_editar);
+            guardar.setText(R.string.rutina_guardar);
         }
-        configurarBotonGuardar();
+        if (estado != null) {
+            borrador = (Rutina) estado.getSerializable("borrador");
+        } else if (original != null) {
+            borrador = original.borrador();
+        } else {
+            borrador = new Rutina(uid, null, false);
+            String nombre = getIntent().getStringExtra(EXTRA_EJERCICIO);
+            if (nombre != null && !nombre.trim().isEmpty()) borrador.pasos.add(new Rutina.Paso(nombre, 3, ""));
+        }
+        if (borrador == null || !uid.equals(borrador.uid) || borrador.archivada) {
+            finish();
+            return;
+        }
+        etNombreRutina.setText(borrador.nombre);
+        mostrarEjercicios();
+        guardar.setOnClickListener(v -> guardarRutina());
         cargarCatalogo();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (guardado != null && guardado.pendiente != null) esperarConfirmacion();
     }
 
     private void cargarCatalogo() {
@@ -91,7 +103,7 @@ public class CrearRutinaActivity extends AppCompatActivity {
             estadoCatalogo.setText(R.string.catalogo_cache);
             estadoCatalogo.setVisibility(desdeCache ? View.VISIBLE : View.GONE);
             btnAnadirEjercicio.setOnClickListener(v -> mostrarDialogoEjercicios(nombres));
-            btnAnadirEjercicio.setEnabled(true);
+            btnAnadirEjercicio.setEnabled(guardado.pendiente == null);
         });
     }
 
@@ -99,75 +111,123 @@ public class CrearRutinaActivity extends AppCompatActivity {
         estadoCatalogo.setText(mensaje);
         btnAnadirEjercicio.setText(R.string.catalogo_reintentar);
         btnAnadirEjercicio.setOnClickListener(v -> cargarCatalogo());
-        btnAnadirEjercicio.setEnabled(true);
-    }
-
-    private void configurarBotonGuardar() {
-        Button btnGuardarEjercicio = findViewById(R.id.btnGuardarRutina);
-        btnGuardarEjercicio.setOnClickListener(new View.OnClickListener(){
-            @Override
-            public void onClick(View v){
-
-                nombreRecogido = etNombreRutina.getText().toString();
-                //comprobamos si el nombre esta vacio o sai la lista tde ej seleccionados
-                // esta vacio para y le pedimos al usuario que porfavor rellene todos los campos antes de continuar
-
-                if (nombreRecogido.isEmpty() || listaEjSeleccionados.isEmpty()) {
-                    Toast.makeText(CrearRutinaActivity.this, "Tienes que rellenar todos los campos antes de continuar", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                Map<String,Object> rutina = new HashMap<>(); // contenedor para luego subirla a firebase
-                //guardamos el nombre de la rutina
-                rutina.put("nombre",nombreRecogido);
-                //añado la lista de ej seleccionados por el usuario
-                rutina.put("ejercicios",listaEjSeleccionados);
-                //guardamos la fecha exacta del servidor
-                rutina.put("fecha",com.google.firebase.firestore.FieldValue.serverTimestamp());
-
-
-                //la ruta exacta donde se va almacenar la rutina que seria ( usuarios->UID->rutinas->rutina , esta última dejamos que firebase le genere un id aleatorio a cada rutina
-
-                db.collection("usuarios").document(userID).collection("rutinas")
-                                .add(rutina)
-                                        .addOnSuccessListener(documentReference -> {
-                                            //si sale bien avisamos y limpiamos la lista para poder añadir una nueva lista a posteriori
-                                            Snackbar.make(contenedorEjercicios, R.string.routine_saved, Snackbar.LENGTH_SHORT)
-                                                    .setBackgroundTint(getColor(R.color.emerald))
-                                                    .setTextColor(getColor(R.color.canvas))
-                                                    .show();
-
-                                            listaEjSeleccionados.clear();
-                                            contenedorEjercicios.removeAllViews();
-                                            etNombreRutina.setText("");
-                                        })
-                                                .addOnFailureListener(e -> {
-                                                    Toast.makeText(CrearRutinaActivity.this, " Error al guardar: " + e.getMessage(),Toast.LENGTH_SHORT).show();
-                                                });
-
-            }
-        });
+        btnAnadirEjercicio.setEnabled(guardado.pendiente == null);
     }
 
     private void mostrarDialogoEjercicios(ArrayList<String> nombres) {
         ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,
                 R.layout.item_ejercicio, R.id.nombreEjercicio, nombres);
-        new MaterialAlertDialogBuilder(this)
+        new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
                 .setTitle(R.string.catalogo_seleccionar)
-                .setAdapter(adaptador, (dialog, posicion) -> anadirEjercicio(nombres.get(posicion)))
-                .show();
+                .setAdapter(adaptador, (dialog, posicion) -> {
+                    borrador.pasos.add(new Rutina.Paso(nombres.get(posicion), 3, ""));
+                    mostrarEjercicios();
+                }).show();
     }
 
-    private void anadirEjercicio(String nombre) {
-        listaEjSeleccionados.add(nombre);
-        View fila = getLayoutInflater().inflate(R.layout.item_ejercicio, contenedorEjercicios, false);
-        TextView titulo = fila.findViewById(R.id.nombreEjercicio);
-        titulo.setText(nombre);
-        contenedorEjercicios.addView(fila);
+    private void mostrarEjercicios() {
+        contenedorEjercicios.removeAllViews();
+        for (int i = 0; i < borrador.pasos.size(); i++) {
+            int posicion = i;
+            Rutina.Paso paso = borrador.pasos.get(i);
+            String titulo = getString(R.string.rutina_numero, i + 1, paso.nombre);
+            TarjetaRutina fila = new TarjetaRutina(contenedorEjercicios, titulo,
+                    TarjetaRutina.objetivo(getResources(), paso), () -> configurar(posicion));
+            if (guardado.pendiente != null) continue;
+            fila.opcion(R.string.rutina_objetivos, () -> configurar(posicion));
+            if (i > 0) fila.opcion(R.string.rutina_subir, () -> mover(posicion, -1));
+            if (i + 1 < borrador.pasos.size()) fila.opcion(R.string.rutina_bajar, () -> mover(posicion, 1));
+            fila.opcion(R.string.rutina_quitar, () -> {
+                borrador.pasos.remove(posicion);
+                mostrarEjercicios();
+            });
+        }
+    }
+
+    private void mover(int posicion, int paso) {
+        borrador.mover(posicion, paso);
+        mostrarEjercicios();
+    }
+
+    private void configurar(int posicion) {
+        if (guardado.pendiente != null) return;
+        Rutina.Paso paso = borrador.pasos.get(posicion);
+        // Reutilizar el diálogo del directo. Peso y descanso pertenecen al entrenamiento.
+        View vista = getLayoutInflater().inflate(R.layout.dialogo_objetivos, null);
+        vista.findViewById(R.id.etiquetaCarga).setVisibility(View.GONE);
+        vista.findViewById(R.id.carga).setVisibility(View.GONE);
+        vista.findViewById(R.id.etiquetaSegundos).setVisibility(View.GONE);
+        vista.findViewById(R.id.segundos).setVisibility(View.GONE);
+        EditText cantidad = vista.findViewById(R.id.cantidad);
+        EditText reps = vista.findViewById(R.id.previstas);
+        cantidad.setText(String.valueOf(paso.series));
+        reps.setText(paso.repeticiones);
+        AlertDialog dialogo = new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
+                .setTitle(paso.nombre).setView(vista)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.aplicar, null).show();
+        dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            try {
+                int series = Integer.parseInt(cantidad.getText().toString());
+                borrador.pasos.set(posicion, new Rutina.Paso(paso.nombre, series, reps.getText().toString()));
+                mostrarEjercicios();
+                dialogo.dismiss();
+            } catch (IllegalArgumentException error) {
+                Toast.makeText(this, R.string.rutina_objetivo_error, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void guardarRutina() {
+        if (guardado.pendiente != null) return;
+        borrador.nombre = etNombreRutina.getText().toString().trim();
+        if (borrador.nombre.isEmpty() || borrador.pasos.isEmpty()) {
+            Toast.makeText(this, R.string.rutina_incompleta, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!borrador.uid.equals(FirebaseAuth.getInstance().getUid())) {
+            finish();
+            return;
+        }
+        guardado.pendiente = datos.guardar(original, borrador);
+        esperarConfirmacion();
+    }
+
+    private void esperarConfirmacion() {
+        bloquearEditor(true);
+        guardado.pendiente.addOnCompleteListener(this, tarea -> {
+            guardado.pendiente = null;
+            int error = RutinasUsuario.errorGuardado(tarea);
+            if (error != 0) {
+                Toast.makeText(this, error, Toast.LENGTH_LONG).show();
+            } else if (original != null) {
+                Toast.makeText(this, R.string.rutina_actualizada, Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            } else {
+                Snackbar.make(contenedorEjercicios, R.string.routine_saved, Snackbar.LENGTH_SHORT)
+                        .setBackgroundTint(getColor(R.color.lima)).setTextColor(getColor(R.color.canvas)).show();
+                borrador = new Rutina(borrador.uid, null, false);
+                etNombreRutina.setText("");
+            }
+            bloquearEditor(false);
+        });
+    }
+
+    private void bloquearEditor(boolean ocupado) {
+        guardar.setEnabled(!ocupado);
+        guardar.setText(ocupado ? R.string.guardando : original == null ? R.string.save : R.string.rutina_guardar);
+        etNombreRutina.setEnabled(!ocupado);
+        btnAnadirEjercicio.setEnabled(!ocupado && btnAnadirEjercicio.hasOnClickListeners());
+        mostrarEjercicios();
     }
 
     @Override
     protected void onSaveInstanceState(Bundle estado) {
         super.onSaveInstanceState(estado);
-        estado.putStringArrayList(ESTADO_EJERCICIOS, new ArrayList<>(listaEjSeleccionados));
+        if (borrador != null) {
+            borrador.nombre = etNombreRutina.getText().toString();
+            estado.putSerializable("borrador", borrador);
+        }
     }
 }

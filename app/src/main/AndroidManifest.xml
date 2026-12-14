@@ -18,6 +18,9 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize"></activity>
         <activity
+            android:name=".HistorialActivity"
+            android:exported="false" />
+        <activity
             android:name=".MiProgresoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

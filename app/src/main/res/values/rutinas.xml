@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DialogoRutina" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/lima</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+    </style>
+    <string name="rutinas_entrenar_desc">Elige una rutina activa y revisa el plan antes de empezar.</string>
+    <string name="rutinas_archivadas">Rutinas archivadas</string>
+    <string name="rutinas_archivo_desc">Consulta tus rutinas guardadas o recupéralas para volver a entrenar.</string>
+    <string name="rutinas_volver">Volver a rutinas activas</string>
+    <string name="rutinas_archivo_vacio">No tienes rutinas archivadas.</string>
+    <string name="rutinas_formato">Hay rutinas con datos incompletos que no se han podido mostrar.</string>
+    <string name="opciones">Opciones</string>
+    <string name="opciones_de">Opciones de %1$s</string>
+    <string name="rutina_editar">Editar rutina</string>
+    <string name="rutina_archivar">Archivar</string>
+    <string name="rutina_recuperar">Restaurar</string>
+    <string name="rutina_archivar_titulo">¿Archivar «%1$s»?</string>
+    <string name="rutina_archivar_info">Dejará de aparecer en Entrenar. Se conservarán sus ejercicios, series e historial. Puedes restaurarla cuando quieras.</string>
+    <string name="rutina_archivada">Rutina archivada</string>
+    <string name="rutina_restaurada">Rutina restaurada</string>
+    <string name="rutina_ayuda">Toca un ejercicio para ajustar sus series y repeticiones. Usa su menú para moverlo o quitarlo.</string>
+    <string name="rutina_guardar">Guardar cambios</string>
+    <string name="rutina_actualizada">Cambios guardados</string>
+    <string name="rutina_incompleta">Escribe un nombre y añade al menos un ejercicio.</string>
+    <string name="rutina_permiso">Firestore ha denegado el guardado. Revisa los permisos de rutinas.</string>
+    <string name="rutina_error_guardar">No se ha podido confirmar el cambio. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="rutina_conflicto">La rutina ha cambiado. Vuelve a abrirla para consultar su versión actual.</string>
+    <string name="rutina_comprobar_error">Hace falta conexión y permiso de lectura para confirmar que la rutina sigue activa.</string>
+    <string name="rutina_numero">%1$d. %2$s</string>
+    <string name="rutina_subir">Subir posición</string>
+    <string name="rutina_bajar">Bajar posición</string>
+    <string name="rutina_quitar">Quitar de la rutina</string>
+    <string name="rutina_objetivos">Series y repeticiones</string>
+    <string name="rutina_objetivo_error">Indica de 1 a 99 series. Las repeticiones deben ser positivas o quedar en blanco.</string>
+    <string name="rutina_reps">%1$s × %2$s rep.</string>
+    <string name="rutina_iniciar">Iniciar entrenamiento</string>
+    <plurals name="rutina_series">
+        <item quantity="one">%d serie</item>
+        <item quantity="other">%d series</item>
+    </plurals>
+</resources>

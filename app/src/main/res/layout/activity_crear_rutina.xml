@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
@@ -13,6 +14,7 @@
         android:padding="20dp"
         android:focusableInTouchMode="true">
         <TextView
+            android:id="@+id/tituloEditorRutina"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/ScreenTitle"
@@ -50,6 +52,13 @@
                 android:layout_height="wrap_content"
                 style="@style/PanelTitle"
                 android:text="@string/exercises" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/BodyText"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/rutina_ayuda" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -76,6 +85,7 @@
             android:layout_height="wrap_content"
             style="@style/Action"
             android:id="@+id/btnGuardarRutina"
+            app:backgroundTint="@color/lima"
             android:text="@string/save"
             android:layout_marginTop="24dp" />
     </LinearLayout>

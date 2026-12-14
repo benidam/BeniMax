@@ -2,113 +2,199 @@ package com.abencar.benimax;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.Timestamp;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
-import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MisRutinasActivity extends AppCompatActivity {
-
-    private LinearLayout contenedorRutinas;
+    static final String EXTRA_ENTRENAR = "seleccionarParaEntrenar";
+    private boolean entrenar, archivadas, comprobando;
+    private LinearLayout contenedor;
+    private TextView estado;
+    private Button archivo;
+    private RutinasUsuario datos;
+    private ListenerRegistration escucha;
+    private List<Rutina> rutinas = new ArrayList<>();
+    private int aviso;
+    private String uid;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle guardado) {
+        super.onCreate(guardado);
         setContentView(R.layout.activity_mis_rutinas);
-        contenedorRutinas = findViewById(R.id.contenedorRutinas);
-        TextView estado = findViewById(R.id.estadoRutinas);
+        contenedor = findViewById(R.id.contenedorRutinas);
+        estado = findViewById(R.id.estadoRutinas);
+        archivo = findViewById(R.id.btnArchivo);
+        entrenar = getIntent().getBooleanExtra(EXTRA_ENTRENAR, false);
+        archivadas = !entrenar && guardado != null && guardado.getBoolean("archivadas");
+        if (!entrenar) {
+            archivo.setVisibility(View.VISIBLE);
+            archivo.setOnClickListener(v -> {
+                archivadas = !archivadas;
+                mostrarLista();
+            });
+        }
+        uid = FirebaseAuth.getInstance().getUid();
+        aviso = R.string.rutinas_cargando;
+        mostrarLista();
+    }
 
-        FirebaseUser usuario = FirebaseAuth.getInstance().getCurrentUser();
-        if (usuario == null) {
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (uid == null || !uid.equals(FirebaseAuth.getInstance().getUid())) {
             startActivity(new Intent(this, LoginActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
             finish();
             return;
         }
-
-        FirebaseFirestore.getInstance().collection("usuarios").document(usuario.getUid())
-                .collection("rutinas").get().addOnCompleteListener(task -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    if (!task.isSuccessful()) {
-                        estado.setText(R.string.rutinas_error);
-                        return;
-                    }
-                    QuerySnapshot rutinas = task.getResult();
-                    boolean desdeCache = rutinas.getMetadata().isFromCache();
-                    if (rutinas.isEmpty()) {
-                        estado.setText(desdeCache ? R.string.rutinas_sin_conexion : R.string.rutinas_vacio);
-                        return;
-                    }
-                    if (desdeCache) {
-                        estado.setText(R.string.rutinas_cache);
-                    } else {
-                        estado.setVisibility(View.GONE);
-                    }
-                    for (QueryDocumentSnapshot documento : rutinas) {
-                        mostrarRutina(documento);
-                    }
-                });
+        datos = new RutinasUsuario(uid);
+        escucha = datos.escuchar((lista, mensaje) -> {
+            rutinas = lista;
+            aviso = mensaje;
+            mostrarLista();
+        });
     }
 
-    private void mostrarRutina(QueryDocumentSnapshot documento) {
-        View tarjeta = getLayoutInflater().inflate(R.layout.item_rutina, contenedorRutinas, false);
-        TextView titulo = tarjeta.findViewById(R.id.nombreRutina);
-        TextView subtitulo = tarjeta.findViewById(R.id.detalleRutina);
+    @Override
+    protected void onStop() {
+        if (escucha != null) escucha.remove();
+        comprobando = false;
+        super.onStop();
+    }
 
-        Object nombre = documento.get("nombre");
-        if (nombre instanceof String && !((String) nombre).trim().isEmpty()) {
-            titulo.setText((String) nombre);
+    @Override
+    protected void onSaveInstanceState(Bundle estado) {
+        super.onSaveInstanceState(estado);
+        estado.putBoolean("archivadas", archivadas);
+    }
+
+    private void mostrarLista() {
+        TextView titulo = findViewById(R.id.tituloRutinas);
+        TextView descripcion = findViewById(R.id.descripcionRutinas);
+        if (entrenar) {
+            titulo.setText(R.string.dashboard_entrenar);
+            descripcion.setText(R.string.rutinas_entrenar_desc);
         } else {
-            titulo.setText(R.string.rutina_sin_nombre);
+            titulo.setText(archivadas ? R.string.rutinas_archivadas : R.string.routines);
+            descripcion.setText(archivadas ? R.string.rutinas_archivo_desc : R.string.routines_desc);
+            archivo.setText(archivadas ? R.string.rutinas_volver : R.string.rutinas_archivadas);
         }
 
-        ArrayList<String> ejercicios = new ArrayList<>();
-        Object campo = documento.get("ejercicios");
-        if (campo instanceof List<?>) {
-            for (Object valor : (List<?>) campo) {
-                if (valor instanceof String && !((String) valor).trim().isEmpty()) {
-                    ejercicios.add((String) valor);
-                }
+        contenedor.removeAllViews();
+        for (Rutina rutina : rutinas) {
+            if (rutina.archivada == archivadas) mostrarTarjeta(rutina);
+        }
+        int mensaje = aviso;
+        if (contenedor.getChildCount() == 0) {
+            if (mensaje == R.string.rutinas_cache) mensaje = R.string.rutinas_sin_conexion;
+            if (mensaje == 0) mensaje = archivadas ? R.string.rutinas_archivo_vacio : R.string.rutinas_vacio;
+        }
+        estado.setVisibility(mensaje == 0 ? View.GONE : View.VISIBLE);
+        if (mensaje != 0) estado.setText(mensaje);
+    }
+
+    private String titulo(Rutina rutina) {
+        return rutina.nombre.trim().isEmpty() ? getString(R.string.rutina_sin_nombre) : rutina.nombre;
+    }
+
+    private String cantidad(Rutina rutina) {
+        int n = rutina.pasos.size();
+        return getResources().getQuantityString(R.plurals.numero_ejercicios, n, n);
+    }
+
+    private void mostrarTarjeta(Rutina rutina) {
+        String detalle = cantidad(rutina);
+        if (rutina.fecha != null) {
+            String dia = DateFormat.getDateFormat(this).format(rutina.fecha);
+            detalle += " · " + getString(R.string.rutina_creada, dia);
+        }
+        TarjetaRutina tarjeta = new TarjetaRutina(contenedor, titulo(rutina), detalle, () -> consultar(rutina));
+        if (entrenar) return;
+        if (rutina.archivada) {
+            tarjeta.opcion(R.string.rutina_recuperar, () -> cambiarArchivo(rutina));
+        } else {
+            tarjeta.opcion(R.string.rutina_editar, () -> editar(rutina));
+            tarjeta.opcion(R.string.rutina_archivar, () -> confirmarArchivo(rutina));
+        }
+    }
+
+    private void consultar(Rutina rutina) {
+        int series = rutina.totalSeries();
+        StringBuilder resumen = new StringBuilder(cantidad(rutina)).append(" · ")
+                .append(getResources().getQuantityString(R.plurals.rutina_series, series, series));
+        for (int i = 0; i < rutina.pasos.size(); i++) {
+            Rutina.Paso paso = rutina.pasos.get(i);
+            resumen.append("\n\n").append(getString(R.string.rutina_numero, i + 1, paso.nombre))
+                    .append("\n").append(TarjetaRutina.objetivo(getResources(), paso));
+        }
+        MaterialAlertDialogBuilder dialogo = new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
+                .setTitle(titulo(rutina))
+                .setMessage(rutina.pasos.isEmpty() ? getString(R.string.rutina_vacia) : resumen.toString())
+                .setNegativeButton(android.R.string.cancel, null);
+        if (entrenar) {
+            if (rutina.sePuedeEntrenar()) {
+                dialogo.setPositiveButton(R.string.rutina_iniciar, (d, i) -> iniciar(rutina));
             }
+        } else if (rutina.archivada) {
+            dialogo.setPositiveButton(R.string.rutina_recuperar, (d, i) -> cambiarArchivo(rutina));
+        } else {
+            dialogo.setPositiveButton(R.string.rutina_editar, (d, i) -> editar(rutina));
         }
-        ArrayList<String> detalles = new ArrayList<>();
-        if (campo instanceof List<?> && ejercicios.size() == ((List<?>) campo).size()) {
-            int cantidad = ejercicios.size();
-            detalles.add(getResources().getQuantityString(R.plurals.numero_ejercicios, cantidad, cantidad));
-        }
-        Object fecha = documento.get("fecha");
-        if (fecha instanceof Timestamp) {
-            String dia = DateFormat.getDateFormat(this).format(((Timestamp) fecha).toDate());
-            detalles.add(getString(R.string.rutina_creada, dia));
-        }
-        subtitulo.setText(TextUtils.join(" · ", detalles));
-        subtitulo.setVisibility(detalles.isEmpty() ? View.GONE : View.VISIBLE);
+        dialogo.show();
+    }
 
-        tarjeta.setOnClickListener(v -> {
-            if (ejercicios.isEmpty()) {
-                Toast.makeText(this, R.string.rutina_vacia, Toast.LENGTH_SHORT).show();
+    private void iniciar(Rutina vista) {
+        if (comprobando) return;
+        comprobando = true;
+        estado.setVisibility(View.VISIBLE);
+        estado.setText(R.string.rutinas_cargando);
+        datos.paraEntrenar(vista.id).addOnCompleteListener(this, tarea -> {
+            comprobando = false;
+            mostrarLista();
+            if (!tarea.isSuccessful()) {
+                Toast.makeText(this, R.string.rutina_comprobar_error, Toast.LENGTH_LONG).show();
                 return;
             }
-            Intent intent = new Intent(this, EntrenamientoActivity.class);
-            intent.putExtra("CLAVE_ID_RUTINA", documento.getId());
-            intent.putExtra("CLAVE_NOMBRE_RUTINA", titulo.getText().toString());
-            intent.putStringArrayListExtra("CLAVE_LISTA_EJ", ejercicios);
-            startActivity(intent);
+            Rutina actual = tarea.getResult();
+            if (!vista.mismaVersion(actual) || !actual.sePuedeEntrenar()) {
+                Toast.makeText(this, R.string.rutina_conflicto, Toast.LENGTH_LONG).show();
+                return;
+            }
+            startActivity(new Intent(this, EntrenamientoActivity.class).putExtra(Rutina.EXTRA, actual));
         });
-        contenedorRutinas.addView(tarjeta);
+    }
+
+    private void editar(Rutina rutina) {
+        startActivity(new Intent(this, CrearRutinaActivity.class).putExtra(Rutina.EXTRA, rutina));
+    }
+
+    private void confirmarArchivo(Rutina rutina) {
+        new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
+                .setTitle(getString(R.string.rutina_archivar_titulo, titulo(rutina)))
+                .setMessage(R.string.rutina_archivar_info)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.rutina_archivar, (d, i) -> cambiarArchivo(rutina))
+                .show();
+    }
+
+    private void cambiarArchivo(Rutina rutina) {
+        datos.cambiarArchivo(rutina).addOnCompleteListener(this, tarea -> {
+            int mensaje = RutinasUsuario.errorGuardado(tarea);
+            if (mensaje == 0) mensaje = rutina.archivada ? R.string.rutina_restaurada : R.string.rutina_archivada;
+            Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
+        });
     }
 }

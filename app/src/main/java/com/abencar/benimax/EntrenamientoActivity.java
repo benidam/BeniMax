@@ -45,9 +45,8 @@ public class EntrenamientoActivity extends AppCompatActivity {
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
         String uid = FirebaseAuth.getInstance().getUid();
-        String id = getIntent().getStringExtra("CLAVE_ID_RUTINA");
-        ArrayList<String> nombres = getIntent().getStringArrayListExtra("CLAVE_LISTA_EJ");
-        if (uid == null || TextUtils.isEmpty(id) || nombres == null || nombres.isEmpty()) {
+        Rutina plan = (Rutina) getIntent().getSerializableExtra(Rutina.EXTRA);
+        if (uid == null || plan == null || !uid.equals(plan.uid) || !plan.sePuedeEntrenar()) {
             cerrarPorSesion();
             return;
         }
@@ -55,8 +54,8 @@ public class EntrenamientoActivity extends AppCompatActivity {
         registro = new ViewModelProvider(this).get(RegistroSeries.class);
         if (registro.entrenamiento == null) {
             Entrenamiento anterior = estado == null ? null : (Entrenamiento) estado.getSerializable(ESTADO);
-            registro.entrenamiento = anterior == null
-                    ? new Entrenamiento(uid, id, nombres, ahora()) : anterior;
+            // Aplicar los objetivos una sola vez. Un giro conserva los ajustes del directo.
+            registro.entrenamiento = anterior == null ? plan.iniciar(ahora()) : anterior;
             // Tras la muerte del proceso ya no hay callback. El reintento conserva el mismo ID.
             if (anterior != null && anterior.pendiente != null) {
                 anterior.resolver(false, ahora());
@@ -64,15 +63,15 @@ public class EntrenamientoActivity extends AppCompatActivity {
             }
         }
         sesion = registro.entrenamiento;
-        if (!uid.equals(sesion.uid) || !id.equals(sesion.rutinaId)) {
+        if (!uid.equals(sesion.uid) || !plan.id.equals(sesion.rutinaId)) {
             cerrarPorSesion();
             return;
         }
 
         setContentView(R.layout.pantallas_entrenamiento);
         pantallas = findViewById(R.id.pantallasEntreno);
-        nombreRutina = getIntent().getStringExtra("CLAVE_NOMBRE_RUTINA");
-        if (TextUtils.isEmpty(nombreRutina)) nombreRutina = getString(R.string.rutina_sin_nombre);
+        nombreRutina = plan.nombre;
+        if (nombreRutina.trim().isEmpty()) nombreRutina = getString(R.string.rutina_sin_nombre);
         texto(R.id.tvRutina, nombreRutina);
         peso = findViewById(R.id.etPeso);
         reps = findViewById(R.id.etReps);
@@ -82,7 +81,11 @@ public class EntrenamientoActivity extends AppCompatActivity {
         pausa = findViewById(R.id.btnPausa);
         configurarBotones();
         mostrarEjercicio();
-        if (estado != null && estado.getBoolean(EN_RESUMEN)) resumen();
+        if (sesion.fechaFin != 0 || (estado != null && estado.getBoolean(EN_RESUMEN))) resumen();
+        if (sesion.fechaFin != 0 && registro.cierre.getValue() == null) {
+            registro.cierre.setValue(RegistroSeries.Cierre.ERROR);
+        }
+        registro.cierre.observe(this, this::mostrarCierre);
         registro.resultado.observe(this, exito -> {
             if (exito == null) return;
             registro.resultado.setValue(null);
@@ -105,7 +108,12 @@ public class EntrenamientoActivity extends AppCompatActivity {
         findViewById(R.id.btnConfigurar).setOnClickListener(v -> configurarEjercicio());
         findViewById(R.id.btnFinalizar).setOnClickListener(v -> resumen());
         findViewById(R.id.btnContinuarEntreno).setOnClickListener(v -> continuar());
-        findViewById(R.id.btnCerrarEntreno).setOnClickListener(v -> finish());
+        findViewById(R.id.btnCerrarEntreno).setOnClickListener(v -> {
+            if (sesion.pendiente != null) return;
+            if (sesion.realizadas() == 0) finish();
+            else registro.finalizar(nombreRutina);
+        });
+        findViewById(R.id.btnSalirSinHistorial).setOnClickListener(v -> confirmarSalida());
         pausa.setOnClickListener(v -> alternarDescanso());
         findViewById(R.id.btnMasTiempo).setOnClickListener(v -> {
             sesion.descanso.ampliar(ahora());
@@ -118,7 +126,8 @@ public class EntrenamientoActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (pantallas.getDisplayedChild() == RESUMEN) continuar();
+                if (sesion.fechaFin != 0) confirmarSalida();
+                else if (pantallas.getDisplayedChild() == RESUMEN) continuar();
                 else resumen();
             }
         });
@@ -262,6 +271,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
 
     private void actualizarReloj() {
         if (contador != null) contador.cancel();
+        if (sesion.fechaFin != 0) return;
         Entrenamiento.Descanso descanso = sesion.descanso;
         long restante = descanso.restante(ahora());
         boolean activo = descanso.activo();
@@ -315,14 +325,21 @@ public class EntrenamientoActivity extends AppCompatActivity {
 
     private void actualizarResumen() {
         texto(R.id.resumenRutina, nombreRutina);
+        long duracion = sesion.fechaFin == 0 ? ahora() - sesion.inicio : sesion.fechaFin - sesion.fechaInicio;
         String mensaje = getString(R.string.resumen_datos, sesion.completados(),
                 sesion.ejercicios.size(), sesion.realizadas(), sesion.totalSeries(),
-                formatoTiempo((ahora() - sesion.inicio) / 1000));
+                formatoTiempo(duracion / 1000));
         if (sesion.realizadas() > 0) {
             mensaje += getString(R.string.volumen, NumberFormat.getInstance().format(sesion.volumen()));
         }
         texto(R.id.resumenTotales, mensaje);
-        texto(R.id.avisoResumen, sesion.pendiente == null ? "" : getString(R.string.pendiente_salida));
+        if (sesion.fechaFin == 0) {
+            boolean pendiente = sesion.pendiente != null;
+            findViewById(R.id.btnCerrarEntreno).setEnabled(!pendiente);
+            findViewById(R.id.btnSalirSinHistorial).setVisibility(pendiente ? View.VISIBLE : View.GONE);
+            String aviso = sesion.realizadas() == 0 ? getString(R.string.sesion_vacia) : "";
+            texto(R.id.avisoResumen, pendiente ? getString(R.string.pendiente_salida) : aviso);
+        }
 
         ArrayList<String> filas = new ArrayList<>();
         for (Entrenamiento.Ejercicio e : sesion.ejercicios) {
@@ -330,6 +347,35 @@ public class EntrenamientoActivity extends AppCompatActivity {
                     e.series.size(), e.objetivo));
         }
         texto(R.id.resumenEjercicios, TextUtils.join("\n", filas));
+    }
+
+    private void mostrarCierre(RegistroSeries.Cierre estado) {
+        if (estado == RegistroSeries.Cierre.GUARDADA) {
+            Toast.makeText(this, R.string.sesion_guardada, Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+        actualizarReloj();
+        actualizarResumen();
+        boolean enviando = estado == RegistroSeries.Cierre.ENVIANDO;
+        int aviso = R.string.sesion_error;
+        if (enviando) aviso = R.string.sesion_enviando;
+        if (estado == RegistroSeries.Cierre.PERMISO) aviso = R.string.sesion_permiso;
+        if (estado == RegistroSeries.Cierre.CONFLICTO) aviso = R.string.sesion_conflicto;
+        texto(R.id.avisoResumen, getString(aviso));
+        Button cerrar = findViewById(R.id.btnCerrarEntreno);
+        cerrar.setEnabled(!enviando && estado != RegistroSeries.Cierre.CONFLICTO);
+        cerrar.setText(enviando ? R.string.sesion_enviando : R.string.sesion_reintentar);
+        findViewById(R.id.btnContinuarEntreno).setVisibility(View.GONE);
+        findViewById(R.id.btnSalirSinHistorial).setVisibility(enviando ? View.GONE : View.VISIBLE);
+    }
+
+    private void confirmarSalida() {
+        if (registro.cierre.getValue() == RegistroSeries.Cierre.ENVIANDO) return;
+        new MaterialAlertDialogBuilder(this)
+                .setMessage(R.string.sesion_confirmar_salida)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.sesion_salir, (dialogo, boton) -> finish()).show();
     }
 
     private void resumen() {
