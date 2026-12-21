@@ -1,0 +1,252 @@
+{
+  "GPinrgSXFbGBVKKwV9wg": {
+    "nombre": "Pull-over en Polea",
+    "grupoMuscular": "Espalda",
+    "equipamiento": "Polea alta y barra",
+    "descripcion": "Extensión de hombros centrada en los dorsales.",
+    "instrucciones": "Agarra la barra con las palmas hacia abajo e inclina ligeramente el torso. Traza un arco hasta los muslos y regresa despacio.",
+    "consejos": "Mantén casi fijo el ángulo de los codos.",
+    "erroresHabituales": "Doblar los codos como en un jalón o impulsarte con el tronco.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Ab9IMRKwu0U"
+  },
+  "MDL1HYwG1iikCPjagSzj": {
+    "nombre": "Sentadilla Libre",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Barra y soporte",
+    "descripcion": "Sentadilla con la barra apoyada sobre la parte alta de la espalda.",
+    "instrucciones": "Saca la barra del soporte, retrocede y coloca los pies en una posición estable. Flexiona caderas y rodillas y vuelve a levantarte.",
+    "consejos": "Desciende hasta donde controles la posición y apoya todo el pie.",
+    "erroresHabituales": "Levantar los talones o perder la estabilidad al bajar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ULngc-7c-ms"
+  },
+  "Vbc8hQj6mj1dzVn85iY8": {
+    "nombre": "Aperturas en Polea",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Polea doble",
+    "descripcion": "Apertura de pie para el pectoral con dos agarres independientes.",
+    "instrucciones": "Ajusta las poleas a media altura. Adelanta un pie y junta las manos delante del pecho en arco. Vuelve a abrir despacio.",
+    "consejos": "Mantén los codos ligeramente flexionados.",
+    "erroresHabituales": "Convertir la apertura en un press o dejar que los cables tiren de los brazos.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=GL93bciQbvw"
+  },
+  "btaakevpu5Pg6fDDbGNo": {
+    "nombre": "Pájaros en Máquina",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Máquina de aperturas inversas",
+    "descripcion": "Apertura inversa para la parte posterior del hombro.",
+    "instrucciones": "Regula el asiento hasta tener las asas a la altura de los hombros. Apoya el pecho, abre los brazos hacia atrás y vuelve con control.",
+    "consejos": "Mantén el pecho apoyado y los codos ligeramente flexionados.",
+    "erroresHabituales": "Elevar los hombros o tomar impulso con la espalda.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=vVGXLguOHS0"
+  },
+  "m8jHSNHnh17ouyJ5UOaW": {
+    "nombre": "Press de banca inclinado ( en máquina Smith )",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Máquina Smith y banco inclinado",
+    "descripcion": "Empuje guiado en banco inclinado para el pectoral superior.",
+    "instrucciones": "Alinea el banco para que la barra baje hacia la parte alta del pecho. Apoya los pies, libera los ganchos, desciende y empuja hacia arriba.",
+    "consejos": "Comprueba el recorrido y los topes antes de cargar.",
+    "erroresHabituales": "Rebotar la barra o despegar la pelvis.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=oNsHOGSqzE0"
+  },
+  "oqaibzT0i89O5pQYPpEV": {
+    "nombre": "Press Francés",
+    "grupoMuscular": "Tríceps",
+    "equipamiento": "Barra Z y banco plano",
+    "descripcion": "Extensión de codo tumbado para trabajar el tríceps.",
+    "instrucciones": "Túmbate en el banco con la barra sobre los hombros. Flexiona los codos acercando la barra a la cabeza y extiéndelos de nuevo.",
+    "consejos": "Baja lentamente y mantén estable la separación de los codos.",
+    "erroresHabituales": "Abrir mucho los codos o balancear los brazos.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PmZ5E2Om7cY"
+  },
+  "rYhdZ70gbenUfduWd4hr": {
+    "nombre": "Elevaciones Laterales",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Mancuernas",
+    "descripcion": "Elevación de los brazos hacia los lados para el deltoides lateral.",
+    "instrucciones": "Sujeta las mancuernas junto al cuerpo. Eleva los brazos hacia los lados hasta aproximadamente la altura de los hombros y baja despacio.",
+    "consejos": "Conserva una ligera flexión de codos.",
+    "erroresHabituales": "Dar impulso con las piernas o encoger los hombros.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=aVa9ce3SlSA"
+  },
+  "ri2TappMtFYwv9vyI6mp": {
+    "nombre": "Remo Unilateral en Máquina",
+    "grupoMuscular": "Espalda",
+    "equipamiento": "Máquina de remo",
+    "descripcion": "Tracción de un brazo para la espalda.",
+    "instrucciones": "Ajusta el asiento y apóyate de forma estable. Tira del asa llevando el codo hacia el costado, vuelve despacio y cambia de brazo.",
+    "consejos": "Mantén el tronco estable durante la tracción.",
+    "erroresHabituales": "Girar el torso para mover más carga o soltar el asa bruscamente.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=FWIZhkoxjoI"
+  },
+  "bm_plancha_frontal": {
+    "nombre": "Plancha Frontal",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Peso corporal",
+    "descripcion": "Trabajo isométrico para mantener alineado el tronco.",
+    "instrucciones": "Apoya antebrazos y puntas de los pies. Coloca los codos bajo los hombros y eleva la pelvis hasta alinear cabeza, tronco y piernas.",
+    "consejos": "Respira mientras sostienes la posición.",
+    "erroresHabituales": "Hundir la zona lumbar o elevar demasiado la cadera.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=3JCAPP4vfds"
+  },
+  "bm_plancha_lateral": {
+    "nombre": "Plancha Lateral",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Peso corporal",
+    "descripcion": "Estabilización lateral del tronco con apoyo en un antebrazo.",
+    "instrucciones": "Túmbate de lado y apoya el codo bajo el hombro. Eleva la cadera, alinea el cuerpo y repite en el otro lado.",
+    "consejos": "Mantén la pelvis orientada al frente.",
+    "erroresHabituales": "Dejar caer la cadera o rotar el pecho hacia el suelo.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=NiWUOTKOfAs"
+  },
+  "bm_dead_bug": {
+    "nombre": "Dead Bug",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Peso corporal",
+    "descripcion": "Control del tronco al mover brazo y pierna contrarios.",
+    "instrucciones": "Túmbate boca arriba con los brazos hacia el techo y las rodillas flexionadas sobre la cadera. Baja un brazo y la pierna opuesta, regresa y alterna.",
+    "consejos": "Acorta el recorrido si se separa la zona lumbar del suelo.",
+    "erroresHabituales": "Arquear la espalda o acelerar el cambio de lado.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=bxn9FBrt4-A"
+  },
+  "bm_bird_dog": {
+    "nombre": "Bird Dog",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Peso corporal",
+    "descripcion": "Estabilización del tronco en cuadrupedia.",
+    "instrucciones": "Apoya las manos bajo los hombros y las rodillas bajo las caderas. Extiende un brazo y la pierna contraria, vuelve y cambia de lado.",
+    "consejos": "Alárgate hacia delante y atrás sin elevar la pelvis.",
+    "erroresHabituales": "Girar las caderas o extender demasiado la espalda.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ZdAHe9_HeEw"
+  },
+  "bm_crunch_abdominal": {
+    "nombre": "Crunch Abdominal",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Peso corporal",
+    "descripcion": "Flexión corta del tronco para el recto abdominal.",
+    "instrucciones": "Túmbate boca arriba con rodillas flexionadas y pies apoyados. Acerca las costillas a la pelvis despegando los hombros y baja despacio.",
+    "consejos": "Mantén la zona lumbar apoyada.",
+    "erroresHabituales": "Tirar del cuello o incorporarte con impulso.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=OHct2T7U5Yo"
+  },
+  "bm_press_pallof_en_polea": {
+    "nombre": "Press Pallof en Polea",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Polea",
+    "descripcion": "Ejercicio de resistencia a la rotación del tronco.",
+    "instrucciones": "Colócate de lado a una polea situada a la altura del pecho. Con ambas manos, aleja el agarre del pecho y vuelve sin girar. Cambia de lado.",
+    "consejos": "Mantén los pies firmes y las rodillas ligeramente flexionadas.",
+    "erroresHabituales": "Girar hacia la polea o inclinarte para compensar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=aVxy0AkVoiM"
+  },
+  "bm_hip_thrust_con_barra": {
+    "nombre": "Hip Thrust con Barra",
+    "grupoMuscular": "Glúteos",
+    "equipamiento": "Barra y banco",
+    "descripcion": "Extensión de cadera con apoyo de la espalda en banco.",
+    "instrucciones": "Apoya la parte alta de la espalda en un banco estable y coloca la barra sobre la cadera. Empuja con los pies hasta alinear hombros, caderas y rodillas. Baja despacio.",
+    "consejos": "Termina la subida con los glúteos.",
+    "erroresHabituales": "Arquear la zona lumbar para ganar altura.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=b1nsBZm9sU8"
+  },
+  "bm_puente_de_gluteos": {
+    "nombre": "Puente de Glúteos",
+    "grupoMuscular": "Glúteos",
+    "equipamiento": "Peso corporal",
+    "descripcion": "Extensión de cadera desde el suelo.",
+    "instrucciones": "Túmbate boca arriba con los pies apoyados y las rodillas dobladas. Eleva la pelvis hasta alinear los hombros con las rodillas y vuelve con control.",
+    "consejos": "Haz una pausa arriba sin perder la alineación.",
+    "erroresHabituales": "Empujar con la espalda o separar los pies del suelo.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ptEzYltWC6I"
+  },
+  "bm_abduccion_de_cadera_en_maquina": {
+    "nombre": "Abducción de Cadera en Máquina",
+    "grupoMuscular": "Glúteos",
+    "equipamiento": "Máquina de abductores",
+    "descripcion": "Separación de los muslos contra resistencia.",
+    "instrucciones": "Siéntate con los apoyos por fuera de las piernas. Separa las rodillas de forma controlada y deja que se acerquen lentamente.",
+    "consejos": "Regula la apertura inicial a un rango cómodo.",
+    "erroresHabituales": "Rebotar al cerrar o mover el tronco.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=2vCRMi-lgJ4"
+  },
+  "bm_aduccion_de_cadera_en_maquina": {
+    "nombre": "Aducción de Cadera en Máquina",
+    "grupoMuscular": "Aductores",
+    "equipamiento": "Máquina de aductores",
+    "descripcion": "Trabajo de la cara interna del muslo.",
+    "instrucciones": "Ajusta los apoyos por dentro de los muslos. Acerca las piernas y vuelve despacio a la posición abierta.",
+    "consejos": "Usa una apertura que puedas controlar.",
+    "erroresHabituales": "Forzar la apertura o dejar caer las placas.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=1pvpUNigsZk"
+  },
+  "bm_zancada_inversa_con_mancuernas": {
+    "nombre": "Zancada Inversa con Mancuernas",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Mancuernas",
+    "descripcion": "Trabajo unilateral de piernas dando un paso atrás.",
+    "instrucciones": "Sujeta dos mancuernas a los lados. Retrocede con un pie, flexiona ambas rodillas y empuja con la pierna delantera para regresar. Alterna lados.",
+    "consejos": "Conserva el pie delantero apoyado por completo.",
+    "erroresHabituales": "Golpear la rodilla trasera contra el suelo o perder el equilibrio.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=RZKXLMxPF_I"
+  },
+  "bm_curl_femoral_sentado": {
+    "nombre": "Curl Femoral Sentado",
+    "grupoMuscular": "Isquiotibiales",
+    "equipamiento": "Máquina de curl femoral sentado",
+    "descripcion": "Flexión de rodilla sentado para la parte posterior del muslo.",
+    "instrucciones": "Alinea las rodillas con el eje de giro y ajusta la sujeción de los muslos. Lleva los talones hacia abajo y atrás y regresa despacio.",
+    "consejos": "Mantén la pelvis apoyada.",
+    "erroresHabituales": "Elevar la cadera o dejar que el peso estire las piernas de golpe.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=kU6YEyUzPcA"
+  },
+  "bm_elevacion_de_talones_sentado": {
+    "nombre": "Elevación de Talones Sentado",
+    "grupoMuscular": "Gemelos",
+    "equipamiento": "Máquina de gemelos sentado",
+    "descripcion": "Extensión del tobillo con rodillas flexionadas, con énfasis en el sóleo.",
+    "instrucciones": "Apoya el antepié en la plataforma y ajusta el acolchado sobre los muslos. Baja los talones y eleva la carga poniéndote de puntillas.",
+    "consejos": "Controla el recorrido en ambos sentidos.",
+    "erroresHabituales": "Rebotar abajo o mover las rodillas para impulsar el peso.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=-ClDK8lLPas"
+  },
+  "bm_flexiones_de_brazos": {
+    "nombre": "Flexiones de Brazos",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Peso corporal",
+    "descripcion": "Empuje horizontal con el peso del cuerpo.",
+    "instrucciones": "Apoya las manos algo más abiertas que los hombros y las puntas de los pies. Flexiona los codos para acercar el pecho al suelo y empuja para subir.",
+    "consejos": "Desplaza el cuerpo como una unidad.",
+    "erroresHabituales": "Dejar caer la pelvis o adelantar solo la cabeza.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=WDIpL0pjun0"
+  },
+  "bm_face_pull_con_cuerda": {
+    "nombre": "Face Pull con Cuerda",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Polea alta y cuerda",
+    "descripcion": "Tracción hacia la cara para la parte posterior de los hombros y la espalda alta.",
+    "instrucciones": "Sujeta la cuerda y retrocede para tensar el cable. Tira hacia la cara separando los extremos y vuelve con control.",
+    "consejos": "Mantén los codos elevados y el tronco estable.",
+    "erroresHabituales": "Balancearte hacia atrás o tirar hacia el abdomen.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=BwFDZGcM0Hc"
+  },
+  "bm_curl_inclinado_con_mancuernas": {
+    "nombre": "Curl Inclinado con Mancuernas",
+    "grupoMuscular": "Bíceps",
+    "equipamiento": "Mancuernas y banco inclinado",
+    "descripcion": "Flexión de codos con la espalda apoyada en un banco inclinado.",
+    "instrucciones": "Apoya la espalda y deja colgar los brazos. Flexiona los codos para subir las mancuernas y baja con control.",
+    "consejos": "Mantén los brazos cerca de los costados.",
+    "erroresHabituales": "Adelantar los codos para terminar o despegar la espalda.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=eSADGjh6Wf8"
+  },
+  "bm_fondos_en_paralelas": {
+    "nombre": "Fondos en Paralelas",
+    "grupoMuscular": "Tríceps",
+    "equipamiento": "Barras paralelas",
+    "descripcion": "Empuje con el peso corporal para tríceps y pecho.",
+    "instrucciones": "Apóyate en ambas barras con los brazos extendidos. Flexiona los codos hasta una profundidad cómoda y empuja para volver arriba.",
+    "consejos": "Mantén un descenso controlado.",
+    "erroresHabituales": "Balancear las piernas o forzar la profundidad.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=OgjaUueRiII"
+  }
+}

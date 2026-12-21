@@ -10,7 +10,24 @@ final class Entrenamiento implements Serializable {
     final String uid;
     final String rutinaId;
     final String id = UUID.randomUUID().toString();
-    final long inicio;
+    private static final long serialVersionUID = 1L;
+    Rutina plan;
+    long inicio;
+    private long ultimoReloj, ultimaFecha;
+
+    void guardarReloj(long ahora, long fecha) {
+        ultimoReloj = ahora;
+        ultimaFecha = fecha;
+    }
+
+    void ajustarReloj(long ahora, long fecha) {
+        // Si el teléfono se reinició, elapsedRealtime comienza de nuevo desde cero.
+        if (ultimaFecha == 0 || Math.abs((fecha - ultimaFecha) - (ahora - ultimoReloj)) < 3000) return;
+        long fuera = Math.max(0, fecha - ultimaFecha);
+        inicio = ahora - (ultimoReloj - inicio) - fuera;
+        if (descanso.activo()) descanso.iniciar(Math.max(0, descanso.restante(ultimoReloj) - fuera), ahora);
+        guardarReloj(ahora, fecha);
+    }
     // El reloj del dispositivo da la fecha. El reloj monotónico mide el tiempo transcurrido.
     final long fechaInicio = System.currentTimeMillis();
     long fechaFin;
@@ -28,6 +45,7 @@ final class Entrenamiento implements Serializable {
     }
 
     static final class Ejercicio implements Serializable {
+        private static final long serialVersionUID = 1L;
         final String nombre;
         final List<Serie> series = new ArrayList<>();
         int objetivo = 3;
@@ -66,6 +84,7 @@ final class Entrenamiento implements Serializable {
     }
 
     static final class Serie implements Serializable {
+        private static final long serialVersionUID = 1L;
         final double peso;
         final int reps, rir;
 
@@ -155,6 +174,7 @@ final class Entrenamiento implements Serializable {
     }
 
     static final class Descanso implements Serializable {
+        private static final long serialVersionUID = 1L;
         private long fin;
         private long pausa;
 

@@ -49,6 +49,29 @@
                 android:id="@+id/tvEjercicioActual"
                 style="@style/PanelTitle"
                 android:layout_marginTop="4dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <ImageView
+                    android:id="@+id/imagenEntreno"
+                    android:layout_width="88dp"
+                    android:layout_height="66dp"
+                    android:clipToOutline="true"
+                    android:background="@drawable/bg_card"
+                    android:importantForAccessibility="no"/>
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/demoEntreno"
+                    style="@style/Outline"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/ver_youtube"
+                    android:visibility="gone"/>
+            </LinearLayout>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -166,6 +189,11 @@
                 android:textSize="14sp"
                 android:layout_marginTop="8dp"
                 android:accessibilityLiveRegion="polite"/>
+            <TextView android:id="@+id/ultimaCarga" style="@style/DatoFicha"
+                android:visibility="gone" android:textColor="@color/ink"/>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/usarAnterior"
+                style="@style/BotonFicha" android:text="@string/usar_anterior"
+                android:textColor="@color/lima" android:visibility="gone"/>
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnConfigurar"
                 android:layout_width="match_parent"

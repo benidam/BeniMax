@@ -1,0 +1,15 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/canvas" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+        <ImageButton android:id="@+id/volverPlan" style="@style/VolverBiblioteca"/>
+        <TextView style="@style/ScreenTitle" android:text="@string/planificador"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView style="@style/BodyText" android:id="@+id/avisoPlan"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginVertical="12dp"/>
+        <LinearLayout android:id="@+id/diasPlan" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+</ScrollView>

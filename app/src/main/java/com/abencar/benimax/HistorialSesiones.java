@@ -25,11 +25,27 @@ public class HistorialSesiones extends ViewModel {
         return uid != null && uid.equals(FirebaseAuth.getInstance().getUid());
     }
 
+    private long desde, hasta;
+
+    void semana(Semana semana) {
+        if (Integer.valueOf(R.string.historial_cargando).equals(mensaje.getValue())) return;
+        limpiar();
+        desde = semana.limites[0];
+        hasta = semana.limites[7];
+        cargar();
+    }
+
     void cargar() {
         if (!esTitular() || Integer.valueOf(R.string.historial_cargando).equals(mensaje.getValue())) return;
         mensaje.setValue(R.string.historial_cargando);
+        siguientePagina();
+    }
+
+    private void siguientePagina() {
         Query consulta = FirebaseFirestore.getInstance().collection("usuarios").document(uid)
                 .collection("sesiones").orderBy("finMs", Query.Direction.DESCENDING).limit(PAGINA + 1);
+        if (hasta > 0) consulta = consulta.whereGreaterThanOrEqualTo("finMs", desde)
+                .whereLessThan("finMs", hasta);
         // El cursor conserva el orden incluso si dos sesiones terminan en el mismo milisegundo.
         if (cursor != null) consulta = consulta.startAfter(cursor);
         consulta.get(Source.SERVER).addOnCompleteListener(tarea -> {
@@ -57,6 +73,10 @@ public class HistorialSesiones extends ViewModel {
             }
             if (cantidad > 0) cursor = documentos.get(cantidad - 1);
             hayMas = documentos.size() > PAGINA;
+            if (hasta > 0 && hayMas) {
+                siguientePagina();
+                return;
+            }
             mensaje.setValue(sesiones.isEmpty() ? R.string.historial_vacio : 0);
         });
     }

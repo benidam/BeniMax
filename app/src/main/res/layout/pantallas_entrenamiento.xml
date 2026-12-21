@@ -83,6 +83,9 @@
                 android:text="@string/salir_entreno" />
 
             <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/guardarSalida" style="@style/BotonFicha"
+                android:text="@string/guardar_salida" />
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnContinuarEntreno"
                 style="@style/Outline"
                 android:layout_width="match_parent"

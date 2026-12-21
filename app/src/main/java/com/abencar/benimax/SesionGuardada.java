@@ -65,6 +65,17 @@ final class SesionGuardada {
         }
     }
 
+    // La consulta del historial ya viene ordenada por fecha de fin descendente.
+    static List<Serie> anteriores(List<SesionGuardada> historial, String movimiento, String excluir) {
+        List<Serie> filas = new ArrayList<>();
+        for (SesionGuardada sesion : historial) {
+            if (sesion.id.equals(excluir)) continue;
+            for (Serie serie : sesion.series) if (movimiento.equals(serie.ejercicio)) filas.add(serie);
+            if (!filas.isEmpty()) break;
+        }
+        return filas;
+    }
+
     static final class Serie {
         final String ejercicio;
         final long posicion, reps, rir;

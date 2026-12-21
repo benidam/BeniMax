@@ -21,12 +21,16 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity {
 
     private ListenerRegistration escuchaRutinas;
+    private HistorialSesiones historial;
+    private int consulta;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         configurarAccesos();
+        historial = new androidx.lifecycle.ViewModelProvider(this).get(HistorialSesiones.class);
+        historial.mensaje.observe(this, this::pintarSemana);
     }
 
     @Override
@@ -48,7 +52,62 @@ public class MainActivity extends AppCompatActivity {
         } else {
             saludo.setText(getString(R.string.dashboard_saludo_nombre, nombre.trim()));
         }
+        TextView hoy = findViewById(R.id.hoyPlan);
+        hoy.setText(PlanActivity.tituloHoy(PlanActivity.hoy(this, usuario.getUid()), null));
+        Entrenamiento pendiente = new BorradorEntreno(this, usuario.getUid()).leer();
+        android.widget.Button retomar = findViewById(R.id.retomar);
+        retomar.setVisibility(pendiente == null ? View.GONE : View.VISIBLE);
+        if (pendiente != null) {
+            retomar.setText(getString(R.string.continuar_sesion) + " · " + pendiente.plan.nombre);
+            retomar.setOnClickListener(v -> startActivity(new Intent(this, EntrenamientoActivity.class)
+                    .putExtra(Rutina.EXTRA, pendiente.plan).putExtra("retomar", pendiente.id)));
+        }
+        if (!historial.esTitular()) { finish(); return; }
+        historial.semana(new Semana(System.currentTimeMillis()));
         mostrarResumen(usuario.getUid());
+    }
+
+    private void pintarSemana(int estado) {
+        TextView resumen = findViewById(R.id.resumenSemana);
+        TextView ultima = findViewById(R.id.ultimaSesion);
+        int turno = ++consulta;
+        ultima.setText("");
+        if (!historial.esTitular()) { resumen.setText(""); return; }
+        if (estado != 0 && estado != R.string.historial_vacio) {
+            resumen.setText(estado);
+            return;
+        }
+        long segundos = 0;
+        for (SesionGuardada sesion : historial.sesiones) segundos += sesion.duracion;
+        segundos /= 1000;
+        int n = historial.sesiones.size();
+        resumen.setText(String.format(java.util.Locale.getDefault(), "Esta semana · %d %s · %02d:%02d:%02d",
+                n, n == 1 ? "sesión" : "sesiones", segundos / 3600, segundos / 60 % 60, segundos % 60));
+        if (n > 0) {
+            mostrarUltima(historial.sesiones.get(0));
+            return;
+        }
+        // Si esta semana está vacía basta leer una sesión, sin descargar el historial.
+        String uid = FirebaseAuth.getInstance().getUid();
+        FirebaseFirestore.getInstance().collection("usuarios").document(uid).collection("sesiones")
+                .orderBy("finMs", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(1)
+                .get(com.google.firebase.firestore.Source.SERVER).addOnCompleteListener(this, t -> {
+                    if (turno != consulta || !historial.esTitular()) return;
+                    if (!t.isSuccessful()) { ultima.setText(R.string.historial_error); return; }
+                    if (t.getResult().isEmpty()) { ultima.setText(R.string.historial_vacio); return; }
+                    DocumentSnapshot d = t.getResult().getDocuments().get(0);
+                    try {
+                        mostrarUltima(new SesionGuardada(d.getId(), uid, d.getData()));
+                    } catch (IllegalArgumentException error) {
+                        ultima.setText(R.string.historial_invalido);
+                    }
+                });
+    }
+
+    private void mostrarUltima(SesionGuardada s) {
+        String fecha = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,
+                java.text.DateFormat.SHORT).format(new java.util.Date(s.fin));
+        ((TextView) findViewById(R.id.ultimaSesion)).setText("Último entrenamiento · " + s.nombre + "\n" + fecha);
     }
 
     private void mostrarResumen(String uid) {
@@ -77,6 +136,12 @@ public class MainActivity extends AppCompatActivity {
                     for (DocumentSnapshot rutina : rutinas) {
                         if (!Boolean.TRUE.equals(rutina.get("archivada"))) activas.add(rutina);
                     }
+                    String id = PlanActivity.hoy(this, uid);
+                    String prevista = null;
+                    for (DocumentSnapshot r : activas) {
+                        if (r.getId().equals(id) && r.get("nombre") instanceof String) prevista = r.getString("nombre");
+                    }
+                    ((TextView) findViewById(R.id.hoyPlan)).setText(PlanActivity.tituloHoy(id, prevista));
                     if (activas.isEmpty()) {
                         total.setText(R.string.rutinas_vacio);
                         return;
@@ -122,6 +187,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void configurarAccesos() {
+        findViewById(R.id.abrirPlan).setOnClickListener(v -> startActivity(new Intent(this, PlanActivity.class)));
         // El entrenamiento empieza eligiendo la rutina que contiene sus ejercicios.
         View.OnClickListener elegirRutina = v -> startActivity(new Intent(this, MisRutinasActivity.class)
                 .putExtra(MisRutinasActivity.EXTRA_ENTRENAR, true));

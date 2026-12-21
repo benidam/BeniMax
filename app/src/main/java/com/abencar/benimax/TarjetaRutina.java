@@ -39,6 +39,7 @@ final class TarjetaRutina {
 
     static String objetivo(Resources recursos, Rutina.Paso paso) {
         String series = recursos.getQuantityString(R.plurals.rutina_series, paso.series, paso.series);
-        return paso.repeticiones.isEmpty() ? series : recursos.getString(R.string.rutina_reps, series, paso.repeticiones);
+        String objetivo = paso.repeticiones.isEmpty() ? series : recursos.getString(R.string.rutina_reps, series, paso.repeticiones);
+        return objetivo + (paso.descanso == 0 ? " · Sin descanso" : " · " + paso.descanso + " s de descanso");
     }
 }

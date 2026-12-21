@@ -32,6 +32,10 @@ public class EntrenamientoActivity extends AppCompatActivity {
     private static final String EN_RESUMEN = "enResumen";
     private static final int DIRECTO = 0;
     private static final int RESUMEN = 1;
+    private final ImagenesEjercicio imagenes = new ImagenesEjercicio();
+    private final ArrayList<EjercicioCatalogo> catalogo = new ArrayList<>();
+    private VideoEjercicio reproductor;
+    private HistorialSesiones historial;
     private Entrenamiento sesion;
     private RegistroSeries registro;
     private EditText peso, reps, rir;
@@ -52,17 +56,26 @@ public class EntrenamientoActivity extends AppCompatActivity {
         }
 
         registro = new ViewModelProvider(this).get(RegistroSeries.class);
+        registro.archivo = new BorradorEntreno(this, uid);
+        boolean recuperarSerie = false;
         if (registro.entrenamiento == null) {
-            Entrenamiento anterior = estado == null ? null : (Entrenamiento) estado.getSerializable(ESTADO);
-            // Aplicar los objetivos una sola vez. Un giro conserva los ajustes del directo.
-            registro.entrenamiento = anterior == null ? plan.iniciar(ahora()) : anterior;
-            // Tras la muerte del proceso ya no hay callback. El reintento conserva el mismo ID.
-            if (anterior != null && anterior.pendiente != null) {
-                anterior.resolver(false, ahora());
-                Toast.makeText(this, R.string.confirmacion_desconocida, Toast.LENGTH_LONG).show();
+            Entrenamiento anterior = registro.archivo.leer();
+            String solicitado = getIntent().getStringExtra("retomar");
+            if (estado != null && anterior == null) anterior = (Entrenamiento) estado.getSerializable(ESTADO);
+            if (solicitado != null && (anterior == null || !solicitado.equals(anterior.id))) {
+                finish();
+                return;
             }
+            if (anterior != null && !plan.id.equals(anterior.rutinaId)) {
+                Toast.makeText(this, "Continúa o finaliza primero " + anterior.plan.nombre, Toast.LENGTH_LONG).show();
+                finish();
+                return;
+            }
+            registro.entrenamiento = anterior == null ? plan.iniciar(ahora()) : anterior;
+            recuperarSerie = anterior != null && anterior.pendiente != null;
         }
         sesion = registro.entrenamiento;
+        plan = sesion.plan;
         if (!uid.equals(sesion.uid) || !plan.id.equals(sesion.rutinaId)) {
             cerrarPorSesion();
             return;
@@ -79,8 +92,20 @@ public class EntrenamientoActivity extends AppCompatActivity {
         guardar = findViewById(R.id.btnGuardarSerie);
         reloj = findViewById(R.id.tvTemporizador);
         pausa = findViewById(R.id.btnPausa);
+        historial = new ViewModelProvider(this).get(HistorialSesiones.class);
+        historial.mensaje.observe(this, mensaje -> mostrarAnterior());
+        if (historial.mensaje.getValue() == null) historial.cargar();
         configurarBotones();
+        CatalogoEjercicios.cargar((lista, cache, error) -> {
+            if (isFinishing() || isDestroyed() || error != 0) return;
+            catalogo.addAll(lista);
+            // La respuesta tardía nunca debe volver a rellenar los campos de la serie.
+            mostrarDemo(sesion.actual().nombre);
+        });
         mostrarEjercicio();
+        if (recuperarSerie) registro.comprobarSerie();
+        persistir();
+        observarEntradas();
         if (sesion.fechaFin != 0 || (estado != null && estado.getBoolean(EN_RESUMEN))) resumen();
         if (sesion.fechaFin != 0 && registro.cierre.getValue() == null) {
             registro.cierre.setValue(RegistroSeries.Cierre.ERROR);
@@ -110,8 +135,11 @@ public class EntrenamientoActivity extends AppCompatActivity {
         findViewById(R.id.btnContinuarEntreno).setOnClickListener(v -> continuar());
         findViewById(R.id.btnCerrarEntreno).setOnClickListener(v -> {
             if (sesion.pendiente != null) return;
-            if (sesion.realizadas() == 0) finish();
+            if (sesion.realizadas() == 0) { registro.retirar(); finish(); }
             else registro.finalizar(nombreRutina);
+        });
+        findViewById(R.id.guardarSalida).setOnClickListener(v -> {
+            if (persistir()) finish();
         });
         findViewById(R.id.btnSalirSinHistorial).setOnClickListener(v -> confirmarSalida());
         pausa.setOnClickListener(v -> alternarDescanso());
@@ -144,6 +172,8 @@ public class EntrenamientoActivity extends AppCompatActivity {
         int total = sesion.ejercicios.size();
         texto(R.id.tvPosicion, getString(R.string.posicion, sesion.indice + 1, total));
         texto(R.id.tvEjercicioActual, e.nombre);
+        mostrarDemo(e.nombre);
+        mostrarAnterior();
         texto(R.id.tvSerie, e.completo() ? getString(R.string.series_completas, e.objetivo)
                 : getString(R.string.serie_actual, e.series.size() + 1, e.objetivo));
         mostrarProgreso();
@@ -164,6 +194,77 @@ public class EntrenamientoActivity extends AppCompatActivity {
         findViewById(R.id.btnConfigurar).setEnabled(libre);
         findViewById(R.id.btnAnterior).setEnabled(libre && sesion.indice > 0);
         findViewById(R.id.btnSiguienteEjercicio).setEnabled(libre && sesion.indice < total - 1);
+    }
+
+    private void mostrarAnterior() {
+        Button usar = findViewById(R.id.usarAnterior);
+        usar.setVisibility(View.GONE);
+        texto(R.id.ultimaCarga, "");
+        if (!historial.esTitular() || sesion.fechaFin != 0) return;
+        Integer estado = historial.mensaje.getValue();
+        if (estado == null || estado == R.string.historial_vacio) return;
+        if (estado != 0) {
+            texto(R.id.ultimaCarga, getString(estado));
+            if (estado == R.string.historial_error) {
+                usar.setText(R.string.catalogo_reintentar);
+                usar.setVisibility(View.VISIBLE);
+                usar.setOnClickListener(v -> historial.cargar());
+            }
+            return;
+        }
+        java.util.List<SesionGuardada.Serie> series = SesionGuardada.anteriores(
+                historial.sesiones, sesion.actual().nombre, sesion.id);
+        if (series.isEmpty()) {
+            if (historial.hayMas) historial.cargar();
+            return;
+        }
+        StringBuilder detalle = new StringBuilder("Última sesión");
+        String[] opciones = new String[series.size()];
+        for (int i = 0; i < series.size(); i++) {
+            SesionGuardada.Serie s = series.get(i);
+            opciones[i] = "Serie " + (i + 1) + " · " + NumberFormat.getInstance().format(s.peso)
+                    + " kg × " + s.reps + " · RIR " + s.rir;
+            detalle.append("\n").append(opciones[i]);
+        }
+        texto(R.id.ultimaCarga, detalle.toString());
+        if (sesion.pendiente != null || sesion.actual().completo()) return;
+        usar.setVisibility(View.VISIBLE);
+        usar.setText(R.string.usar_anterior);
+        usar.setOnClickListener(v -> new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
+                .setTitle(R.string.usar_anterior).setItems(opciones, (d, i) -> {
+                    SesionGuardada.Serie s = series.get(i);
+                    String kg = java.math.BigDecimal.valueOf(s.peso).stripTrailingZeros().toPlainString();
+                    if (kg.length() > 9 || s.reps > 99999 || s.rir > 99999) {
+                        Toast.makeText(this, "Valores fuera del rango del formulario", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    peso.setText(kg);
+                    reps.setText(String.valueOf(s.reps));
+                    rir.setText(String.valueOf(s.rir));
+                    persistir();
+                }).show());
+    }
+
+    private void mostrarDemo(String nombre) {
+        // Las rutinas guardan nombres. Si hay homónimos evitamos mostrar un vídeo equivocado.
+        EjercicioCatalogo encontrado = null;
+        for (EjercicioCatalogo ejercicio : catalogo) {
+            if (!ejercicio.nombre.equals(nombre)) continue;
+            if (encontrado != null) {
+                encontrado = null;
+                break;
+            }
+            encontrado = ejercicio;
+        }
+        EjercicioCatalogo actual = encontrado;
+        imagenes.mostrar(findViewById(R.id.imagenEntreno), actual);
+        View boton = findViewById(R.id.demoEntreno);
+        boolean disponible = actual != null && actual.tieneVideo();
+        boton.setVisibility(disponible ? View.VISIBLE : View.GONE);
+        boton.setOnClickListener(disponible ? v -> {
+            guardarBorrador();
+            reproductor = new VideoEjercicio(this, actual);
+        } : null);
     }
 
     private void mostrarProgreso() {
@@ -188,6 +289,30 @@ public class EntrenamientoActivity extends AppCompatActivity {
                     NumberFormat.getInstance().format(serie.peso), serie.reps, serie.rir));
         }
         texto(R.id.tvGuardadas, TextUtils.join("\n", filas));
+    }
+
+    private boolean persistir() {
+        if (peso == null || registro.terminado) return false;
+        guardarBorrador();
+        if (registro.persistir()) return true;
+        Toast.makeText(this, "No se pudo guardar el borrador local", Toast.LENGTH_LONG).show();
+        return false;
+    }
+
+    private final Runnable guardarCambios = this::persistir;
+
+    private void observarEntradas() {
+        android.text.TextWatcher cambios = new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int inicio, int n, int despues) {}
+            public void onTextChanged(CharSequence s, int inicio, int antes, int n) {}
+            public void afterTextChanged(android.text.Editable texto) {
+                peso.removeCallbacks(guardarCambios);
+                peso.postDelayed(guardarCambios, 300);
+            }
+        };
+        peso.addTextChangedListener(cambios);
+        reps.addTextChangedListener(cambios);
+        rir.addTextChangedListener(cambios);
     }
 
     private void guardarBorrador() {
@@ -271,6 +396,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
 
     private void actualizarReloj() {
         if (contador != null) contador.cancel();
+        persistir();
         if (sesion.fechaFin != 0) return;
         Entrenamiento.Descanso descanso = sesion.descanso;
         long restante = descanso.restante(ahora());
@@ -334,6 +460,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         }
         texto(R.id.resumenTotales, mensaje);
         if (sesion.fechaFin == 0) {
+            findViewById(R.id.guardarSalida).setEnabled(sesion.pendiente == null);
             boolean pendiente = sesion.pendiente != null;
             findViewById(R.id.btnCerrarEntreno).setEnabled(!pendiente);
             findViewById(R.id.btnSalirSinHistorial).setVisibility(pendiente ? View.VISIBLE : View.GONE);
@@ -358,6 +485,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         actualizarReloj();
         actualizarResumen();
         boolean enviando = estado == RegistroSeries.Cierre.ENVIANDO;
+        findViewById(R.id.guardarSalida).setEnabled(!enviando);
         int aviso = R.string.sesion_error;
         if (enviando) aviso = R.string.sesion_enviando;
         if (estado == RegistroSeries.Cierre.PERMISO) aviso = R.string.sesion_permiso;
@@ -375,7 +503,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setMessage(R.string.sesion_confirmar_salida)
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.sesion_salir, (dialogo, boton) -> finish()).show();
+                .setPositiveButton(R.string.sesion_salir, (dialogo, boton) -> { registro.retirar(); finish(); }).show();
     }
 
     private void resumen() {
@@ -414,7 +542,23 @@ public class EntrenamientoActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onDestroy() {
+        imagenes.cerrar();
+        super.onDestroy();
+    }
+
+    @Override
+    protected void onPause() {
+        if (peso != null) {
+            peso.removeCallbacks(guardarCambios);
+            persistir();
+        }
+        super.onPause();
+    }
+
+    @Override
     protected void onStop() {
+        if (reproductor != null) reproductor.cerrar();
         if (contador != null) contador.cancel();
         super.onStop();
     }

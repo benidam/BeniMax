@@ -26,6 +26,35 @@ public class RutinaTest {
     }
 
     @Test
+    public void desdeBibliotecaConservaObjetivosYNoModificaElOriginal() {
+        Rutina original = leer(antigua());
+        original.pasos.set(0, new Rutina.Paso("Remo", 5, "12"));
+        Rutina copia = original.borrador();
+        copia.anadirEjercicio("Remo");
+        assertEquals(2, original.pasos.size());
+        assertEquals(3, copia.pasos.get(2).series);
+        copia.pasos.set(2, new Rutina.Paso("Remo", 4, "9"));
+        Rutina guardada = leer(copia.datosPlan());
+        assertEquals(5, guardada.pasos.get(0).series);
+        assertEquals("12", guardada.pasos.get(0).repeticiones);
+        assertEquals(4, guardada.pasos.get(2).series);
+        assertEquals("9", guardada.pasos.get(2).repeticiones);
+    }
+
+    @Test
+    public void desdeBibliotecaSoloAnadeNombresValidosEnRutinasActivas() {
+        Rutina nueva = new Rutina("a", null, false);
+        nueva.anadirEjercicio(null);
+        nueva.anadirEjercicio("  ");
+        nueva.anadirEjercicio(" Remo ");
+        assertEquals(1, nueva.pasos.size());
+        assertEquals("Remo", nueva.pasos.get(0).nombre);
+        Rutina archivada = new Rutina("a", "r", true);
+        archivada.anadirEjercicio("Remo");
+        assertTrue(archivada.pasos.isEmpty());
+    }
+
+    @Test
     public void antiguaSinArchivadaNiObjetivosSigueActivaSinMigracion() {
         Map<String, Object> datos = antigua();
         Rutina rutina = leer(datos);

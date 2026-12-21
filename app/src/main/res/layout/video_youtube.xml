@@ -1,0 +1,47 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/marcoVideo"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/canvas">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/tituloVideo"
+            style="@style/PanelTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:maxLines="2"
+            android:ellipsize="end" />
+        <WebView
+            android:id="@+id/webVideo"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+        <TextView
+            android:id="@+id/errorVideo"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:padding="20dp"
+            android:visibility="gone"
+            android:text="@string/fallo_youtube" />
+        <Button
+            android:id="@+id/abrirYoutube"
+            style="@style/Action"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:backgroundTint="@color/lima"
+            android:text="@string/abrir_youtube" />
+        <Button
+            android:id="@+id/cerrarVideo"
+            style="@style/BotonFicha"
+            android:text="@string/cerrar_video" />
+    </LinearLayout>
+</FrameLayout>

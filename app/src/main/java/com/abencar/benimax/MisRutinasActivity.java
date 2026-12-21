@@ -28,7 +28,7 @@ public class MisRutinasActivity extends AppCompatActivity {
     private ListenerRegistration escucha;
     private List<Rutina> rutinas = new ArrayList<>();
     private int aviso;
-    private String uid;
+    private String uid, ejercicio;
 
     @Override
     protected void onCreate(Bundle guardado) {
@@ -38,8 +38,13 @@ public class MisRutinasActivity extends AppCompatActivity {
         estado = findViewById(R.id.estadoRutinas);
         archivo = findViewById(R.id.btnArchivo);
         entrenar = getIntent().getBooleanExtra(EXTRA_ENTRENAR, false);
-        archivadas = !entrenar && guardado != null && guardado.getBoolean("archivadas");
-        if (!entrenar) {
+        if (!entrenar) ejercicio = getIntent().getStringExtra(CrearRutinaActivity.EXTRA_EJERCICIO);
+        archivadas = !entrenar && ejercicio == null && guardado != null && guardado.getBoolean("archivadas");
+        if (ejercicio != null) {
+            archivo.setVisibility(View.VISIBLE);
+            archivo.setText(R.string.nueva_desde_biblioteca);
+            archivo.setOnClickListener(v -> editar(null));
+        } else if (!entrenar) {
             archivo.setVisibility(View.VISIBLE);
             archivo.setOnClickListener(v -> {
                 archivadas = !archivadas;
@@ -84,7 +89,10 @@ public class MisRutinasActivity extends AppCompatActivity {
     private void mostrarLista() {
         TextView titulo = findViewById(R.id.tituloRutinas);
         TextView descripcion = findViewById(R.id.descripcionRutinas);
-        if (entrenar) {
+        if (ejercicio != null) {
+            titulo.setText(R.string.anadir_a_rutina);
+            descripcion.setText(getString(R.string.elegir_rutina, ejercicio));
+        } else if (entrenar) {
             titulo.setText(R.string.dashboard_entrenar);
             descripcion.setText(R.string.rutinas_entrenar_desc);
         } else {
@@ -122,7 +130,8 @@ public class MisRutinasActivity extends AppCompatActivity {
             detalle += " · " + getString(R.string.rutina_creada, dia);
         }
         TarjetaRutina tarjeta = new TarjetaRutina(contenedor, titulo(rutina), detalle, () -> consultar(rutina));
-        if (entrenar) return;
+        if (entrenar || ejercicio != null) return;
+        tarjeta.opcion(R.string.duplicar, () -> editar(rutina.duplicar()));
         if (rutina.archivada) {
             tarjeta.opcion(R.string.rutina_recuperar, () -> cambiarArchivo(rutina));
         } else {
@@ -132,6 +141,10 @@ public class MisRutinasActivity extends AppCompatActivity {
     }
 
     private void consultar(Rutina rutina) {
+        if (ejercicio != null) {
+            editar(rutina);
+            return;
+        }
         int series = rutina.totalSeries();
         StringBuilder resumen = new StringBuilder(cantidad(rutina)).append(" · ")
                 .append(getResources().getQuantityString(R.plurals.rutina_series, series, series));
@@ -178,7 +191,11 @@ public class MisRutinasActivity extends AppCompatActivity {
     }
 
     private void editar(Rutina rutina) {
-        startActivity(new Intent(this, CrearRutinaActivity.class).putExtra(Rutina.EXTRA, rutina));
+        Intent editor = new Intent(this, CrearRutinaActivity.class);
+        if (rutina != null) editor.putExtra(Rutina.EXTRA, rutina);
+        if (ejercicio != null) editor.putExtra(CrearRutinaActivity.EXTRA_EJERCICIO, ejercicio);
+        startActivity(editor);
+        if (ejercicio != null) finish();
     }
 
     private void confirmarArchivo(Rutina rutina) {

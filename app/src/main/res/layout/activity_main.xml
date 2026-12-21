@@ -75,6 +75,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
+                            android:id="@+id/hoyPlan"
                             android:text="@string/start_desc" />
                     </LinearLayout>
 
@@ -86,6 +87,11 @@
                         android:src="@drawable/mancuerna_dashboard" />
                 </LinearLayout>
 
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/abrirPlan"
+                    style="@style/BotonFicha" android:text="@string/planificador" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/retomar"
+                    style="@style/BotonFicha" android:visibility="gone" android:textColor="@color/lima"
+                    android:text="@string/continuar_sesion" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnComenzarEntreno"
                     android:layout_width="match_parent"
@@ -202,6 +208,11 @@
                     android:layout_height="wrap_content"
                     android:text="@string/dashboard_resumen" />
 
+                <TextView android:id="@+id/resumenSemana" style="@style/DatoFicha"
+                    android:textColor="@color/lima" android:textStyle="bold"
+                    android:accessibilityLiveRegion="polite" />
+                <TextView android:id="@+id/ultimaSesion" style="@style/DatoFicha"
+                    android:textColor="@color/ink" />
                 <TextView
                     android:id="@+id/tvTotalRutinas"
                     style="@style/BodyText"

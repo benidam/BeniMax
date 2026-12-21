@@ -1,0 +1,188 @@
+{
+  "2sA6Bf2s4jP7GHgXPHSF": {
+    "nombre": "Curl Femoral Tumbado",
+    "grupoMuscular": "Isquiotibiales",
+    "equipamiento": "Máquina de curl femoral tumbado",
+    "descripcion": "Flexión de rodillas boca abajo para trabajar la parte posterior del muslo.",
+    "instrucciones": "Alinea las rodillas con el eje de la máquina. Coloca el rodillo por encima de los talones. Acerca los talones a los glúteos y baja despacio.",
+    "consejos": "Mantén la pelvis en contacto con el banco.",
+    "erroresHabituales": "Levantar la cadera o soltar el peso en la bajada.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=9xbBr5Ytl8c"
+  },
+  "3dihpZiRhvBIOEBZk81L": {
+    "nombre": "Dominadas",
+    "grupoMuscular": "Espalda",
+    "musculosSecundarios": "Bíceps, deltoides posterior",
+    "equipamiento": "Barra de dominadas",
+    "descripcion": "Tracción vertical en la que elevas el cuerpo hacia una barra fija.",
+    "instrucciones": "Cuélgate con las palmas hacia delante. Lleva los codos hacia los costados hasta superar la barra con la barbilla. Desciende con control.",
+    "consejos": "Mantén las piernas quietas y la mirada al frente.",
+    "erroresHabituales": "Balancear el cuerpo o adelantar la cabeza para alcanzar la barra.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=nO8pU3aujio"
+  },
+  "46VBmb10CwqYrXIbhsQF": {
+    "nombre": "Jalón al Pecho",
+    "grupoMuscular": "Espalda",
+    "musculosSecundarios": "Bíceps, deltoides posterior",
+    "equipamiento": "Polea alta con barra",
+    "descripcion": "Tracción vertical desde una posición sentada que trabaja el dorsal ancho.",
+    "instrucciones": "Ajusta el apoyo de los muslos. Sujeta la barra con las palmas hacia delante. Tira hacia la parte alta del pecho y vuelve a extender los brazos con control.",
+    "consejos": "Dirige los codos hacia abajo y mantén estable el torso.",
+    "erroresHabituales": "Echar el cuerpo hacia atrás para mover la carga o llevar la barra tras la nuca.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=qPzIRmtxK24"
+  },
+  "4ACItMngOfTEa6xWhR9G": {
+    "nombre": "Extensiones de Cuádriceps",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Máquina de extensión de piernas",
+    "descripcion": "Extensión de rodillas desde una posición sentada para trabajar la parte anterior del muslo.",
+    "instrucciones": "Ajusta el respaldo para alinear las rodillas con el eje. Sitúa el rodillo sobre las espinillas, justo por encima de los tobillos. Estira las rodillas y baja despacio.",
+    "consejos": "Mantén la espalda y la pelvis apoyadas.",
+    "erroresHabituales": "Dar una patada brusca o dejar caer las placas.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=OMy3yMefd1g"
+  },
+  "4mp5jkr9UD4B8u0u2UWF": {
+    "nombre": "Curl Martillo",
+    "grupoMuscular": "Bíceps",
+    "musculosSecundarios": "Braquial, braquiorradial",
+    "equipamiento": "Mancuernas",
+    "descripcion": "Flexión de codos con las palmas enfrentadas durante todo el recorrido.",
+    "instrucciones": "Deja los brazos a los lados con una mancuerna en cada mano. Acerca las pesas a los hombros sin girar las muñecas y vuelve a bajar.",
+    "consejos": "Mantén los codos cerca del torso.",
+    "erroresHabituales": "Balancearte o convertir el movimiento en un curl con las palmas hacia arriba.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=C3F8SFpwckc"
+  },
+  "CdcPRpmdrecl2UsZJKD7": {
+    "nombre": "Press Militar con Mancuernas",
+    "grupoMuscular": "Hombros",
+    "musculosSecundarios": "Tríceps, deltoides lateral",
+    "equipamiento": "Mancuernas",
+    "descripcion": "Empuje vertical de pie que trabaja principalmente la parte anterior del hombro.",
+    "instrucciones": "Coloca las mancuernas a la altura de los hombros. Afirma el abdomen y empuja hacia arriba hasta extender los brazos. Vuelve al inicio con control.",
+    "consejos": "Mantén las muñecas sobre los codos y el torso estable.",
+    "erroresHabituales": "Tomar impulso con las piernas o arquear mucho la espalda.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=bmy7tIopNt4"
+  },
+  "GPinrgSXFbGBVKKwV9wg": {
+    "nombre": "Pull-over en Polea"
+  },
+  "MDL1HYwG1iikCPjagSzj": {
+    "nombre": "Sentadilla Libre"
+  },
+  "OS0sSDOSDpEYwYURAFvv": {
+    "nombre": "Sentadilla Búlgara",
+    "grupoMuscular": "Glúteos",
+    "equipamiento": "Banco",
+    "descripcion": "Sentadilla con el pie trasero elevado que trabaja los glúteos y los cuádriceps de la pierna adelantada.",
+    "instrucciones": "De espaldas al banco, apoya un pie detrás sobre él. Flexiona la rodilla y la cadera delanteras para bajar. Empuja el suelo con el pie delantero para subir. Cambia de lado.",
+    "consejos": "Ajusta la distancia al banco para mantener el pie delantero completamente apoyado.",
+    "erroresHabituales": "Impulsarte con la pierna de atrás o levantar el talón delantero.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=SkNsa3eBwLA"
+  },
+  "Vbc8hQj6mj1dzVn85iY8": {
+    "nombre": "Aperturas en Polea"
+  },
+  "Xnxd1LilOw7DT3PTcU5i": {
+    "nombre": "Press de Banca Plano",
+    "grupoMuscular": "Pecho",
+    "musculosSecundarios": "Tríceps, deltoides anterior",
+    "equipamiento": "Banco plano y barra",
+    "descripcion": "Empuje horizontal con barra desde un banco plano.",
+    "instrucciones": "Túmbate con los pies firmes y los omóplatos juntos. Sujeta la barra algo más allá de los hombros. Bájala hacia el pecho y empuja hasta extender los brazos.",
+    "consejos": "Mantén los glúteos apoyados y controla el descenso.",
+    "erroresHabituales": "Rebotar la barra sobre el pecho o levantar la pelvis.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=CayG6UYqL8g"
+  },
+  "br08M1oGnRTSXISUyu5f": {
+    "nombre": "Extensión de Tríceps en Polea",
+    "grupoMuscular": "Tríceps",
+    "equipamiento": "Polea alta con barra",
+    "descripcion": "Extensión de codos de pie con la barra de la polea delante del cuerpo.",
+    "instrucciones": "Sujeta la barra con las palmas hacia abajo. Acerca los codos al torso y extiéndelos hasta llevar la barra hacia los muslos. Vuelve a flexionarlos despacio.",
+    "consejos": "Mantén la parte superior de los brazos quieta.",
+    "erroresHabituales": "Mover los hombros o inclinar el tronco para empujar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=mcae9hNQn50"
+  },
+  "btaakevpu5Pg6fDDbGNo": {
+    "nombre": "Pájaros en Máquina"
+  },
+  "cPbsXpytxxb1UegiLVam": {
+    "nombre": "Prensa Inclinada",
+    "grupoMuscular": "Cuádriceps",
+    "musculosSecundarios": "Isquiotibiales",
+    "equipamiento": "Prensa inclinada",
+    "descripcion": "Empuje de una plataforma inclinada que trabaja cuádriceps, glúteos y aductores.",
+    "instrucciones": "Apoya la espalda y la pelvis en el respaldo. Coloca ambos pies en la plataforma. Flexiona las rodillas y las caderas hasta donde mantengas el apoyo. Empuja para volver.",
+    "consejos": "Haz que las rodillas sigan la dirección de los pies.",
+    "erroresHabituales": "Bajar hasta despegar la pelvis o levantar los talones.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=KdT2g0iSdG0"
+  },
+  "jQdub4FBA2Me5soWjs0E": {
+    "nombre": "Peso Muerto Rumano",
+    "grupoMuscular": "Isquiotibiales",
+    "musculosSecundarios": "Aductores, flexores del antebrazo",
+    "equipamiento": "Barra",
+    "descripcion": "Movimiento de cadera con barra que trabaja los isquiotibiales y los glúteos.",
+    "instrucciones": "Empieza de pie con la barra junto a los muslos y las rodillas algo flexionadas. Lleva la cadera atrás mientras bajas la barra cerca de las piernas. Extiende la cadera para volver.",
+    "consejos": "Termina la bajada antes de perder la posición de la espalda.",
+    "erroresHabituales": "Separar la barra del cuerpo o bajar flexionando cada vez más las rodillas.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=SOYfVYuZ_vQ"
+  },
+  "kT7L6zBTKFBFBdx7ut1B": {
+    "nombre": "Curl de Bíceps con Barra",
+    "grupoMuscular": "Bíceps",
+    "musculosSecundarios": "Flexores del antebrazo",
+    "equipamiento": "Barra",
+    "descripcion": "Flexión de ambos codos con las palmas hacia arriba para trabajar bíceps y braquial.",
+    "instrucciones": "Sujeta la barra delante de los muslos. Flexiona los codos para elevarla hacia los hombros y desciende lentamente hasta la posición inicial.",
+    "consejos": "Mantén las muñecas alineadas con los antebrazos.",
+    "erroresHabituales": "Tomar impulso con la cadera o desplazar mucho los codos hacia delante.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=s4at2zXX9Dk"
+  },
+  "m8jHSNHnh17ouyJ5UOaW": {
+    "material": true,
+    "nombre": "Press de banca inclinado ( en máquina Smith )",
+    "nota": "Músculos involucrados : Pectoral Mayor (hincapié en la parte clavicular) , Tríceps. "
+  },
+  "ocnooRrNW4zgAdy2dO5A": {
+    "nombre": "Elevación de Talones de Pie",
+    "grupoMuscular": "Gemelos",
+    "equipamiento": "Máquina de gemelos de pie",
+    "descripcion": "Elevación de los talones de pie mediante el movimiento del tobillo.",
+    "instrucciones": "Coloca la parte delantera de los pies sobre el soporte y ajusta las almohadillas a los hombros. Eleva los talones, haz una pausa y bájalos despacio.",
+    "consejos": "Mantén estable el ángulo de las rodillas.",
+    "erroresHabituales": "Rebotar en la parte baja o empujar doblando y estirando las rodillas.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=VArtkSV3eN0"
+  },
+  "oqaibzT0i89O5pQYPpEV": {
+    "nombre": "Press Francés"
+  },
+  "rYhdZ70gbenUfduWd4hr": {
+    "nombre": "Elevaciones Laterales"
+  },
+  "ri2TappMtFYwv9vyI6mp": {
+    "nombre": "Remo Unilateral en Máquina"
+  },
+  "tJfBGL8YGZtT8ZwVnMLY": {
+    "nombre": "Press Inclinado con Mancuernas",
+    "grupoMuscular": "Pecho",
+    "musculosSecundarios": "Tríceps, deltoides anterior",
+    "equipamiento": "Banco inclinado y mancuernas",
+    "descripcion": "Empuje con mancuernas sobre un respaldo inclinado que pone énfasis en la parte superior del pecho.",
+    "instrucciones": "Inclina el banco entre 30 y 45 grados. Apoya los pies y coloca las mancuernas a los lados del pecho. Empuja hacia arriba y baja ambas pesas con control.",
+    "consejos": "Mantén los antebrazos aproximadamente verticales al bajar.",
+    "erroresHabituales": "Chocar las pesas arriba o despegar los hombros del respaldo.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=o_jrAnrSkUc"
+  },
+  "tZY4oPIfJNy1At2fYinw": {
+    "nombre": "Remo con Barra",
+    "grupoMuscular": "Espalda",
+    "musculosSecundarios": "Bíceps, flexores del antebrazo",
+    "equipamiento": "Barra",
+    "descripcion": "Tracción con el torso inclinado que trabaja dorsales, trapecios y deltoides posteriores.",
+    "instrucciones": "Sujeta la barra con las palmas hacia atrás. Lleva la cadera atrás e inclina el torso con las rodillas algo flexionadas. Acerca la barra al abdomen y vuelve a extender los brazos.",
+    "consejos": "Mantén estable la inclinación del torso en cada repetición.",
+    "erroresHabituales": "Enderezarte para lanzar la barra o dejarla caer al bajar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=CDpMyeaBT64"
+  }
+}

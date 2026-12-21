@@ -57,18 +57,22 @@ public class CrearRutinaActivity extends AppCompatActivity {
         datos = new RutinasUsuario(uid);
         guardado = new ViewModelProvider(this).get(Guardado.class);
 
+        Rutina copia = original != null && original.id == null ? original : null;
+        if (copia != null) {
+            original = null;
+            ((TextView) findViewById(R.id.tituloEditorRutina)).setText(R.string.duplicar);
+        }
         if (original != null) {
             ((TextView) findViewById(R.id.tituloEditorRutina)).setText(R.string.rutina_editar);
             guardar.setText(R.string.rutina_guardar);
         }
         if (estado != null) {
             borrador = (Rutina) estado.getSerializable("borrador");
-        } else if (original != null) {
-            borrador = original.borrador();
         } else {
-            borrador = new Rutina(uid, null, false);
-            String nombre = getIntent().getStringExtra(EXTRA_EJERCICIO);
-            if (nombre != null && !nombre.trim().isEmpty()) borrador.pasos.add(new Rutina.Paso(nombre, 3, ""));
+            borrador = original == null ? new Rutina(uid, null, false) : original.borrador();
+            if (copia != null) borrador = copia;
+            // Al girar la pantalla se recupera el borrador completo, sin repetir el ejercicio.
+            borrador.anadirEjercicio(getIntent().getStringExtra(EXTRA_EJERCICIO));
         }
         if (borrador == null || !uid.equals(borrador.uid) || borrador.archivada) {
             finish();
@@ -120,7 +124,7 @@ public class CrearRutinaActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
                 .setTitle(R.string.catalogo_seleccionar)
                 .setAdapter(adaptador, (dialog, posicion) -> {
-                    borrador.pasos.add(new Rutina.Paso(nombres.get(posicion), 3, ""));
+                    borrador.anadirEjercicio(nombres.get(posicion));
                     mostrarEjercicios();
                 }).show();
     }
@@ -152,12 +156,12 @@ public class CrearRutinaActivity extends AppCompatActivity {
     private void configurar(int posicion) {
         if (guardado.pendiente != null) return;
         Rutina.Paso paso = borrador.pasos.get(posicion);
-        // Reutilizar el diálogo del directo. Peso y descanso pertenecen al entrenamiento.
+        // Reutilizar el diálogo del directo. La carga se decide durante el entrenamiento.
         View vista = getLayoutInflater().inflate(R.layout.dialogo_objetivos, null);
         vista.findViewById(R.id.etiquetaCarga).setVisibility(View.GONE);
         vista.findViewById(R.id.carga).setVisibility(View.GONE);
-        vista.findViewById(R.id.etiquetaSegundos).setVisibility(View.GONE);
-        vista.findViewById(R.id.segundos).setVisibility(View.GONE);
+        EditText descanso = vista.findViewById(R.id.segundos);
+        descanso.setText(String.valueOf(paso.descanso));
         EditText cantidad = vista.findViewById(R.id.cantidad);
         EditText reps = vista.findViewById(R.id.previstas);
         cantidad.setText(String.valueOf(paso.series));
@@ -169,7 +173,8 @@ public class CrearRutinaActivity extends AppCompatActivity {
         dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             try {
                 int series = Integer.parseInt(cantidad.getText().toString());
-                borrador.pasos.set(posicion, new Rutina.Paso(paso.nombre, series, reps.getText().toString()));
+                borrador.pasos.set(posicion, new Rutina.Paso(paso.nombre, series, reps.getText().toString(),
+                        Integer.parseInt(descanso.getText().toString())));
                 mostrarEjercicios();
                 dialogo.dismiss();
             } catch (IllegalArgumentException error) {

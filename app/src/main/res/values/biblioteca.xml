@@ -12,10 +12,35 @@
     <string name="musculos_ficha">Músculos implicados</string>
     <string name="ejecucion_ficha">Ejecución</string>
     <string name="ficha_sin_datos">Este ejercicio aún no tiene una descripción en el catálogo.</string>
-    <string name="ver_youtube">Ver demostración en YouTube</string>
+    <string name="ver_youtube">Ver demostración</string>
     <string name="ver_video">Ver vídeo de BeniMax</string>
     <string name="video_error">No se ha podido abrir el vídeo en este dispositivo.</string>
-    <string name="iniciar_con_ejercicio">Crear rutina con este ejercicio</string>
+    <string name="anadir_a_rutina">Añadir a rutina</string>
+    <string name="elegir_rutina">Elige una rutina para añadir «%1$s». Podrás ajustar las series y repeticiones antes de guardar.</string>
+    <string name="nueva_desde_biblioteca">Crear una rutina nueva</string>
+    <string name="biblioteca_favoritos">Favoritos</string>
+    <string name="biblioteca_todos">Ver todos</string>
+    <string name="guardar_favorito">Guardar %1$s en favoritos</string>
+    <string name="quitar_favorito">Quitar %1$s de favoritos</string>
+    <string name="favoritos_vacios">Aún no tienes favoritos. Pulsa el corazón de un ejercicio para guardarlo.</string>
+    <string name="favoritos_error">Favoritos no está disponible. Comprueba los permisos y la conexión.</string>
+    <string name="favoritos_espera">Esperando conexión para sincronizar favoritos…</string>
+    <string name="favoritos_pendientes">Sincronizando cambios…</string>
+    <string name="favoritos_fallo">No se pudo guardar el cambio en favoritos.</string>
+    <string name="ficha_secundarios">Músculos secundarios</string>
+    <string name="ficha_consejos">Consejos técnicos</string>
+    <string name="ficha_errores">Errores habituales</string>
+    <string name="ficha_proximamente">Demostración próximamente</string>
+    <string name="ficha_cargando">Cargando demostración…</string>
+    <string name="ficha_alternativa">Ver alternativa de YouTube</string>
+    <string name="recursos_biblioteca">Imágenes (%1$d)   ·   Vídeos (%2$d)   ·   Ambos (%3$d)</string>
+
+    <style name="CorazonBiblioteca" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:src">@drawable/ic_favorito_vacio</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
 
     <style name="VolverBiblioteca" parent="">
         <item name="android:layout_width">48dp</item>
@@ -49,4 +74,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">12dp</item>
     </style>
+    <string name="abrir_youtube">Abrir en YouTube</string>
+    <string name="fallo_youtube">La demostración no se puede reproducir aquí. Comprueba tu conexión o ábrela en YouTube.</string>
+    <string name="cerrar_video">Cerrar vídeo</string>
 </resources>

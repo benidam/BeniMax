@@ -17,6 +17,35 @@ import java.util.Map;
 // La escritura sigue vinculada al entrenamiento si Android recrea la pantalla.
 public class RegistroSeries extends ViewModel {
     Entrenamiento entrenamiento;
+    BorradorEntreno archivo;
+    boolean terminado;
+
+    boolean persistir() {
+        return terminado || archivo.guardar(entrenamiento);
+    }
+
+    void retirar() {
+        terminado = true;
+        archivo.retirar(entrenamiento.id);
+    }
+
+    // Al morir el proceso, el SDK mantiene su cola. Nunca reenviar a ciegas.
+    void comprobarSerie() {
+        Entrenamiento e = entrenamiento;
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        DocumentReference ref = db.collection("usuarios").document(e.uid).collection("rutinas")
+                .document(e.rutinaId).collection("series").document(e.claveSerie());
+        db.waitForPendingWrites().onSuccessTask(v -> ref.get(com.google.firebase.firestore.Source.CACHE))
+                .addOnCompleteListener(t -> {
+                    if (terminado || !e.uid.equals(FirebaseAuth.getInstance().getUid())) return;
+                    DocumentSnapshot d = t.isSuccessful() ? t.getResult() : null;
+                    resolver(d != null && d.exists() && !d.getMetadata().hasPendingWrites()
+                            && e.actual().nombre.equals(d.getString("ejercicio"))
+                            && Double.valueOf(e.pendiente.peso).equals(d.getDouble("peso"))
+                            && Long.valueOf(e.pendiente.reps).equals(d.getLong("reps"))
+                            && Long.valueOf(e.pendiente.rir).equals(d.getLong("rir")));
+                });
+    }
     final MutableLiveData<Boolean> resultado = new MutableLiveData<>();
     enum Cierre { ENVIANDO, GUARDADA, PERMISO, ERROR, CONFLICTO }
     final MutableLiveData<Cierre> cierre = new MutableLiveData<>();
@@ -29,6 +58,7 @@ public class RegistroSeries extends ViewModel {
             cierre.setValue(Cierre.PERMISO);
             return;
         }
+        if (!persistir()) { cierre.setValue(Cierre.ERROR); return; }
         cierre.setValue(Cierre.ENVIANDO);
         Map<String, Object> datos = SesionGuardada.documento(sesion, nombre);
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -42,6 +72,7 @@ public class RegistroSeries extends ViewModel {
             return true;
         }).addOnCompleteListener(tarea -> {
             if (tarea.isSuccessful()) {
+                if (tarea.getResult()) retirar();
                 cierre.setValue(tarea.getResult() ? Cierre.GUARDADA : Cierre.CONFLICTO);
                 return;
             }
@@ -59,6 +90,7 @@ public class RegistroSeries extends ViewModel {
             resolver(false);
             return;
         }
+        if (!persistir()) { resolver(false); return; }
         Entrenamiento.Serie serie = sesion.pendiente;
         Map<String, Object> datos = new HashMap<>();
         datos.put("ejercicio", sesion.actual().nombre);
@@ -76,6 +108,7 @@ public class RegistroSeries extends ViewModel {
 
     private void resolver(boolean exito) {
         entrenamiento.resolver(exito, SystemClock.elapsedRealtime());
+        persistir();
         resultado.setValue(exito);
     }
 }

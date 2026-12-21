@@ -1,0 +1,24 @@
+<resources>
+    <!-- Solo se interpolan el ID validado del vídeo y el origen de la aplicación. -->
+    <string name="pagina_youtube" translatable="false"><![CDATA[
+        <!doctype html><html><head>
+        <meta name=viewport content="width=device-width,initial-scale=1">
+        <meta name=referrer content=strict-origin-when-cross-origin>
+        <style>body{margin:0;background:black}iframe{width:100vw;height:100vh;border:0}</style>
+        </head><body><div id=video></div>
+        <script>
+        function onYouTubeIframeAPIReady(){
+            new YT.Player(`video`,{
+                videoId:`%1$s`,
+                playerVars:{origin:`%2$s`,controls:1,fs:1,playsinline:1,autoplay:1},
+                events:{
+                    onReady:function(){document.title=`listo`},
+                    onError:function(e){document.title=`fallo:`+e.data}
+                }
+            });
+        }
+        </script>
+        <script src=https://www.youtube.com/iframe_api></script>
+        </body></html>
+    ]]></string>
+</resources>

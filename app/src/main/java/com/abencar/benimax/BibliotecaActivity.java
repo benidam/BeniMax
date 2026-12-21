@@ -1,8 +1,6 @@
 package com.abencar.benimax;
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -12,7 +10,11 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ListView;
+import android.text.SpannableString;
+import android.text.style.StyleSpan;
+import android.graphics.Typeface;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ViewFlipper;
@@ -23,7 +25,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 
+import com.google.firebase.firestore.ListenerRegistration;
+
 import java.text.Collator;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -37,6 +42,14 @@ public class BibliotecaActivity extends AppCompatActivity {
     private final Set<String> grupos = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     private final Set<String> equipos = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     private String grupo = "", equipo = "", idFicha = "";
+    private String uid;
+    private FavoritosEjercicios favoritos;
+    private Set<String> marcas = Collections.emptySet();
+    private ListenerRegistration escucha;
+    private int estadoFavoritos = R.string.favoritos_espera;
+    private boolean soloFavoritos;
+    private Button verFavoritos;
+    private VideoEjercicio reproductor;
     private ViewFlipper pantallas;
     private EditText buscar;
     private Button filtroGrupo, filtroEquipo, accion;
@@ -47,12 +60,15 @@ public class BibliotecaActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+        uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) {
             Toast.makeText(this, R.string.catalogo_sesion, Toast.LENGTH_LONG).show();
             finish();
             return;
         }
         setContentView(R.layout.activity_biblioteca);
+        favoritos = new FavoritosEjercicios(uid);
+        verFavoritos = findViewById(R.id.verFavoritos);
         pantallas = findViewById(R.id.pantallasBiblioteca);
         buscar = findViewById(R.id.buscarEjercicio);
         filtroGrupo = findViewById(R.id.filtrarGrupo);
@@ -62,6 +78,7 @@ public class BibliotecaActivity extends AppCompatActivity {
         total = findViewById(R.id.totalBiblioteca);
         lista = findViewById(R.id.listaBiblioteca);
         if (estado != null) {
+            soloFavoritos = estado.getBoolean("favoritos");
             grupo = estado.getString("grupo", "");
             equipo = estado.getString("equipo", "");
             idFicha = estado.getString("ficha", "");
@@ -82,7 +99,9 @@ public class BibliotecaActivity extends AppCompatActivity {
                 String detalle = e.grupo;
                 if (!e.equipo.isEmpty()) detalle += detalle.isEmpty() ? e.equipo : " · " + e.equipo;
                 mostrarTexto(fila.findViewById(R.id.detalleLista), detalle);
-                imagenes.mostrar(fila.findViewById(R.id.imagenLista), e.imagen);
+                configurarCorazon(fila.findViewById(R.id.favoritoLista), e);
+                imagenes.mostrar(fila.findViewById(R.id.imagenLista), e);
+                fila.findViewById(R.id.playLista).setVisibility(e.tieneVideo() ? View.VISIBLE : View.GONE);
                 return fila;
             }
         };
@@ -99,7 +118,58 @@ public class BibliotecaActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (uid == null || !uid.equals(FirebaseAuth.getInstance().getUid())) {
+            finish();
+            return;
+        }
+        escucha = favoritos.escuchar((ids, aviso) -> {
+            marcas = ids;
+            estadoFavoritos = aviso;
+            if (soloFavoritos) filtrar();
+            else adaptador.notifyDataSetChanged();
+            for (EjercicioCatalogo e : catalogo) {
+                if (e.id.equals(idFicha)) configurarCorazon(findViewById(R.id.favoritoFicha), e);
+            }
+        });
+    }
+
+    @Override
+    protected void onStop() {
+        if (escucha != null) escucha.remove();
+        if (reproductor != null) reproductor.cerrar();
+        super.onStop();
+    }
+
+    private void configurarCorazon(ImageButton boton, EjercicioCatalogo ejercicio) {
+        boolean marcado = marcas.contains(ejercicio.id);
+        boton.setImageResource(marcado ? R.drawable.ic_favorito : R.drawable.ic_favorito_vacio);
+        boton.setContentDescription(getString(marcado ? R.string.quitar_favorito
+                : R.string.guardar_favorito, ejercicio.nombre));
+        boton.setOnClickListener(v -> {
+            if (!uid.equals(FirebaseAuth.getInstance().getUid())) {
+                finish();
+                return;
+            }
+            if (estadoFavoritos != 0) {
+                Toast.makeText(this, estadoFavoritos, Toast.LENGTH_LONG).show();
+                return;
+            }
+            estadoFavoritos = R.string.favoritos_pendientes;
+            favoritos.cambiar(ejercicio.id, marcado).addOnFailureListener(this, error -> {
+                Toast.makeText(this, R.string.favoritos_fallo, Toast.LENGTH_LONG).show();
+            });
+        });
+    }
+
     private void configurarBotones() {
+        verFavoritos.setOnClickListener(v -> {
+            soloFavoritos = !soloFavoritos;
+            ocultarTeclado();
+            filtrar();
+        });
         findViewById(R.id.volverInicio).setOnClickListener(v -> finish());
         findViewById(R.id.volverBiblioteca).setOnClickListener(v -> volver());
         filtroGrupo.setOnClickListener(v -> elegirFiltro(true));
@@ -132,6 +202,7 @@ public class BibliotecaActivity extends AppCompatActivity {
             }
             aviso.setText(R.string.catalogo_cache);
             aviso.setVisibility(cache ? View.VISIBLE : View.GONE);
+            if (!cache) mostrarRecursos(ejercicios);
             mostrarCatalogo(ejercicios);
         });
     }
@@ -152,6 +223,20 @@ public class BibliotecaActivity extends AppCompatActivity {
         findViewById(R.id.filtrosBiblioteca).setVisibility(
                 grupos.isEmpty() && equipos.isEmpty() ? View.GONE : View.VISIBLE);
         filtrar();
+    }
+
+    // Cuenta las referencias válidas, sin descargar el contenido del catálogo entero.
+    private void mostrarRecursos(List<EjercicioCatalogo> ejercicios) {
+        int fotos = 0, videos = 0, ambos = 0;
+        for (EjercicioCatalogo e : ejercicios) {
+            if (!e.imagen.isEmpty() || !e.youtube.isEmpty()) fotos++;
+            if (e.tieneVideo()) videos++;
+            if ((!e.imagen.isEmpty() || !e.youtube.isEmpty()) && e.tieneVideo()) ambos++;
+        }
+        if (fotos + videos > 0) {
+            mostrarTexto(findViewById(R.id.recursosBiblioteca),
+                    getString(R.string.recursos_biblioteca, fotos, videos, ambos));
+        }
     }
 
     private void elegirFiltro(boolean porGrupo) {
@@ -181,15 +266,23 @@ public class BibliotecaActivity extends AppCompatActivity {
         String consulta = EjercicioCatalogo.normalizar(buscar.getText().toString());
         visibles.clear();
         for (EjercicioCatalogo e : catalogo) {
+            if (soloFavoritos && !marcas.contains(e.id)) continue;
             if (e.coincide(consulta, grupo, equipo)) visibles.add(e);
         }
         adaptador.notifyDataSetChanged();
         lista.setSelection(0);
         int n = visibles.size();
         total.setVisibility(View.VISIBLE);
-        total.setText(n == 0 ? getString(R.string.sin_resultados)
-                : getResources().getQuantityString(R.plurals.numero_ejercicios, n, n));
-        accion.setVisibility(n == 0 ? View.VISIBLE : View.GONE);
+        verFavoritos.setText(soloFavoritos ? R.string.biblioteca_todos : R.string.biblioteca_favoritos);
+        boolean hayFiltros = !consulta.isEmpty() || !grupo.isEmpty() || !equipo.isEmpty();
+        TextView recursos = findViewById(R.id.recursosBiblioteca);
+        recursos.setVisibility(!soloFavoritos && !hayFiltros && recursos.length() > 0
+                ? View.VISIBLE : View.GONE);
+        if (soloFavoritos && estadoFavoritos != 0) total.setText(estadoFavoritos);
+        else if (soloFavoritos && !hayFiltros && n == 0) total.setText(R.string.favoritos_vacios);
+        else if (n == 0) total.setText(R.string.sin_resultados);
+        else total.setText(getResources().getQuantityString(R.plurals.numero_ejercicios, n, n));
+        accion.setVisibility(n == 0 && hayFiltros ? View.VISIBLE : View.GONE);
         accion.setText(R.string.limpiar_filtros);
         accion.setOnClickListener(v -> {
             grupo = equipo = "";
@@ -207,24 +300,36 @@ public class BibliotecaActivity extends AppCompatActivity {
     private void abrirFicha(EjercicioCatalogo e) {
         ocultarTeclado();
         idFicha = e.id;
-        imagenes.mostrar(findViewById(R.id.imagenFicha), e.imagen);
+        imagenes.mostrar(findViewById(R.id.imagenFicha), e);
         mostrarTexto(findViewById(R.id.nombreFicha), e.nombre);
         mostrarTexto(findViewById(R.id.grupoFicha), e.grupo);
+        configurarCorazon(findViewById(R.id.favoritoFicha), e);
+        mostrarTexto(findViewById(R.id.descripcionFicha), e.descripcion);
+        mostrarDato(R.id.secundariosFicha, R.string.ficha_secundarios, e.secundarios);
         mostrarDato(R.id.musculosFicha, R.string.musculos_ficha, e.musculos);
         mostrarDato(R.id.equipoFicha, R.string.filtro_equipo, e.equipo);
         mostrarDato(R.id.ejecucionFicha, R.string.ejecucion_ficha, e.ejecucion);
-        findViewById(R.id.sinDescripcion).setVisibility(e.ejecucion.isEmpty() ? View.VISIBLE : View.GONE);
-        configurarVideo(R.id.videoPropio, e.video);
-        configurarVideo(R.id.videoYoutube, e.youtube);
+        mostrarDato(R.id.consejosFicha, R.string.ficha_consejos, e.consejos);
+        mostrarDato(R.id.erroresFicha, R.string.ficha_errores, e.errores);
+        boolean sinDatos = e.descripcion.isEmpty() && e.ejecucion.isEmpty()
+                && e.consejos.isEmpty() && e.errores.isEmpty();
+        findViewById(R.id.sinDescripcion).setVisibility(sinDatos ? View.VISIBLE : View.GONE);
+        configurarVideos(e);
         findViewById(R.id.crearConEjercicio).setOnClickListener(v ->
-                startActivity(new Intent(this, CrearRutinaActivity.class)
+                startActivity(new Intent(this, MisRutinasActivity.class)
                         .putExtra(CrearRutinaActivity.EXTRA_EJERCICIO, e.nombre)));
         pantallas.setDisplayedChild(1);
         findViewById(R.id.fichaEjercicio).scrollTo(0, 0);
     }
 
     private void mostrarDato(int vista, int titulo, String contenido) {
-        mostrarTexto(findViewById(vista), contenido.isEmpty() ? "" : getString(titulo) + "\n" + contenido);
+        TextView campo = findViewById(vista);
+        campo.setVisibility(contenido.isEmpty() ? View.GONE : View.VISIBLE);
+        if (contenido.isEmpty()) return;
+        String etiqueta = getString(titulo);
+        SpannableString texto = new SpannableString(etiqueta + "\n" + contenido);
+        texto.setSpan(new StyleSpan(Typeface.BOLD), 0, etiqueta.length(), 0);
+        campo.setText(texto);
     }
 
     private void mostrarTexto(TextView vista, String texto) {
@@ -232,21 +337,27 @@ public class BibliotecaActivity extends AppCompatActivity {
         vista.setVisibility(texto.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
-    private void configurarVideo(int id, String enlace) {
-        View boton = findViewById(id);
-        boton.setVisibility(enlace.isEmpty() ? View.GONE : View.VISIBLE);
-        boton.setOnClickListener(v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(enlace)));
-            } catch (ActivityNotFoundException | SecurityException error) {
-                Toast.makeText(this, R.string.video_error, Toast.LENGTH_LONG).show();
-            }
-        });
+    private void configurarVideos(EjercicioCatalogo e) {
+        findViewById(R.id.sinVideo).setVisibility(e.tieneVideo() ? View.GONE : View.VISIBLE);
+        Button propio = findViewById(R.id.videoPropio);
+        propio.setVisibility(e.video.isEmpty() ? View.GONE : View.VISIBLE);
+        propio.setOnClickListener(v -> reproductor = new VideoEjercicio(this, e));
+        Button youtube = findViewById(R.id.videoYoutube);
+        youtube.setText(e.video.isEmpty() ? R.string.ver_youtube : R.string.ficha_alternativa);
+        youtube.setVisibility(e.youtube.isEmpty() ? View.GONE : View.VISIBLE);
+        youtube.setOnClickListener(v -> reproductor = new VideoEjercicio(this, e, true));
+        View portada = findViewById(R.id.imagenFicha);
+        portada.setOnClickListener(e.tieneVideo() ? v -> {
+            if (e.video.isEmpty()) youtube.performClick();
+            else propio.performClick();
+        } : null);
+        portada.setClickable(e.tieneVideo());
     }
 
     @Override
     protected void onSaveInstanceState(Bundle estado) {
         super.onSaveInstanceState(estado);
+        estado.putBoolean("favoritos", soloFavoritos);
         estado.putString("grupo", grupo);
         estado.putString("equipo", equipo);
         estado.putString("ficha", idFicha);

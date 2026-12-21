@@ -21,7 +21,8 @@ Cada Activity carga su XML con `setContentView(...)` y localiza los controles co
 | Clase Java | XML principal | Responsabilidad |
 |---|---|---|
 | `LoginActivity` | `activity_login.xml` | Registra cuentas e inicia sesión con correo y contraseña. Al entrar correctamente abre el Dashboard y cierra el login. |
-| `MainActivity` | `activity_main.xml` | Muestra el saludo, la tarjeta de entrenamiento, los seis accesos y el resumen de rutinas. |
+| `MainActivity` | `activity_main.xml` | Muestra la rutina de hoy, el entrenamiento pendiente, las rutinas y la actividad semanal. |
+| `PlanActivity` | `activity_plan.xml` | Organiza la semana y permite empezar una rutina. |
 | `CrearRutinaActivity` | `activity_crear_rutina.xml`, `item_rutina.xml` y `dialogo_objetivos.xml` | Crea y edita el plan. El selector mantiene las filas de catálogo de `item_ejercicio.xml`. |
 | `BibliotecaActivity` | `activity_biblioteca.xml`, `item_biblioteca.xml` y `ficha_ejercicio.xml` | Busca, filtra y muestra fichas sin tener que crear una rutina. |
 | `MiProgresoActivity` | `activity_mi_progreso.xml`, `cabecera_progreso.xml`, `item_peso.xml` y `pie_progreso.xml` | Registra y consulta el peso corporal del titular. `GraficaPeso` dibuja la evolución. |
@@ -40,9 +41,9 @@ El login ya envía al usuario a `MainActivity`. Un **Intent** indica qué Activi
 | **Crear rutina** | `CrearRutinaActivity` | El usuario escribe un nombre y pulsa **Añadir ejercicio** para abrir el catálogo. |
 | **Mi progreso** | `MiProgresoActivity` | Consulta el historial personal. Tras una lectura autorizada, **Registrar** permite guardar el peso actual. |
 | **Historial** | `HistorialActivity` | Muestra las sesiones por fecha de cierre. Pulsa una para consultar el detalle o elige **Evolución de cargas y récords** para consultar un ejercicio. |
-| **Biblioteca de ejercicios** | `BibliotecaActivity` | Pulsa una tarjeta para ver su ficha. Atrás conserva la búsqueda. **Crear rutina con este ejercicio** envía el nombre en `EXTRA_EJERCICIO`. Solo **Guardar rutina** escribe el borrador en Firestore. |
+| **Biblioteca de ejercicios** | `BibliotecaActivity` | Pulsa una tarjeta para ver su ficha. Atrás conserva la búsqueda. **Añadir a rutina** abre la selección de rutina y el editor. Revisa los objetivos antes de guardar. |
 
-En el editor, toca un ejercicio para cambiar las series y las repeticiones. Su menú permite subirlo, bajarlo o quitarlo del borrador. **Guardar cambios** confirma el plan. La biblioteca y el selector comparten `CatalogoEjercicios.cargar()`. Cada pantalla permite reintentar la lectura si falla.
+En el editor, toca un ejercicio para cambiar las series, las repeticiones y los segundos de descanso. Su menú permite subirlo, bajarlo o quitarlo del borrador. **Guardar cambios** confirma el plan. La biblioteca y el selector comparten `CatalogoEjercicios.cargar()`. Cada pantalla permite reintentar la lectura si falla.
 
 ## 4. Cómo se conecta con Firebase
 
@@ -82,11 +83,11 @@ Los documentos con un `nombre` de tipo texto siguen funcionando. La aplicación 
 | `equipamiento` | Texto | Tarjeta, ficha, búsqueda y filtro por equipo. |
 | `musculos` | Texto o lista de textos | Ficha y búsqueda. |
 | `ejecucion` | Texto | Instrucciones de la ficha. |
-| `imagenUrl` | URL HTTPS de descarga de Firebase Storage del proyecto | Miniatura y foto. Usa una imagen de hasta 2 MiB. Si falta o falla se mantiene la mancuerna. |
+| `imagenUrl` | URL HTTPS de descarga de Firebase Storage del proyecto | Miniatura y foto. Usa una imagen de hasta 2 MiB. Si falla se intenta mostrar la miniatura de YouTube. Sin imagen disponible aparece la mancuerna. |
 | `youtubeUrl` | Enlace HTTPS a un vídeo de YouTube | Admite enlaces de vídeos, Shorts, vídeos insertados y enlaces cortos de youtu.be. |
 | `videoUrl` | URL HTTPS de descarga de Firebase Storage del proyecto | Abre la demostración propia al pulsar el botón. |
 
-Para Storage usa la URL de descarga de un archivo del proyecto con el parámetro `alt=media`. Las rutas `gs://` requieren otra integración. Reserva estas URL para material que puedas compartir con los usuarios del catálogo. La aplicación abre los vídeos mediante una aplicación externa y solo cuando los solicita el usuario.
+También se admiten `imagenStoragePath` y `videoStoragePath` del proyecto. Consulta la [guía de la biblioteca](docs/GUIA_BIBLIOTECA.md). YouTube se reproduce dentro de BeniMax y ofrece apertura externa si falla la integración.
 
 Los filtros se construyen a partir de los valores encontrados. Si no existen se ocultan. Para probar la compatibilidad usa `EjercicioCatalogoTest`, que trabaja con datos de prueba en memoria.
 
@@ -95,6 +96,8 @@ Los filtros se construyen a partir de los valores encontrados. Si no existen se 
 Al entrar o volver al Dashboard, `MainActivity.onStart()` comprueba la sesión. Si falta, abre el login. Si hay usuario, lee `getDisplayName()` de Firebase Authentication. Cuando ese nombre contiene texto, el saludo lo incluye. Las cuentas creadas con el formulario actual solo proporcionan correo y contraseña, por lo que es normal ver **¡Hola!**.
 
 El Dashboard escucha las rutinas del usuario mientras está visible. Cuenta las activas y, cuando hay fechas válidas y una fecha más reciente inequívoca, muestra la última creada de ese grupo. Si la información procede de la caché o hay escrituras pendientes, indica el estado de sincronización. Una rutina puede utilizarse varias veces y su fecha de creación no indica cuándo se entrenó.
+
+La semana empieza el lunes según el reloj local. Se suman las duraciones de las sesiones cerradas esa semana, aunque la rutina esté archivada. El último entrenamiento puede ser anterior a la semana actual. Si falla la consulta, comprueba la conexión antes de interpretar el resumen.
 
 ## 7. Tu primera modificación
 
@@ -109,3 +112,15 @@ Para cambiar los seis accesos a la vez, edita `AccesoDashboard` en `styles.xml`.
 3. Si la acción utiliza datos personales, localiza la ruta que corresponde al UID. Haz la lectura en la pantalla que necesita los datos y contempla carga, resultado vacío y error.
 4. Compila y ejecuta las pruebas desde la raíz. En Windows, usa `.\gradlew.bat assembleDebug --offline` y `.\gradlew.bat testDebugUnitTest --offline`. El modo sin conexión requiere tener ya descargadas las dependencias.
 5. Con un dispositivo o emulador, ejecuta `.\gradlew.bat connectedDebugAndroidTest --offline`. La prueba instrumentada de origen comprueba el paquete. Para comprobar la integración real, inicia sesión y recorre **Entrenar → elegir una rutina con ejercicios**, **Crear rutina** y **Biblioteca de ejercicios**. En la biblioteca, prueba tanto volver con Atrás como seleccionar un ejercicio.
+
+## 9. Cómo usar la fase 7
+
+1. En **Plan semanal**, toca un día y elige una rutina activa, **Día de descanso** o **Sin programar**. Vuelve a tocarlo para cambiarlo o pulsa **Entrenar ahora** en el diálogo del día asignado. La pauta se repite cada semana. El día se marca como completado cuando el historial confirma el cierre de esa misma rutina en esa fecha.
+2. En **Mis rutinas**, abre el menú y elige **Duplicar rutina**. Cambia el nombre y guarda. La copia obtiene su propio identificador y conserva los objetivos. Las sesiones siguen vinculadas a la original.
+3. En el editor configura el descanso de cada ejercicio entre 0 y 3600 segundos. Si una rutina antigua no indica descanso, se aplican 120 segundos. Los cambios durante el entrenamiento solo afectan a esa sesión.
+4. En el entrenamiento, **Reutilizar serie** rellena el formulario con una serie de la última sesión del mismo movimiento. Revisa peso, repeticiones y RIR antes de registrar. La coincidencia se hace por nombre de ejercicio.
+5. Para interrumpir, usa **Guardar y salir** en el resumen. Vuelve al Dashboard y pulsa **Continuar entrenamiento**. El tiempo fuera de la aplicación cuenta y el descanso activo puede haber terminado. Si estaba en pausa, seguirá pausado.
+
+El calendario y el borrador se guardan por cuenta en este dispositivo. Solo hay un entrenamiento pendiente por cuenta. Termínalo antes de cambiar de rutina. No borres los datos locales ni desinstales la aplicación si quieres recuperarlo. Las rutinas y sesiones finalizadas siguen en Firestore.
+
+Consulta el [informe de la fase 7](docs/INFORME_FASE_7.md) para ver las pruebas, el catálogo y las limitaciones.

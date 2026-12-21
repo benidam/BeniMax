@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
 // Solo el nombre es obligatorio. Los campos ausentes o de otro tipo se ignoran.
 final class EjercicioCatalogo {
     final String id, nombre, grupo, musculos, equipo, ejecucion;
+    final String secundarios, descripcion, consejos, errores;
     final String imagen, youtube, video;
     private final String busqueda;
 
@@ -18,26 +19,31 @@ final class EjercicioCatalogo {
         this.id = id;
         nombre = texto(datos.get("nombre"));
         grupo = texto(datos.get("grupoMuscular"));
-        musculos = leerMusculos(datos.get("musculos"));
+        musculos = lista(datos.get("musculos"), ", ");
+        secundarios = lista(datos.get("musculosSecundarios"), ", ");
         equipo = texto(datos.get("equipamiento"));
-        ejecucion = texto(datos.get("ejecucion"));
-        imagen = enlaceStorage(texto(datos.get("imagenUrl")), bucket);
+        descripcion = texto(datos.get("descripcion"));
+        String pasos = lista(datos.get("instrucciones"), "\n");
+        ejecucion = pasos.isEmpty() ? texto(datos.get("ejecucion")) : pasos;
+        consejos = lista(datos.get("consejos"), "\n");
+        errores = lista(datos.get("erroresHabituales"), "\n");
+        imagen = recurso(datos, "imagen", bucket);
         youtube = enlaceYoutube(texto(datos.get("youtubeUrl")));
-        video = enlaceStorage(texto(datos.get("videoUrl")), bucket);
-        busqueda = normalizar(nombre + " " + grupo + " " + musculos + " " + equipo);
+        video = recurso(datos, "video", bucket);
+        busqueda = normalizar(nombre + " " + grupo + " " + musculos + " " + secundarios + " " + equipo);
     }
 
     private static String texto(Object valor) {
         return valor instanceof String ? ((String) valor).trim() : "";
     }
 
-    private static String leerMusculos(Object valor) {
+    private static String lista(Object valor, String separador) {
         if (!(valor instanceof List)) return texto(valor);
         StringBuilder nombres = new StringBuilder();
         for (Object elemento : (List<?>) valor) {
             String nombre = texto(elemento);
             if (nombre.isEmpty()) continue;
-            if (nombres.length() > 0) nombres.append(", ");
+            if (nombres.length() > 0) nombres.append(separador);
             nombres.append(nombre);
         }
         return nombres.toString();
@@ -60,8 +66,38 @@ final class EjercicioCatalogo {
                     + "|youtu\\.be/)([a-zA-Z0-9_-]{11})(?:[?&#].*)?$");
 
     private static String enlaceYoutube(String url) {
+        try {
+            URI.create(url);
+        } catch (IllegalArgumentException error) {
+            return "";
+        }
         Matcher video = YOUTUBE.matcher(url);
         return video.matches() ? "https://www.youtube.com/watch?v=" + video.group(1) : "";
+    }
+
+    String idYoutube() {
+        return youtube.isEmpty() ? "" : youtube.substring(youtube.indexOf('=') + 1);
+    }
+
+    String miniatura() {
+        return youtube.isEmpty() ? "" : "https://i.ytimg.com/vi/" + idYoutube() + "/hqdefault.jpg";
+    }
+
+    boolean tieneVideo() {
+        return !video.isEmpty() || !youtube.isEmpty();
+    }
+
+    // Conservar las URL antiguas. Las referencias nuevas pertenecen al ejercicio y al bucket de la app.
+    private String recurso(Map<String, Object> datos, String tipo, String bucket) {
+        if (bucket == null || bucket.isEmpty()) return "";
+        String ruta = texto(datos.get(tipo + "StoragePath"));
+        String raiz = "gs://" + bucket + "/";
+        if (ruta.startsWith(raiz)) ruta = ruta.substring(raiz.length());
+        String carpeta = "catalogo_ejercicios/" + id + "/";
+        if (ruta.startsWith(carpeta) && ruta.substring(carpeta.length()).matches("[a-zA-Z0-9_-][a-zA-Z0-9_.-]*")) {
+            return raiz + ruta;
+        }
+        return enlaceStorage(texto(datos.get(tipo + "Url")), bucket);
     }
 
     // Solo se admiten URL de descarga del almacenamiento de este proyecto.

@@ -1,0 +1,674 @@
+{
+  "writes": [
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/2sA6Bf2s4jP7GHgXPHSF",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Isquiotibiales"
+          },
+          "equipamiento": {
+            "stringValue": "Máquina de curl femoral tumbado"
+          },
+          "descripcion": {
+            "stringValue": "Flexión de rodillas boca abajo para trabajar la parte posterior del muslo."
+          },
+          "instrucciones": {
+            "stringValue": "Alinea las rodillas con el eje de la máquina. Coloca el rodillo por encima de los talones. Acerca los talones a los glúteos y baja despacio."
+          },
+          "consejos": {
+            "stringValue": "Mantén la pelvis en contacto con el banco."
+          },
+          "erroresHabituales": {
+            "stringValue": "Levantar la cadera o soltar el peso en la bajada."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=9xbBr5Ytl8c"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/3dihpZiRhvBIOEBZk81L",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Espalda"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Bíceps, deltoides posterior"
+          },
+          "equipamiento": {
+            "stringValue": "Barra de dominadas"
+          },
+          "descripcion": {
+            "stringValue": "Tracción vertical en la que elevas el cuerpo hacia una barra fija."
+          },
+          "instrucciones": {
+            "stringValue": "Cuélgate con las palmas hacia delante. Lleva los codos hacia los costados hasta superar la barra con la barbilla. Desciende con control."
+          },
+          "consejos": {
+            "stringValue": "Mantén las piernas quietas y la mirada al frente."
+          },
+          "erroresHabituales": {
+            "stringValue": "Balancear el cuerpo o adelantar la cabeza para alcanzar la barra."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=nO8pU3aujio"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/46VBmb10CwqYrXIbhsQF",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Espalda"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Bíceps, deltoides posterior"
+          },
+          "equipamiento": {
+            "stringValue": "Polea alta con barra"
+          },
+          "descripcion": {
+            "stringValue": "Tracción vertical desde una posición sentada que trabaja el dorsal ancho."
+          },
+          "instrucciones": {
+            "stringValue": "Ajusta el apoyo de los muslos. Sujeta la barra con las palmas hacia delante. Tira hacia la parte alta del pecho y vuelve a extender los brazos con control."
+          },
+          "consejos": {
+            "stringValue": "Dirige los codos hacia abajo y mantén estable el torso."
+          },
+          "erroresHabituales": {
+            "stringValue": "Echar el cuerpo hacia atrás para mover la carga o llevar la barra tras la nuca."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=qPzIRmtxK24"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/4ACItMngOfTEa6xWhR9G",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Cuádriceps"
+          },
+          "equipamiento": {
+            "stringValue": "Máquina de extensión de piernas"
+          },
+          "descripcion": {
+            "stringValue": "Extensión de rodillas desde una posición sentada para trabajar la parte anterior del muslo."
+          },
+          "instrucciones": {
+            "stringValue": "Ajusta el respaldo para alinear las rodillas con el eje. Sitúa el rodillo sobre las espinillas, justo por encima de los tobillos. Estira las rodillas y baja despacio."
+          },
+          "consejos": {
+            "stringValue": "Mantén la espalda y la pelvis apoyadas."
+          },
+          "erroresHabituales": {
+            "stringValue": "Dar una patada brusca o dejar caer las placas."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=OMy3yMefd1g"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/4mp5jkr9UD4B8u0u2UWF",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Bíceps"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Braquial, braquiorradial"
+          },
+          "equipamiento": {
+            "stringValue": "Mancuernas"
+          },
+          "descripcion": {
+            "stringValue": "Flexión de codos con las palmas enfrentadas durante todo el recorrido."
+          },
+          "instrucciones": {
+            "stringValue": "Deja los brazos a los lados con una mancuerna en cada mano. Acerca las pesas a los hombros sin girar las muñecas y vuelve a bajar."
+          },
+          "consejos": {
+            "stringValue": "Mantén los codos cerca del torso."
+          },
+          "erroresHabituales": {
+            "stringValue": "Balancearte o convertir el movimiento en un curl con las palmas hacia arriba."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=C3F8SFpwckc"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/CdcPRpmdrecl2UsZJKD7",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Hombros"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Tríceps, deltoides lateral"
+          },
+          "equipamiento": {
+            "stringValue": "Mancuernas"
+          },
+          "descripcion": {
+            "stringValue": "Empuje vertical de pie que trabaja principalmente la parte anterior del hombro."
+          },
+          "instrucciones": {
+            "stringValue": "Coloca las mancuernas a la altura de los hombros. Afirma el abdomen y empuja hacia arriba hasta extender los brazos. Vuelve al inicio con control."
+          },
+          "consejos": {
+            "stringValue": "Mantén las muñecas sobre los codos y el torso estable."
+          },
+          "erroresHabituales": {
+            "stringValue": "Tomar impulso con las piernas o arquear mucho la espalda."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=bmy7tIopNt4"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/OS0sSDOSDpEYwYURAFvv",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Glúteos"
+          },
+          "equipamiento": {
+            "stringValue": "Banco"
+          },
+          "descripcion": {
+            "stringValue": "Sentadilla con el pie trasero elevado que trabaja los glúteos y los cuádriceps de la pierna adelantada."
+          },
+          "instrucciones": {
+            "stringValue": "De espaldas al banco, apoya un pie detrás sobre él. Flexiona la rodilla y la cadera delanteras para bajar. Empuja el suelo con el pie delantero para subir. Cambia de lado."
+          },
+          "consejos": {
+            "stringValue": "Ajusta la distancia al banco para mantener el pie delantero completamente apoyado."
+          },
+          "erroresHabituales": {
+            "stringValue": "Impulsarte con la pierna de atrás o levantar el talón delantero."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=SkNsa3eBwLA"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/Xnxd1LilOw7DT3PTcU5i",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Pecho"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Tríceps, deltoides anterior"
+          },
+          "equipamiento": {
+            "stringValue": "Banco plano y barra"
+          },
+          "descripcion": {
+            "stringValue": "Empuje horizontal con barra desde un banco plano."
+          },
+          "instrucciones": {
+            "stringValue": "Túmbate con los pies firmes y los omóplatos juntos. Sujeta la barra algo más allá de los hombros. Bájala hacia el pecho y empuja hasta extender los brazos."
+          },
+          "consejos": {
+            "stringValue": "Mantén los glúteos apoyados y controla el descenso."
+          },
+          "erroresHabituales": {
+            "stringValue": "Rebotar la barra sobre el pecho o levantar la pelvis."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=CayG6UYqL8g"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/br08M1oGnRTSXISUyu5f",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Tríceps"
+          },
+          "equipamiento": {
+            "stringValue": "Polea alta con barra"
+          },
+          "descripcion": {
+            "stringValue": "Extensión de codos de pie con la barra de la polea delante del cuerpo."
+          },
+          "instrucciones": {
+            "stringValue": "Sujeta la barra con las palmas hacia abajo. Acerca los codos al torso y extiéndelos hasta llevar la barra hacia los muslos. Vuelve a flexionarlos despacio."
+          },
+          "consejos": {
+            "stringValue": "Mantén la parte superior de los brazos quieta."
+          },
+          "erroresHabituales": {
+            "stringValue": "Mover los hombros o inclinar el tronco para empujar."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=mcae9hNQn50"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/cPbsXpytxxb1UegiLVam",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Cuádriceps"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Isquiotibiales"
+          },
+          "equipamiento": {
+            "stringValue": "Prensa inclinada"
+          },
+          "descripcion": {
+            "stringValue": "Empuje de una plataforma inclinada que trabaja cuádriceps, glúteos y aductores."
+          },
+          "instrucciones": {
+            "stringValue": "Apoya la espalda y la pelvis en el respaldo. Coloca ambos pies en la plataforma. Flexiona las rodillas y las caderas hasta donde mantengas el apoyo. Empuja para volver."
+          },
+          "consejos": {
+            "stringValue": "Haz que las rodillas sigan la dirección de los pies."
+          },
+          "erroresHabituales": {
+            "stringValue": "Bajar hasta despegar la pelvis o levantar los talones."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=KdT2g0iSdG0"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/jQdub4FBA2Me5soWjs0E",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Isquiotibiales"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Aductores, flexores del antebrazo"
+          },
+          "equipamiento": {
+            "stringValue": "Barra"
+          },
+          "descripcion": {
+            "stringValue": "Movimiento de cadera con barra que trabaja los isquiotibiales y los glúteos."
+          },
+          "instrucciones": {
+            "stringValue": "Empieza de pie con la barra junto a los muslos y las rodillas algo flexionadas. Lleva la cadera atrás mientras bajas la barra cerca de las piernas. Extiende la cadera para volver."
+          },
+          "consejos": {
+            "stringValue": "Termina la bajada antes de perder la posición de la espalda."
+          },
+          "erroresHabituales": {
+            "stringValue": "Separar la barra del cuerpo o bajar flexionando cada vez más las rodillas."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=SOYfVYuZ_vQ"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/kT7L6zBTKFBFBdx7ut1B",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Bíceps"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Flexores del antebrazo"
+          },
+          "equipamiento": {
+            "stringValue": "Barra"
+          },
+          "descripcion": {
+            "stringValue": "Flexión de ambos codos con las palmas hacia arriba para trabajar bíceps y braquial."
+          },
+          "instrucciones": {
+            "stringValue": "Sujeta la barra delante de los muslos. Flexiona los codos para elevarla hacia los hombros y desciende lentamente hasta la posición inicial."
+          },
+          "consejos": {
+            "stringValue": "Mantén las muñecas alineadas con los antebrazos."
+          },
+          "erroresHabituales": {
+            "stringValue": "Tomar impulso con la cadera o desplazar mucho los codos hacia delante."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=s4at2zXX9Dk"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/ocnooRrNW4zgAdy2dO5A",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Gemelos"
+          },
+          "equipamiento": {
+            "stringValue": "Máquina de gemelos de pie"
+          },
+          "descripcion": {
+            "stringValue": "Elevación de los talones de pie mediante el movimiento del tobillo."
+          },
+          "instrucciones": {
+            "stringValue": "Coloca la parte delantera de los pies sobre el soporte y ajusta las almohadillas a los hombros. Eleva los talones, haz una pausa y bájalos despacio."
+          },
+          "consejos": {
+            "stringValue": "Mantén estable el ángulo de las rodillas."
+          },
+          "erroresHabituales": {
+            "stringValue": "Rebotar en la parte baja o empujar doblando y estirando las rodillas."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=VArtkSV3eN0"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/tJfBGL8YGZtT8ZwVnMLY",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Pecho"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Tríceps, deltoides anterior"
+          },
+          "equipamiento": {
+            "stringValue": "Banco inclinado y mancuernas"
+          },
+          "descripcion": {
+            "stringValue": "Empuje con mancuernas sobre un respaldo inclinado que pone énfasis en la parte superior del pecho."
+          },
+          "instrucciones": {
+            "stringValue": "Inclina el banco entre 30 y 45 grados. Apoya los pies y coloca las mancuernas a los lados del pecho. Empuja hacia arriba y baja ambas pesas con control."
+          },
+          "consejos": {
+            "stringValue": "Mantén los antebrazos aproximadamente verticales al bajar."
+          },
+          "erroresHabituales": {
+            "stringValue": "Chocar las pesas arriba o despegar los hombros del respaldo."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=o_jrAnrSkUc"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    },
+    {
+      "update": {
+        "name": "projects/benimax/databases/(default)/documents/catalogo_ejercicios/tZY4oPIfJNy1At2fYinw",
+        "fields": {
+          "grupoMuscular": {
+            "stringValue": "Espalda"
+          },
+          "musculosSecundarios": {
+            "stringValue": "Bíceps, flexores del antebrazo"
+          },
+          "equipamiento": {
+            "stringValue": "Barra"
+          },
+          "descripcion": {
+            "stringValue": "Tracción con el torso inclinado que trabaja dorsales, trapecios y deltoides posteriores."
+          },
+          "instrucciones": {
+            "stringValue": "Sujeta la barra con las palmas hacia atrás. Lleva la cadera atrás e inclina el torso con las rodillas algo flexionadas. Acerca la barra al abdomen y vuelve a extender los brazos."
+          },
+          "consejos": {
+            "stringValue": "Mantén estable la inclinación del torso en cada repetición."
+          },
+          "erroresHabituales": {
+            "stringValue": "Enderezarte para lanzar la barra o dejarla caer al bajar."
+          },
+          "youtubeUrl": {
+            "stringValue": "https://www.youtube.com/watch?v=CDpMyeaBT64"
+          }
+        }
+      },
+      "updateMask": {
+        "fieldPaths": [
+          "grupoMuscular",
+          "musculosSecundarios",
+          "equipamiento",
+          "descripcion",
+          "instrucciones",
+          "consejos",
+          "erroresHabituales",
+          "youtubeUrl"
+        ]
+      },
+      "currentDocument": {
+        "exists": true
+      }
+    }
+  ]
+}
