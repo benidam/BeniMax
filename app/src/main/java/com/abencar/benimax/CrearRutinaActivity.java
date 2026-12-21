@@ -72,7 +72,7 @@ public class CrearRutinaActivity extends AppCompatActivity {
             borrador = original == null ? new Rutina(uid, null, false) : original.borrador();
             if (copia != null) borrador = copia;
             // Al girar la pantalla se recupera el borrador completo, sin repetir el ejercicio.
-            borrador.anadirEjercicio(getIntent().getStringExtra(EXTRA_EJERCICIO));
+            borrador.anadirEjercicio(getIntent().getStringExtra(EXTRA_EJERCICIO), descansoPredeterminado());
         }
         if (borrador == null || !uid.equals(borrador.uid) || borrador.archivada) {
             finish();
@@ -88,6 +88,11 @@ public class CrearRutinaActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         if (guardado != null && guardado.pendiente != null) esperarConfirmacion();
+    }
+
+    private int descansoPredeterminado() {
+        return Integer.parseInt(getSharedPreferences("perfil", MODE_PRIVATE)
+                .getString(borrador.uid + "/descanso", "120"));
     }
 
     private void cargarCatalogo() {
@@ -124,7 +129,7 @@ public class CrearRutinaActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
                 .setTitle(R.string.catalogo_seleccionar)
                 .setAdapter(adaptador, (dialog, posicion) -> {
-                    borrador.anadirEjercicio(nombres.get(posicion));
+                    borrador.anadirEjercicio(nombres.get(posicion), descansoPredeterminado());
                     mostrarEjercicios();
                 }).show();
     }
@@ -166,6 +171,21 @@ public class CrearRutinaActivity extends AppCompatActivity {
         EditText reps = vista.findViewById(R.id.previstas);
         cantidad.setText(String.valueOf(paso.series));
         reps.setText(paso.repeticiones);
+        Button tipo = vista.findViewById(R.id.tipoSerie);
+        tipo.setVisibility(View.VISIBLE);
+        android.widget.TextView etiqueta = vista.findViewById(R.id.etiquetaPrevistas);
+        int[] elegido = {paso.tipo};
+        Runnable mostrarTipo = () -> {
+            tipo.setText(TipoSerie.NOMBRES[elegido[0]] + " ▾");
+            etiqueta.setText(elegido[0] == TipoSerie.TIEMPO ? "Segundos previstos" : "Repeticiones previstas");
+        };
+        mostrarTipo.run();
+        tipo.setOnClickListener(v -> new MaterialAlertDialogBuilder(this).setTitle("Registro de la serie")
+                .setItems(TipoSerie.NOMBRES, (d, i) -> {
+                    if ((elegido[0] == TipoSerie.TIEMPO) != (i == TipoSerie.TIEMPO)) reps.setText("");
+                    elegido[0] = i;
+                    mostrarTipo.run();
+                }).show());
         AlertDialog dialogo = new MaterialAlertDialogBuilder(this, R.style.DialogoRutina)
                 .setTitle(paso.nombre).setView(vista)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -174,7 +194,7 @@ public class CrearRutinaActivity extends AppCompatActivity {
             try {
                 int series = Integer.parseInt(cantidad.getText().toString());
                 borrador.pasos.set(posicion, new Rutina.Paso(paso.nombre, series, reps.getText().toString(),
-                        Integer.parseInt(descanso.getText().toString())));
+                        Integer.parseInt(descanso.getText().toString()), elegido[0]));
                 mostrarEjercicios();
                 dialogo.dismiss();
             } catch (IllegalArgumentException error) {

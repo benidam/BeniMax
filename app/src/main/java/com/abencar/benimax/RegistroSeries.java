@@ -40,10 +40,7 @@ public class RegistroSeries extends ViewModel {
                     if (terminado || !e.uid.equals(FirebaseAuth.getInstance().getUid())) return;
                     DocumentSnapshot d = t.isSuccessful() ? t.getResult() : null;
                     resolver(d != null && d.exists() && !d.getMetadata().hasPendingWrites()
-                            && e.actual().nombre.equals(d.getString("ejercicio"))
-                            && Double.valueOf(e.pendiente.peso).equals(d.getDouble("peso"))
-                            && Long.valueOf(e.pendiente.reps).equals(d.getLong("reps"))
-                            && Long.valueOf(e.pendiente.rir).equals(d.getLong("rir")));
+                            && datosSerie(e, e.pendiente).equals(d.getData()));
                 });
     }
     final MutableLiveData<Boolean> resultado = new MutableLiveData<>();
@@ -92,14 +89,9 @@ public class RegistroSeries extends ViewModel {
         }
         if (!persistir()) { resolver(false); return; }
         Entrenamiento.Serie serie = sesion.pendiente;
-        Map<String, Object> datos = new HashMap<>();
-        datos.put("ejercicio", sesion.actual().nombre);
-        datos.put("Serie", sesion.actual().series.size() + 1);
-        datos.put("peso", serie.peso);
-        datos.put("reps", serie.reps);
-        datos.put("rir", serie.rir);
+        Map<String, Object> datos = datosSerie(sesion, serie);
 
-        // Se conservan la ruta y los cinco campos que usan las rutinas anteriores.
+        // La misma ruta admite las series antiguas y los dos formatos nuevos.
         FirebaseFirestore.getInstance().collection("usuarios").document(sesion.uid)
                 .collection("rutinas").document(sesion.rutinaId)
                 .collection("series").document(sesion.claveSerie()).set(datos)
@@ -110,5 +102,13 @@ public class RegistroSeries extends ViewModel {
         entrenamiento.resolver(exito, SystemClock.elapsedRealtime());
         persistir();
         resultado.setValue(exito);
+    }
+
+    private Map<String, Object> datosSerie(Entrenamiento sesion, Entrenamiento.Serie serie) {
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("ejercicio", sesion.actual().nombre);
+        datos.put("Serie", sesion.actual().series.size() + 1L);
+        serie.escribir(datos);
+        return datos;
     }
 }

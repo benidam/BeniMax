@@ -1,0 +1,28 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/canvas" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/tituloPerfil" style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Mi perfil" />
+        <TextView android:id="@+id/avatar" android:layout_width="72dp" android:layout_height="72dp"
+            android:layout_marginTop="16dp" android:gravity="center" android:textSize="26sp"
+            android:background="@drawable/bg_primary" android:textColor="@color/canvas" android:textStyle="bold"/>
+        <TextView android:id="@+id/correo" style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"  />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/cambiarCorreo" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Cambiar correo" />
+        <EditText android:id="@+id/nombrePerfil" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="Nombre" android:inputType="textPersonName" android:maxLength="80" />
+        <TextView android:id="@+id/localPerfil" style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Preferencias privadas en este dispositivo" />
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Edad opcional (años)"/>
+        <EditText android:id="@+id/edad" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:inputType="number" android:maxLength="3" />
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Altura opcional (cm)"/>
+        <EditText android:id="@+id/altura" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:inputType="number" android:maxLength="3" />
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Nivel de experiencia"/>
+        <EditText android:id="@+id/nivel" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:inputType="textCapSentences" android:maxLength="40" />
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Preferencias de entrenamiento"/>
+        <EditText android:id="@+id/preferencia" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:inputType="textCapSentences" android:maxLength="180" />
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Descanso para ejercicios nuevos (s)"/>
+        <EditText android:id="@+id/descansoPerfil" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:inputType="number" android:maxLength="4" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/guardarPerfil" style="@style/Action" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Guardar perfil" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/verMetas" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Objetivos y peso corporal" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/salirCuenta" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Cerrar sesión" />
+    </LinearLayout>
+</ScrollView>

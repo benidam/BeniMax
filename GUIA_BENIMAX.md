@@ -25,7 +25,8 @@ Cada Activity carga su XML con `setContentView(...)` y localiza los controles co
 | `PlanActivity` | `activity_plan.xml` | Organiza la semana y permite empezar una rutina. |
 | `CrearRutinaActivity` | `activity_crear_rutina.xml`, `item_rutina.xml` y `dialogo_objetivos.xml` | Crea y edita el plan. El selector mantiene las filas de catálogo de `item_ejercicio.xml`. |
 | `BibliotecaActivity` | `activity_biblioteca.xml`, `item_biblioteca.xml` y `ficha_ejercicio.xml` | Busca, filtra y muestra fichas sin tener que crear una rutina. |
-| `MiProgresoActivity` | `activity_mi_progreso.xml`, `cabecera_progreso.xml`, `item_peso.xml` y `pie_progreso.xml` | Registra y consulta el peso corporal del titular. `GraficaPeso` dibuja la evolución. |
+| `MiProgresoActivity` | `activity_mi_progreso.xml`, `cabecera_progreso.xml`, `item_peso.xml` y `pie_progreso.xml` | Reúne peso corporal, actividad, calendario, cargas y objetivos. |
+| `PerfilActivity` | `activity_perfil.xml` | Permite editar identidad y preferencias, consultar objetivos y cerrar sesión. |
 | `MisRutinasActivity` | `activity_mis_rutinas.xml` e `item_rutina.xml` | Según el acceso elegido, muestra el gestor con menús o el selector de entrenamiento con vista previa. |
 | `EntrenamientoActivity` | `pantallas_entrenamiento.xml` y `activity_entrenamiento.xml` | Registra series, controla el descanso y muestra el resumen. Al confirmar el cierre intenta guardar la sesión. |
 | `HistorialActivity` | `activity_historial.xml` e `item_rutina.xml` | Muestra las sesiones finalizadas, la actividad semanal y la evolución de las cargas. |
@@ -58,7 +59,7 @@ Authentication identifica al usuario que ha iniciado sesión. `getCurrentUser()`
 | `catalogo_ejercicios/{id}` | Lee `nombre` y aprovecha los campos opcionales disponibles. | `CatalogoEjercicios.cargar()` y `EjercicioCatalogo` |
 | `usuarios/{uid}/pesos/{registroId}` | Registro privado con `pesoGramos` y `fecha` del servidor. El historial solicita hasta 31 mediciones por consulta. | `HistorialPeso` y `RegistroPeso` |
 | `usuarios/{uid}/rutinas/{rutinaId}` | Conserva `nombre`, `ejercicios` y `fecha`. Añade `objetivos` por posición y `archivada`. Una rutina antigua se considera activa con tres series por ejercicio y repeticiones sin definir. | `Rutina.leer()`, `Rutina.datosPlan()` y `RutinasUsuario` |
-| `usuarios/{uid}/rutinas/{rutinaId}/series/{serieId}` | Guarda `ejercicio`, `Serie`, `peso`, `reps` y `rir`. La S de `Serie` es mayúscula en los documentos existentes. | `EntrenamientoActivity.guardarSerie()` y `RegistroSeries.guardar()` |
+| `usuarios/{uid}/rutinas/{rutinaId}/series/{serieId}` | Guarda `ejercicio` y `Serie`. El resto depende del tipo de registro (apartado 10). La S de `Serie` es mayúscula en los documentos existentes. | `EntrenamientoActivity.guardarSerie()` y `RegistroSeries.guardar()` |
 | `usuarios/{uid}/sesiones/{sesionId}` | Cierre independiente con los datos de la rutina y las series confirmadas. La ruta requiere permisos propios. | `RegistroSeries.finalizar()`, `SesionGuardada` e `HistorialSesiones` |
 
 Las altas de rutinas usan `add(...)`. Al editar, archivar o restaurar, una transacción compara la versión abierta con la del servidor antes de actualizar el mismo documento. Los permisos se definen en [firestore.rules](firestore.rules). Cada serie utiliza `set(...)` con un identificador estable para los reintentos. En el catálogo, el botón de selección se habilita cuando ya hay nombres que mostrar.
@@ -69,7 +70,7 @@ El primer botón de finalización abre un resumen provisional. Desde ahí se pue
 
 ### Mi progreso
 
-`RegistroPeso` convierte la entrada en kilos, con coma o punto, a gramos enteros. `HistorialPeso` comprueba la cuenta activa, utiliza el UID en la ruta y conserva el envío durante los cambios de orientación. El historial consulta el servidor de 30 en 30. La gráfica muestra hasta las 30 últimas mediciones. La diferencia se calcula entre las dos más recientes y puede ser positiva, negativa o cero.
+`RegistroPeso` convierte la entrada en kilos, con coma o punto, a gramos enteros. `HistorialPeso` comprueba la cuenta activa, utiliza el UID en la ruta y conserva el envío durante los cambios de orientación. El historial consulta el servidor de 30 en 30. La gráfica incluye las mediciones del periodo seleccionado. La diferencia se calcula entre las dos más recientes y puede ser positiva, negativa o cero.
 
 Las reglas de peso corporal permiten listar las mediciones del titular y crear registros con hora del servidor. Si se deniega el acceso, la app desactiva el guardado y permite volver a consultar. Las propuestas de fases anteriores se conservan como referencia histórica. El archivo que utiliza `firebase.json` es [firestore.rules](firestore.rules).
 
@@ -118,9 +119,41 @@ Para cambiar los seis accesos a la vez, edita `AccesoDashboard` en `styles.xml`.
 1. En **Plan semanal**, toca un día y elige una rutina activa, **Día de descanso** o **Sin programar**. Vuelve a tocarlo para cambiarlo o pulsa **Entrenar ahora** en el diálogo del día asignado. La pauta se repite cada semana. El día se marca como completado cuando el historial confirma el cierre de esa misma rutina en esa fecha.
 2. En **Mis rutinas**, abre el menú y elige **Duplicar rutina**. Cambia el nombre y guarda. La copia obtiene su propio identificador y conserva los objetivos. Las sesiones siguen vinculadas a la original.
 3. En el editor configura el descanso de cada ejercicio entre 0 y 3600 segundos. Si una rutina antigua no indica descanso, se aplican 120 segundos. Los cambios durante el entrenamiento solo afectan a esa sesión.
-4. En el entrenamiento, **Reutilizar serie** rellena el formulario con una serie de la última sesión del mismo movimiento. Revisa peso, repeticiones y RIR antes de registrar. La coincidencia se hace por nombre de ejercicio.
+4. En el entrenamiento, **Reutilizar serie** rellena el formulario con una serie de la última sesión del mismo movimiento. Revisa peso, repeticiones y RIR antes de registrar. La coincidencia se hace por nombre de ejercicio y tipo de registro.
 5. Para interrumpir, usa **Guardar y salir** en el resumen. Vuelve al Dashboard y pulsa **Continuar entrenamiento**. El tiempo fuera de la aplicación cuenta y el descanso activo puede haber terminado. Si estaba en pausa, seguirá pausado.
 
 El calendario y el borrador se guardan por cuenta en este dispositivo. Solo hay un entrenamiento pendiente por cuenta. Termínalo antes de cambiar de rutina. No borres los datos locales ni desinstales la aplicación si quieres recuperarlo. Las rutinas y sesiones finalizadas siguen en Firestore.
 
 Consulta el [informe de la fase 7](docs/INFORME_FASE_7.md) para ver las pruebas, el catálogo y las limitaciones.
+
+## 10. Perfil, objetivos y progreso
+
+La barra inferior conecta **Inicio**, **Entrenar**, **Biblioteca**, **Progreso** y **Perfil**. Desde Inicio se mantienen Mis rutinas, el editor, el historial y el plan semanal. Durante un entrenamiento se conservan los controles propios de la sesión.
+
+### Personalizar la cuenta
+
+En **Perfil** cambia tu nombre y pulsa **Guardar perfil**. El avatar utiliza las iniciales. Para modificar el correo, pulsa **Cambiar correo**, introduce el nuevo y abre el enlace que recibas. Si Firebase requiere una sesión reciente, cierra sesión y vuelve a entrar antes de intentarlo.
+
+El nombre y el correo pertenecen a Firebase Authentication. La edad y la altura opcionales, el nivel, las preferencias, el descanso y los objetivos quedan en este dispositivo por UID. Cerrar sesión conserva los ajustes. Desinstalar o borrar los datos de la app los elimina. El descanso del perfil solo se aplica al añadir ejercicios nuevos, tanto desde el editor como desde la biblioteca.
+
+### Interpretar Progreso
+
+- El selector filtra las sesiones por fecha local de cierre y la gráfica y lista de peso por fecha de medición. Los últimos 7 días incluyen hoy y los seis días naturales anteriores. Se aplica el mismo criterio a 30 y 90 días. El peso actual y la variación siempre comparan los dos registros más recientes disponibles.
+- Un entrenamiento cerrado cuenta una vez por identificador. Dos sesiones el mismo día cuentan como dos entrenamientos y un día activo. El calendario resalta ese día una vez. La duración incluye los descansos.
+- Cada serie suma una unidad a su grupo principal según el nombre del ejercicio en el catálogo actual. Los músculos secundarios no vuelven a sumarse. Si falta la referencia aparece **Sin clasificar**.
+- El volumen suma los kilos multiplicados por las repeticiones de cada serie con carga. En **Evolución y récords** elige un ejercicio para ver el máximo de cada sesión, el mejor del periodo y el récord histórico de carga positiva. La gráfica aparece a partir de dos sesiones del ejercicio.
+- **Añadir objetivo** permite elegir días de entrenamiento de la semana actual (lunes a domingo), máximo histórico en kg de un ejercicio o sesiones acumuladas. No dependen del filtro del gráfico. Toca una meta para cambiar la cifra o eliminarla con confirmación. No hay metas de peso corporal automáticas.
+
+### Elegir cómo registrar una serie
+
+Toca el ejercicio en el editor de rutinas y abre el selector de registro. Al cambiar entre repeticiones y tiempo, vuelve a indicar la cantidad para evitar conversiones accidentales.
+
+| Registro | Durante el entrenamiento | Datos de la serie en Firestore |
+|---|---|---|
+| Peso y repeticiones | Introduce kg, repeticiones y RIR. | Se conserva el formato original con `peso`, `reps` y `rir`. |
+| Solo repeticiones | Introduce repeticiones y RIR sin rellenar peso. | `tipo=libre`, `reps`, `rir`. |
+| Duración | Indica segundos o usa la cuenta atrás. Puedes pausarla o detenerla. Confirma la cantidad realizada antes de guardar. | `tipo=tiempo`, `segundos`. |
+
+Las planchas frontal y lateral nuevas empiezan en modo duración. Las rutinas anteriores siguen en el modo original hasta que las edites. El tiempo de trabajo y el de descanso tienen relojes independientes. El formato de sesión conserva sus campos principales. La versión anterior de la app puede no interpretar series nuevas, así que actualiza los dispositivos que compartan la cuenta antes de usar los modos nuevos.
+
+Consulta [INFORME_FASE_8.md](docs/INFORME_FASE_8.md) para ver el detalle de las verificaciones.

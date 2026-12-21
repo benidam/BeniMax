@@ -126,7 +126,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         style="@style/Label"
-                        android:labelFor="@id/etReps"
+                        android:id="@+id/unidadSerie" android:labelFor="@id/etReps"
                         android:text="@string/reps"
                         android:layout_marginTop="8dp"/>
                     <androidx.appcompat.widget.AppCompatEditText
@@ -169,6 +169,9 @@
                         android:hint="@string/dash"/>
                 </LinearLayout>
             </LinearLayout>
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/relojSerie" style="@style/Outline"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnGuardarSerie"
                 android:layout_width="match_parent"

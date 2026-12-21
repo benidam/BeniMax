@@ -9,6 +9,8 @@
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:paddingBottom="12dp">
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/tipoSerie" style="@style/Outline"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -32,7 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/Label"
-            android:labelFor="@id/previstas"
+            android:id="@+id/etiquetaPrevistas" android:labelFor="@id/previstas"
             android:text="@string/reps_previstas"
             android:layout_marginTop="8dp"/>
         <androidx.appcompat.widget.AppCompatEditText

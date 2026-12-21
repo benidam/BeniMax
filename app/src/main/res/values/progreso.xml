@@ -21,7 +21,7 @@
     <string name="peso_sin_cambios">Sin cambios respecto al anterior</string>
     <string name="peso_falta_otro">Con una segunda medición podrás ver la diferencia y la gráfica.</string>
     <string name="peso_grafica">Evolución en kg</string>
-    <string name="peso_periodo">Últimas %1$d mediciones</string>
+    <string name="peso_periodo">Mediciones del periodo · %1$d</string>
     <string name="peso_historial">Historial</string>
     <string name="peso_anteriores">Ver registros anteriores</string>
 </resources>

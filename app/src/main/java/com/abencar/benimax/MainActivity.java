@@ -27,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        Navegacion.mostrar(this, R.layout.activity_main, 0);
         configurarAccesos();
         historial = new androidx.lifecycle.ViewModelProvider(this).get(HistorialSesiones.class);
         historial.mensaje.observe(this, this::pintarSemana);

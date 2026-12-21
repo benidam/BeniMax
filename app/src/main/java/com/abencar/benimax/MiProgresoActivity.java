@@ -24,6 +24,8 @@ import java.util.Locale;
 
 public class MiProgresoActivity extends AppCompatActivity {
     private final SimpleDateFormat fecha = new SimpleDateFormat("dd/MM/yyyy · HH:mm:ss", Locale.ROOT);
+    private CentroProgreso centro;
+    private final List<RegistroPeso> visibles = new java.util.ArrayList<>();
     private HistorialPeso historial;
     private ListView lista;
     private View cabecera;
@@ -38,9 +40,10 @@ public class MiProgresoActivity extends AppCompatActivity {
         super.onCreate(estado);
         historial = new ViewModelProvider(this).get(HistorialPeso.class);
         if (!comprobarSesion()) return;
-        setContentView(R.layout.activity_mi_progreso);
+        Navegacion.mostrar(this, R.layout.activity_mi_progreso, 3);
         findViewById(R.id.volverProgreso).setOnClickListener(v -> finish());
         configurarLista();
+        centro = new CentroProgreso(this, cabecera, estado == null ? 1 : estado.getInt("periodo", 1));
         peso = cabecera.findViewById(R.id.pesoCorporal);
         // El teclado es decimal, pero al pegar se valida el texto completo, incluido el signo.
         peso.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -62,7 +65,7 @@ public class MiProgresoActivity extends AppCompatActivity {
         anteriores = (Button) getLayoutInflater().inflate(R.layout.pie_progreso, lista, false);
         lista.addHeaderView(cabecera, null, false);
         lista.addFooterView(anteriores, null, false);
-        filas = new ArrayAdapter<RegistroPeso>(this, R.layout.item_peso, historial.registros) {
+        filas = new ArrayAdapter<RegistroPeso>(this, R.layout.item_peso, visibles) {
             @Override
             public View getView(int posicion, View fila, ViewGroup padre) {
                 if (fila == null) fila = getLayoutInflater().inflate(R.layout.item_peso, padre, false);
@@ -134,6 +137,21 @@ public class MiProgresoActivity extends AppCompatActivity {
         }
         if (mensaje != 0) aviso.setText(mensaje);
         aviso.setVisibility(mensaje == 0 ? View.GONE : View.VISIBLE);
+        filtrarPeso();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle estado) {
+        if (centro != null) estado.putInt("periodo", centro.filtro());
+        super.onSaveInstanceState(estado);
+    }
+
+    void filtrarPeso() {
+        long desde = centro.desde();
+        visibles.clear();
+        for (RegistroPeso r : historial.registros) if (r.fechaMillis >= desde) visibles.add(r);
+        boolean mas = historial.hayMas && visibles.size() == historial.registros.size();
+        anteriores.setVisibility(mas ? View.VISIBLE : View.GONE);
+        if (mas && historial.estado.getValue() == HistorialPeso.Estado.LISTO) historial.cargar();
         mostrarResumen(historial.registros);
         filas.notifyDataSetChanged();
     }
@@ -141,8 +159,8 @@ public class MiProgresoActivity extends AppCompatActivity {
     private void mostrarResumen(List<RegistroPeso> registros) {
         int cantidad = registros.size();
         cabecera.findViewById(R.id.resumenPeso).setVisibility(cantidad > 0 ? View.VISIBLE : View.GONE);
-        cabecera.findViewById(R.id.tituloHistorial).setVisibility(cantidad > 0 ? View.VISIBLE : View.GONE);
-        cabecera.findViewById(R.id.panelGrafica).setVisibility(cantidad > 1 ? View.VISIBLE : View.GONE);
+        cabecera.findViewById(R.id.tituloHistorial).setVisibility(!visibles.isEmpty() ? View.VISIBLE : View.GONE);
+        cabecera.findViewById(R.id.panelGrafica).setVisibility(visibles.size() > 1 ? View.VISIBLE : View.GONE);
         if (cantidad == 0) return;
 
         RegistroPeso ultimo = registros.get(0);
@@ -158,11 +176,11 @@ public class MiProgresoActivity extends AppCompatActivity {
         RegistroPeso anterior = registros.get(1);
         cambio.setText(ultimo.gramos == anterior.gramos ? getString(R.string.peso_sin_cambios)
                 : getString(R.string.peso_diferencia, ultimo.diferencia(anterior)));
-        int limite = Math.min(cantidad, HistorialPeso.PAGINA);
+        int limite = visibles.size();
         TextView periodo = cabecera.findViewById(R.id.periodoGrafica);
         periodo.setText(getString(R.string.peso_periodo, limite));
         GraficaPeso grafica = cabecera.findViewById(R.id.graficaPeso);
-        grafica.mostrar(registros.subList(0, limite));
+        if (limite > 1) grafica.mostrar(visibles);
     }
 
     // Al cambiar de cuenta nunca se reutiliza el historial de la anterior.

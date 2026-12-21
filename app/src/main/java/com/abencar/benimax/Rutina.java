@@ -27,7 +27,7 @@ final class Rutina implements Serializable {
     static final class Paso implements Serializable {
         private static final long serialVersionUID = 1L;
         final String nombre;
-        final int series, descanso;
+        final int series, descanso, tipo;
         final String repeticiones;
 
         Paso(String nombre, int series, String repeticiones) {
@@ -35,6 +35,11 @@ final class Rutina implements Serializable {
         }
 
         Paso(String nombre, int series, String repeticiones, int descanso) {
+            this(nombre, series, repeticiones, descanso, TipoSerie.CARGA);
+        }
+
+        Paso(String nombre, int series, String repeticiones, int descanso, int tipo) {
+            this.tipo = tipo;
             if (descanso < 0 || descanso > 3600) throw new IllegalArgumentException();
             this.descanso = descanso;
             if (nombre.trim().isEmpty() || series < 1 || series > 99) throw new IllegalArgumentException();
@@ -53,21 +58,23 @@ final class Rutina implements Serializable {
             if (!(objetivo instanceof Map)) throw new IllegalArgumentException();
             Map<?, ?> datos = (Map<?, ?>) objetivo;
             Object cantidad = datos.get("series");
-            Object reps = datos.get("repeticiones");
+            int tipo = TipoSerie.leer(datos);
+            Object reps = datos.get(tipo == TipoSerie.TIEMPO ? "segundos" : "repeticiones");
             if (!(cantidad instanceof Long) || (long) cantidad < 1 || (long) cantidad > 99
                     || (reps != null && !(reps instanceof Long))) throw new IllegalArgumentException();
             Object segundos = datos.containsKey("descanso") ? datos.get("descanso") : 120L;
             if (!(segundos instanceof Long) || (long) segundos < 0 || (long) segundos > 3600)
                 throw new IllegalArgumentException();
             return new Paso(nombre, ((Long) cantidad).intValue(), reps == null ? "" : reps.toString(),
-                    ((Long) segundos).intValue());
+                    ((Long) segundos).intValue(), tipo);
         }
 
         Map<String, Object> objetivo() {
             Map<String, Object> datos = new HashMap<>();
             datos.put("series", (long) series);
             if (descanso != 120) datos.put("descanso", (long) descanso);
-            if (!repeticiones.isEmpty()) datos.put("repeticiones", Long.parseLong(repeticiones));
+            TipoSerie.escribir(datos, tipo);
+            if (!repeticiones.isEmpty()) datos.put(tipo == TipoSerie.TIEMPO ? "segundos" : "repeticiones", Long.parseLong(repeticiones));
             return datos;
         }
     }
@@ -107,8 +114,13 @@ final class Rutina implements Serializable {
     }
 
     void anadirEjercicio(String nombre) {
+        anadirEjercicio(nombre, 120);
+    }
+
+    void anadirEjercicio(String nombre, int descanso) {
         if (!archivada && nombre != null && !nombre.trim().isEmpty()) {
-            pasos.add(new Paso(nombre.trim(), 3, ""));
+            boolean plancha = nombre.equals("Plancha Frontal") || nombre.equals("Plancha Lateral");
+            pasos.add(new Paso(nombre.trim(), 3, "", descanso, plancha ? TipoSerie.TIEMPO : TipoSerie.CARGA));
         }
     }
 
@@ -134,6 +146,7 @@ final class Rutina implements Serializable {
         for (int i = 0; i < pasos.size(); i++) {
             Paso paso = pasos.get(i);
             Entrenamiento.Ejercicio ejercicio = sesion.ejercicios.get(i);
+            ejercicio.tipo = paso.tipo;
             ejercicio.configurar(paso.series, "", paso.repeticiones, paso.descanso);
         }
         return sesion;

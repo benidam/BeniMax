@@ -32,7 +32,7 @@
     <string name="rutina_bajar">Bajar posición</string>
     <string name="rutina_quitar">Quitar de la rutina</string>
     <string name="rutina_objetivos">Series, repeticiones y descanso</string>
-    <string name="rutina_objetivo_error">Indica de 1 a 99 series. Las repeticiones deben ser positivas o quedar en blanco. Descanso de 0 a 3600 segundos.</string>
+    <string name="rutina_objetivo_error">Indica de 1 a 99 series. Las repeticiones o los segundos de trabajo deben ser positivos o quedar en blanco. Descanso de 0 a 3600 segundos.</string>
     <string name="rutina_reps">%1$s × %2$s rep.</string>
     <string name="rutina_iniciar">Iniciar entrenamiento</string>
     <plurals name="rutina_series">

@@ -33,7 +33,7 @@ public class MisRutinasActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle guardado) {
         super.onCreate(guardado);
-        setContentView(R.layout.activity_mis_rutinas);
+        Navegacion.mostrar(this, R.layout.activity_mis_rutinas, getIntent().getBooleanExtra(EXTRA_ENTRENAR, false) ? 1 : -1);
         contenedor = findViewById(R.id.contenedorRutinas);
         estado = findViewById(R.id.estadoRutinas);
         archivo = findViewById(R.id.btnArchivo);

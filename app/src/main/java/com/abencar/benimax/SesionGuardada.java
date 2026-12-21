@@ -33,9 +33,7 @@ final class SesionGuardada {
                 Map<String, Object> fila = new HashMap<>();
                 fila.put("posicion", (long) i);
                 fila.put("ejercicio", ejercicio.nombre);
-                fila.put("peso", serie.peso);
-                fila.put("reps", (long) serie.reps);
-                fila.put("rir", (long) serie.rir);
+                serie.escribir(fila);
                 series.add(fila);
             }
         }
@@ -61,16 +59,20 @@ final class SesionGuardada {
             Serie serie = new Serie((Map<?, ?>) fila);
             series.add(serie);
             volumen += serie.peso * serie.reps;
-            cargas.merge(serie.ejercicio, serie.peso, Math::max);
+            if (serie.tipo == TipoSerie.CARGA) cargas.merge(serie.ejercicio, serie.peso, Math::max);
         }
     }
 
     // La consulta del historial ya viene ordenada por fecha de fin descendente.
     static List<Serie> anteriores(List<SesionGuardada> historial, String movimiento, String excluir) {
+        return anteriores(historial, movimiento, excluir, -1);
+    }
+
+    static List<Serie> anteriores(List<SesionGuardada> historial, String movimiento, String excluir, int tipo) {
         List<Serie> filas = new ArrayList<>();
         for (SesionGuardada sesion : historial) {
             if (sesion.id.equals(excluir)) continue;
-            for (Serie serie : sesion.series) if (movimiento.equals(serie.ejercicio)) filas.add(serie);
+            for (Serie serie : sesion.series) if (movimiento.equals(serie.ejercicio) && (tipo < 0 || tipo == serie.tipo)) filas.add(serie);
             if (!filas.isEmpty()) break;
         }
         return filas;
@@ -78,15 +80,28 @@ final class SesionGuardada {
 
     static final class Serie {
         final String ejercicio;
-        final long posicion, reps, rir;
+        final long posicion, reps, rir, segundos;
+        final int tipo;
         final double peso;
 
         Serie(Map<?, ?> fila) {
             ejercicio = texto(fila.get("ejercicio"));
             posicion = entero(fila.get("posicion"));
+            tipo = TipoSerie.leer(fila);
+            if (tipo == TipoSerie.TIEMPO) {
+                segundos = entero(fila.get("segundos"));
+                if (posicion < 0 || segundos <= 0 || segundos > Integer.MAX_VALUE
+                        || fila.containsKey("reps") || fila.containsKey("peso")) throw new IllegalArgumentException();
+                reps = rir = 0;
+                peso = 0;
+                return;
+            }
+            segundos = 0;
+            if (fila.containsKey("segundos") || (tipo == TipoSerie.LIBRE && fila.containsKey("peso")))
+                throw new IllegalArgumentException();
             reps = entero(fila.get("reps"));
             rir = entero(fila.get("rir"));
-            Object carga = fila.get("peso");
+            Object carga = tipo == TipoSerie.LIBRE ? 0L : fila.get("peso");
             if (!(carga instanceof Number)) throw new IllegalArgumentException();
             peso = ((Number) carga).doubleValue();
             if (posicion < 0 || reps <= 0 || reps > Integer.MAX_VALUE || rir < 0 || rir > Integer.MAX_VALUE

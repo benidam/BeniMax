@@ -66,7 +66,7 @@ public class BibliotecaActivity extends AppCompatActivity {
             finish();
             return;
         }
-        setContentView(R.layout.activity_biblioteca);
+        Navegacion.mostrar(this, R.layout.activity_biblioteca, 2);
         favoritos = new FavoritosEjercicios(uid);
         verFavoritos = findViewById(R.id.verFavoritos);
         pantallas = findViewById(R.id.pantallasBiblioteca);

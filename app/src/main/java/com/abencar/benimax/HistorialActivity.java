@@ -110,7 +110,8 @@ public class HistorialActivity extends AppCompatActivity {
                 n = 0;
                 texto.append(getString(R.string.historial_ejercicio, ejercicio + 1, serie.ejercicio));
             }
-            texto.append(getString(R.string.historial_serie, ++n, numero.format(serie.peso), serie.reps, serie.rir));
+            texto.append("\nSerie ").append(++n).append(" · ").append(
+                    TipoSerie.detalle(serie.tipo, serie.peso, serie.reps, serie.segundos, serie.rir));
         }
         mostrarDialogo(sesion.nombre, texto);
     }
@@ -118,6 +119,10 @@ public class HistorialActivity extends AppCompatActivity {
     private void elegirEjercicio() {
         Set<String> nombres = new TreeSet<>();
         for (SesionGuardada sesion : historial.sesiones) nombres.addAll(sesion.cargas.keySet());
+        if (nombres.isEmpty()) {
+            mostrarDialogo("Evolución de cargas", "No hay series con peso en las sesiones cargadas.");
+            return;
+        }
         String[] opciones = nombres.toArray(new String[0]);
         dialogo = new MaterialAlertDialogBuilder(this).setTitle(R.string.catalogo_seleccionar)
                 .setItems(opciones, (d, i) -> evolucion(opciones[i])).show();

@@ -26,6 +26,9 @@ final class Entrenamiento implements Serializable {
         long fuera = Math.max(0, fecha - ultimaFecha);
         inicio = ahora - (ultimoReloj - inicio) - fuera;
         if (descanso.activo()) descanso.iniciar(Math.max(0, descanso.restante(ultimoReloj) - fuera), ahora);
+        for (Ejercicio e : ejercicios) {
+            if (e.finTrabajo != 0) e.finTrabajo = ahora + Math.max(0, e.restanteTrabajo(ultimoReloj) - fuera);
+        }
         guardarReloj(ahora, fecha);
     }
     // El reloj del dispositivo da la fecha. El reloj monotónico mide el tiempo transcurrido.
@@ -49,6 +52,12 @@ final class Entrenamiento implements Serializable {
         final String nombre;
         final List<Serie> series = new ArrayList<>();
         int objetivo = 3;
+        int tipo;
+        long finTrabajo, pausaTrabajo;
+
+        long restanteTrabajo(long ahora) {
+            return finTrabajo == 0 ? pausaTrabajo : Math.max(0, finTrabajo - ahora);
+        }
         int segundos = 120;
         String peso = "", reps = "", rir = "";
         String pesoPrevisto = "", repsPrevistas = "";
@@ -86,13 +95,26 @@ final class Entrenamiento implements Serializable {
     static final class Serie implements Serializable {
         private static final long serialVersionUID = 1L;
         final double peso;
-        final int reps, rir;
+        final int reps, rir, tipo, segundos;
 
         Serie(Ejercicio ejercicio) {
-            peso = leerPeso(ejercicio.peso);
-            reps = Integer.parseInt(ejercicio.reps);
-            rir = Integer.parseInt(ejercicio.rir);
-            if (reps <= 0 || rir < 0) throw new IllegalArgumentException();
+            tipo = ejercicio.tipo;
+            int cantidad = Integer.parseInt(ejercicio.reps);
+            peso = tipo == TipoSerie.CARGA ? leerPeso(ejercicio.peso) : 0;
+            reps = tipo == TipoSerie.TIEMPO ? 0 : cantidad;
+            segundos = tipo == TipoSerie.TIEMPO ? cantidad : 0;
+            rir = tipo == TipoSerie.TIEMPO ? 0 : Integer.parseInt(ejercicio.rir);
+            if (cantidad <= 0 || rir < 0) throw new IllegalArgumentException();
+        }
+        void escribir(java.util.Map<String, Object> datos) {
+            TipoSerie.escribir(datos, tipo);
+            if (tipo == TipoSerie.TIEMPO) {
+                datos.put("segundos", (long) segundos);
+                return;
+            }
+            if (tipo == TipoSerie.CARGA) datos.put("peso", peso);
+            datos.put("reps", (long) reps);
+            datos.put("rir", (long) rir);
         }
     }
 
