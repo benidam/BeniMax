@@ -1,0 +1,8 @@
+
+com.abencar.benimax.Fase9MovilTest:.
+
+Time: 13.109
+
+OK (1 test)
+
+

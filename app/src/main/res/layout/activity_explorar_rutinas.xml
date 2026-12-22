@@ -1,0 +1,8 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/canvas" android:fitsSystemWindows="true">
+    <LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Explorar rutinas"/>
+        <TextView style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Programas orientativos · edita cada día antes de guardar."/>
+        <EditText android:id="@+id/filtroProgramas" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Buscar nivel, días, equipo, grupo…" android:inputType="text" android:layout_marginTop="16dp"/>
+        <LinearLayout android:id="@+id/programas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp"/>
+    </LinearLayout>
+</ScrollView>

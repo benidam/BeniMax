@@ -102,18 +102,28 @@ public class HistorialActivity extends AppCompatActivity {
             texto.append(getString(historial.hayMas ? R.string.historial_falta_anterior
                     : R.string.historial_sin_anterior));
         }
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL); panel.setPadding(16,12,16,12); scroll.addView(panel);
+        TarjetasMetricas.pintar(panel,"DURACIÓN",duracion(sesion.duracion),"EFECTIVAS",String.valueOf(sesion.efectivas()),"VOLUMEN · KG",numero.format(sesion.volumen),"CALENTAMIENTO",String.valueOf(sesion.series.size()-sesion.efectivas()));
+        new TarjetaRutina(panel,"Datos de la sesión",texto.toString(),null);
+        texto.setLength(0);
         long ejercicio = -1;
         int n = 0;
+        String ultimoNombre = "";
         for (SesionGuardada.Serie serie : sesion.series) {
-            if (ejercicio != serie.posicion) {
+            if (ejercicio != serie.posicion || !serie.ejercicio.equals(ultimoNombre)) {
+                if (n > 0) new TarjetaRutina(panel,ultimoNombre,texto.toString().trim(),null);
+                texto.setLength(0);
                 ejercicio = serie.posicion;
+                ultimoNombre = serie.ejercicio;
                 n = 0;
-                texto.append(getString(R.string.historial_ejercicio, ejercicio + 1, serie.ejercicio));
             }
-            texto.append("\nSerie ").append(++n).append(" · ").append(
+            texto.append("\nSerie ").append(++n).append(serie.calentamiento ? " · Calentamiento · " : " · Efectiva · ").append(
                     TipoSerie.detalle(serie.tipo, serie.peso, serie.reps, serie.segundos, serie.rir));
         }
-        mostrarDialogo(sesion.nombre, texto);
+        if (n > 0) new TarjetaRutina(panel,ultimoNombre,texto.toString().trim(),null);
+        dialogo = new MaterialAlertDialogBuilder(this).setTitle(sesion.nombre).setView(scroll).setPositiveButton(android.R.string.ok,null).show();
     }
 
     private void elegirEjercicio() {

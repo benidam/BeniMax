@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esTitular(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /catalogo_ejercicios/{ejercicioId} {
+      allow get, list: if request.auth != null;
+    }
+
+    match /usuarios/{uid}/rutinas/{rutinaId} {
+      function edicionValida() {
+        let d = request.resource.data;
+        let cambios = d.diff(resource.data).affectedKeys();
+        return cambios.hasOnly(['nombre', 'ejercicios', 'objetivos'])
+          && resource.data.get('archivada', false) == false
+          && d.nombre is string && d.nombre.trim().size() > 0
+          && d.ejercicios is list && d.ejercicios.size() > 0
+          && d.objetivos is list && d.objetivos.size() == d.ejercicios.size();
+      }
+
+      function cambioDeArchivoValido() {
+        let d = request.resource.data;
+        return d.diff(resource.data).affectedKeys().hasOnly(['archivada'])
+          && 'archivada' in d && d.archivada is bool;
+      }
+
+      allow list, create: if esTitular(uid);
+      allow get: if esTitular(uid);
+      allow update: if esTitular(uid) && (cambioDeArchivoValido() || edicionValida());
+
+      match /series/{serieId} {
+        allow create: if esTitular(uid);
+      }
+    }
+
+    match /usuarios/{uid}/pesos/{registroId} {
+      allow list: if esTitular(uid) && request.query.limit is int && request.query.limit <= 31;
+
+      allow create: if esTitular(uid)
+        && request.resource.data.keys().hasAll(['pesoGramos', 'fecha'])
+        && request.resource.data.keys().hasOnly(['pesoGramos', 'fecha'])
+        && request.resource.data.pesoGramos is int
+        && request.resource.data.pesoGramos > 0
+        && request.resource.data.pesoGramos <= 999999
+        && request.resource.data.fecha == request.time;
+    }
+
+    match /usuarios/{uid}/sesiones/{sesionId} {
+      function sesionValida() {
+        let d = request.resource.data;
+        let campos = ['uid', 'rutinaId', 'nombreRutina', 'inicioMs', 'finMs', 'duracionMs', 'series'];
+        return d.keys().hasAll(campos) && d.keys().hasOnly(campos)
+          && d.uid == uid
+          && d.rutinaId is string && d.rutinaId.trim().size() > 0
+          && d.nombreRutina is string && d.nombreRutina.trim().size() > 0
+          && d.inicioMs is int && d.inicioMs > 0
+          && d.finMs is int && d.finMs >= d.inicioMs
+          && d.duracionMs is int && d.duracionMs == d.finMs - d.inicioMs
+          && d.series is list && d.series.size() > 0;
+      }
+
+      allow get: if esTitular(uid);
+      allow list: if esTitular(uid) && request.query.limit is int && request.query.limit <= 21;
+      allow create: if esTitular(uid) && sesionValida();
+    }
+  }
+}

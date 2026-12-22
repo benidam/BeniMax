@@ -157,3 +157,17 @@ Toca el ejercicio en el editor de rutinas y abre el selector de registro. Al cam
 Las planchas frontal y lateral nuevas empiezan en modo duración. Las rutinas anteriores siguen en el modo original hasta que las edites. El tiempo de trabajo y el de descanso tienen relojes independientes. El formato de sesión conserva sus campos principales. La versión anterior de la app puede no interpretar series nuevas, así que actualiza los dispositivos que compartan la cuenta antes de usar los modos nuevos.
 
 Consulta [INFORME_FASE_8.md](docs/INFORME_FASE_8.md) para ver el detalle de las verificaciones.
+
+## 11. Fase 9: peso, rutinas y entrenamiento
+
+- **Perfil → Peso corporal**: escribe los kg con coma o punto y pulsa Registrar. El dato se guarda en la misma colección privada de Progreso; no hay otro historial. Ambos apartados actualizan la última medición. La lista muestra también la diferencia con el registro anterior cuando está disponible.
+- **Progreso**: las tarjetas resumen los datos del periodo elegido. Las barras suman solo series efectivas al grupo principal y la comparación usa los días inmediatamente anteriores. El calendario distingue sesiones, plan actual, descansos y hoy; no reconstruye calendarios antiguos.
+- **Explorar rutinas** desde Mis rutinas o Entrenar: busca por nombre o equipamiento, selecciona un día de una plantilla y consulta sus ejercicios. Añadir abre el editor existente; guarda una copia independiente y asígnala al Planificador si quieres. Las duraciones son orientativas y las cargas deben adaptarse al usuario.
+- **Cambiar ejercicio** durante una sesión: se ofrecen ejercicios del mismo grupo confirmado y se prioriza el mismo equipamiento. Escoge el tipo de registro y si quieres aplicar el cambio solo a la sesión o también a la rutina. Las series anteriores conservan el movimiento ejecutado. Si el guardado de la rutina falla, el cambio sigue siendo local a la sesión.
+- **Calentamiento**: marca el tipo antes de guardar una serie. Se conserva en el historial pero no cuenta para las series efectivas, volumen, distribución muscular ni récords. Los documentos antiguos sin el indicador siguen siendo efectivos.
+- **Notas**: pulsa Notas en el ejercicio actual para guardar, editar o eliminar tus recordatorios. Son privadas por UID en este dispositivo y no se sincronizan con otros dispositivos.
+- El resumen de cierre muestra métricas y marcas comparables con sesiones anteriores. No se declaran récords sin historial previo verificable. Los reintentos mantienen el mismo identificador.
+
+La biblioteca dispone de 60 ejercicios en Firestore. Los 20 incorporados en esta fase tienen su propia ficha y vídeo con miniatura, probados en Android.
+
+Consulta [INFORME_FASE_9.md](docs/INFORME_FASE_9.md).

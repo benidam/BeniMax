@@ -17,10 +17,20 @@ final class TarjetaRutina {
         tarjeta = LayoutInflater.from(contenedor.getContext()).inflate(R.layout.item_rutina, contenedor, false);
         ((TextView) tarjeta.findViewById(R.id.nombreRutina)).setText(titulo);
         ((TextView) tarjeta.findViewById(R.id.detalleRutina)).setText(detalle);
-        tarjeta.setOnClickListener(v -> pulsar.run());
+        if (pulsar == null) {
+            tarjeta.setClickable(false);
+            tarjeta.setFocusable(false);
+            tarjeta.findViewById(R.id.flechaRutina).setVisibility(View.GONE);
+        } else tarjeta.setOnClickListener(v -> pulsar.run());
         View boton = tarjeta.findViewById(R.id.opcionesRutina);
         boton.setContentDescription(tarjeta.getResources().getString(R.string.opciones_de, titulo));
         contenedor.addView(tarjeta);
+    }
+
+    void miniatura(ImagenesEjercicio imagenes, EjercicioCatalogo ejercicio) {
+        android.widget.ImageView foto = tarjeta.findViewById(R.id.miniaturaRutina);
+        foto.setVisibility(View.VISIBLE);
+        imagenes.mostrar(foto, ejercicio);
     }
 
     void opcion(int texto, Runnable accion) {

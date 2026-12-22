@@ -15,7 +15,7 @@ final class SesionGuardada {
     double volumen;
 
     static Map<String, Object> documento(Entrenamiento sesion, String nombre) {
-        if (sesion.fechaFin == 0 || sesion.pendiente != null || sesion.realizadas() == 0) {
+        if (sesion.fechaFin == 0 || sesion.pendiente != null || sesion.registradas() == 0) {
             throw new IllegalStateException("La sesión no está cerrada");
         }
         Map<String, Object> datos = new HashMap<>();
@@ -32,7 +32,7 @@ final class SesionGuardada {
             for (Entrenamiento.Serie serie : ejercicio.series) {
                 Map<String, Object> fila = new HashMap<>();
                 fila.put("posicion", (long) i);
-                fila.put("ejercicio", ejercicio.nombre);
+                fila.put("ejercicio", serie.ejercicioReal == null ? ejercicio.nombre : serie.ejercicioReal);
                 serie.escribir(fila);
                 series.add(fila);
             }
@@ -58,9 +58,16 @@ final class SesionGuardada {
             if (!(fila instanceof Map)) throw new IllegalArgumentException();
             Serie serie = new Serie((Map<?, ?>) fila);
             series.add(serie);
+            if (serie.calentamiento) continue;
             volumen += serie.peso * serie.reps;
             if (serie.tipo == TipoSerie.CARGA) cargas.merge(serie.ejercicio, serie.peso, Math::max);
         }
+    }
+
+    int efectivas() {
+        int n = 0;
+        for (Serie s : series) if (!s.calentamiento) n++;
+        return n;
     }
 
     // La consulta del historial ya viene ordenada por fecha de fin descendente.
@@ -72,7 +79,7 @@ final class SesionGuardada {
         List<Serie> filas = new ArrayList<>();
         for (SesionGuardada sesion : historial) {
             if (sesion.id.equals(excluir)) continue;
-            for (Serie serie : sesion.series) if (movimiento.equals(serie.ejercicio) && (tipo < 0 || tipo == serie.tipo)) filas.add(serie);
+            for (Serie serie : sesion.series) if (!serie.calentamiento && movimiento.equals(serie.ejercicio) && (tipo < 0 || tipo == serie.tipo)) filas.add(serie);
             if (!filas.isEmpty()) break;
         }
         return filas;
@@ -82,11 +89,13 @@ final class SesionGuardada {
         final String ejercicio;
         final long posicion, reps, rir, segundos;
         final int tipo;
+        final boolean calentamiento;
         final double peso;
 
         Serie(Map<?, ?> fila) {
             ejercicio = texto(fila.get("ejercicio"));
             posicion = entero(fila.get("posicion"));
+            calentamiento = Boolean.TRUE.equals(fila.get("calentamiento"));
             tipo = TipoSerie.leer(fila);
             if (tipo == TipoSerie.TIEMPO) {
                 segundos = entero(fila.get("segundos"));

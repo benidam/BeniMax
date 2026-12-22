@@ -209,6 +209,7 @@ public class BibliotecaActivity extends AppCompatActivity {
 
     private void mostrarCatalogo(List<EjercicioCatalogo> ejercicios) {
         catalogo.addAll(ejercicios);
+        if (idFicha == null || idFicha.isEmpty()) idFicha = getIntent().getStringExtra("fichaPlantilla");
         Collator orden = Collator.getInstance(new Locale("es", "ES"));
         catalogo.sort((a, b) -> orden.compare(a.nombre, b.nombre));
         for (EjercicioCatalogo e : catalogo) {

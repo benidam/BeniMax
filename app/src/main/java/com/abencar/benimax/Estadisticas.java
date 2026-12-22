@@ -29,7 +29,7 @@ final class Estadisticas {
             }
             if (sesion.fin > ahora.getTimeInMillis()) continue;
             total.sesiones++;
-            total.series += sesion.series.size();
+            total.series += sesion.efectivas();
             total.duracion += sesion.duracion;
             total.volumen += sesion.volumen;
         }

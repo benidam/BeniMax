@@ -51,6 +51,8 @@ public class MisRutinasActivity extends AppCompatActivity {
                 mostrarLista();
             });
         }
+        findViewById(R.id.explorarRutinas).setVisibility(ejercicio == null ? View.VISIBLE : View.GONE);
+        findViewById(R.id.explorarRutinas).setOnClickListener(v -> startActivity(new Intent(this, ExplorarRutinasActivity.class)));
         uid = FirebaseAuth.getInstance().getUid();
         aviso = R.string.rutinas_cargando;
         mostrarLista();

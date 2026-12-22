@@ -66,5 +66,17 @@ service cloud.firestore {
       allow list: if esTitular(uid) && request.query.limit is int && request.query.limit <= 21;
       allow create: if esTitular(uid) && sesionValida();
     }
+  // Fragmento para match /databases/{database}/documents, junto al catálogo.
+// Reutiliza esTitular(uid) de las reglas de BeniMax.
+match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
+  allow list: if esTitular(uid);
+  allow create: if esTitular(uid)
+    && request.resource.data.keys().hasOnly(['fecha'])
+    && request.resource.data.fecha == request.time
+    && exists(/databases/$(database)/documents/catalogo_ejercicios/$(ejercicioId));
+  // Solo se retira la marca. El ejercicio del catálogo queda intacto.
+  allow delete: if esTitular(uid);
+}
+
   }
 }

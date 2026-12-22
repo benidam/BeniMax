@@ -40,6 +40,13 @@ public class HistorialPeso extends ViewModel {
         return FirebaseFirestore.getInstance().collection("usuarios").document(uid).collection("pesos");
     }
 
+    void actualizar() {
+        if (estado.getValue() == Estado.GUARDANDO || estado.getValue() == Estado.CARGANDO) return;
+        cursor = null;
+        hayMas = false;
+        cargar();
+    }
+
     void cargar() {
         if (!esTitular()) {
             estado.setValue(Estado.SESION);
@@ -112,7 +119,6 @@ public class HistorialPeso extends ViewModel {
                 borrador = "";
                 guardado = true;
                 cursor = null;
-                registros.clear();
                 hayMas = false;
                 consultarPagina();
             }

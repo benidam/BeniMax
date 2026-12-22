@@ -11,7 +11,8 @@ final class CentroProgreso {
     private final MiProgresoActivity pantalla;
     private final Objetivos objetivos;
     private final HistorialSesiones historial;
-    private final TextView total, datos;
+    private final TextView total, datos, comparacion;
+    private final LinearLayout tarjetas, barras;
     private final Button cargas, calendario, periodo;
     private final Map<String, String> grupos = new TreeMap<>();
     private final String[] opciones = {"Últimos 7 días", "Últimos 30 días", "Últimos 90 días", "Histórico completo"};
@@ -24,8 +25,11 @@ final class CentroProgreso {
         this.filtro = filtro;
         historial = new ViewModelProvider(pantalla).get(HistorialSesiones.class);
         objetivos = new Objetivos(pantalla, vista);
+        tarjetas = vista.findViewById(R.id.tarjetasCentro);
+        barras = vista.findViewById(R.id.barrasCentro);
         total = vista.findViewById(R.id.totalCentro);
         datos = vista.findViewById(R.id.datosCentro);
+        comparacion = vista.findViewById(R.id.comparacionCentro);
         periodo = vista.findViewById(R.id.periodoCentro);
         cargas = vista.findViewById(R.id.cargasCentro);
         calendario = vista.findViewById(R.id.calendarioCentro);
@@ -64,6 +68,7 @@ final class CentroProgreso {
         calendario.setEnabled(ok);
         cargas.setEnabled(ok);
         if (!ok) {
+            tarjetas.removeAllViews(); barras.removeAllViews(); comparacion.setText("");
             Integer estado = historial.mensaje.getValue();
             total.setText(estado == null || estado == R.string.historial_cargando
                     ? "Consultando actividad…" : "Toca para reintentar");
@@ -73,12 +78,27 @@ final class CentroProgreso {
         objetivos.mostrar(historial.sesiones, grupos.keySet());
         resumen = new ResumenPeriodo(historial.sesiones, grupos, desde(), System.currentTimeMillis());
         long s = resumen.duracion / 1000;
-        total.setText(resumen.sesiones.size() + " sesiones · " + resumen.dias.size() + " días");
-        StringBuilder texto = new StringBuilder(String.format(Locale.getDefault(),
-                "%02d:%02d:%02d entrenado · %,.1f kg de volumen\n", s/3600, s/60%60, s%60, resumen.volumen));
-        if (!resumen.grupos.isEmpty()) texto.append("\nSeries por grupo principal\n");
-        resumen.grupos.forEach((grupo, n) -> texto.append(grupo).append("   ").append(n).append("\n"));
-        datos.setText(texto.append("\nVolumen = kg × repeticiones con carga. Cada serie cuenta en un solo grupo."));
+        total.setText("Actividad");
+        int efectivas = 0;
+        for (SesionGuardada sesion : resumen.sesiones) efectivas += sesion.efectivas();
+        TarjetasMetricas.pintar(tarjetas, "SESIONES", String.valueOf(resumen.sesiones.size()), "DÍAS ACTIVOS", String.valueOf(resumen.dias.size()),
+                "TIEMPO", String.format(Locale.ROOT,"%02d:%02d:%02d",s/3600,s/60%60,s%60), "SERIES EFECTIVAS", String.valueOf(efectivas),
+                "VOLUMEN · KG", String.format(Locale.getDefault(),"%,.1f",resumen.volumen));
+        barras.removeAllViews();
+        for (Map.Entry<String,Integer> grupo : resumen.grupos.entrySet()) TarjetasMetricas.barra(barras,grupo.getKey(),grupo.getValue(),efectivas);
+        mostrarComparacion();
+        datos.setText(resumen.grupos.isEmpty() ? "Sin series efectivas en el periodo" : "Distribución muscular · grupo principal");
+    }
+
+    private void mostrarComparacion() {
+        if (dias[filtro] == 0) { comparacion.setText(""); return; }
+        Calendar inicio = Calendar.getInstance();
+        inicio.setTimeInMillis(desde());
+        inicio.add(Calendar.DAY_OF_YEAR, -dias[filtro]);
+        ResumenPeriodo previo = new ResumenPeriodo(historial.sesiones,grupos,inicio.getTimeInMillis(),desde()-1);
+        int cambio = resumen.sesiones.size()-previo.sesiones.size();
+        double volumen = resumen.volumen-previo.volumen;
+        comparacion.setText("Frente a los "+dias[filtro]+" días anteriores: "+(cambio>0?"+":"")+cambio+" sesiones · "+String.format(Locale.getDefault(),"%+,.1f kg",volumen));
     }
 
     private void elegir() {
@@ -102,7 +122,10 @@ final class CentroProgreso {
             if (carga == null) continue;
             // Reutilizamos la escala en gramos de la gráfica sin guardar pesos corporales.
             puntos.add(new RegistroPeso((int) Math.round(carga * 1000), s.fin));
-            texto.append("\n").append(fecha.format(new Date(s.fin))).append("    ").append(carga).append(" kg");
+            long reps = 0;
+            for (SesionGuardada.Serie serie : s.series)
+                if (!serie.calentamiento && serie.ejercicio.equals(nombre) && serie.tipo == TipoSerie.CARGA && serie.peso == carga) reps = Math.max(reps, serie.reps);
+            texto.append("\n").append(fecha.format(new Date(s.fin))).append("    ").append(carga).append(" kg × ").append(reps);
         }
         AlertDialog.Builder dialogo = new AlertDialog.Builder(pantalla).setTitle(nombre)
                 .setMessage(texto).setPositiveButton("Cerrar", null);
@@ -133,10 +156,19 @@ final class CentroProgreso {
             int dia = i - huecos + 1;
             if (dia > 0) c.set(Calendar.DAY_OF_MONTH, dia);
             boolean entreno = dia > 0 && resumen.dias.contains(ResumenPeriodo.desde(c.getTimeInMillis(), 1));
-            celda(fila, dia > 0 ? String.valueOf(dia) : "", entreno);
+            String etiqueta = dia > 0 ? String.valueOf(dia) : "";
+            long fechaDia = ResumenPeriodo.desde(c.getTimeInMillis(),1);
+            Semana semana = new Semana(System.currentTimeMillis());
+            if (dia > 0 && fechaDia >= semana.limites[0] && fechaDia < semana.limites[7]) {
+                int indice = (c.get(Calendar.DAY_OF_WEEK)+5)%7;
+                String plan = pantalla.getSharedPreferences("plan_"+com.google.firebase.auth.FirebaseAuth.getInstance().getUid(),0).getString("dia"+indice,"");
+                if (!entreno && !plan.isEmpty()) etiqueta += "#descanso".equals(plan) ? " ○" : " ·";
+                if (indice == semana.hoy) etiqueta += " *";
+            }
+            celda(fila, etiqueta, entreno);
         }
         AlertDialog.Builder dialogo = new AlertDialog.Builder(pantalla).setTitle(titulo)
-                .setMessage("En verde, días entrenados del periodo").setView(tabla).setPositiveButton("Cerrar", null);
+                .setMessage("Verde: realizado · punto: previsto · círculo: descanso · * hoy (plan actual)").setView(tabla).setPositiveButton("Cerrar", null);
         c.set(Calendar.DAY_OF_MONTH, 1);
         if (!resumen.dias.isEmpty() && ResumenPeriodo.desde(c.getTimeInMillis(), 1) > Collections.min(resumen.dias))
             dialogo.setNegativeButton("Anterior", (d, i) -> { c.add(Calendar.MONTH, -1); mes(c); });

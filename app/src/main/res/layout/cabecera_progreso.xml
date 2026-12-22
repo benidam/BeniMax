@@ -8,7 +8,10 @@
     <androidx.appcompat.widget.AppCompatButton android:id="@+id/periodoCentro" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Últimos 30 días ▾" />
     <LinearLayout style="@style/Panel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp">
         <TextView android:id="@+id/totalCentro" style="@style/PanelTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Actividad" android:textColor="@color/lima" />
+        <LinearLayout android:id="@+id/tarjetasCentro" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/comparacionCentro" style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
         <TextView android:id="@+id/datosCentro" style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"  />
+        <LinearLayout android:id="@+id/barrasCentro" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"/>
         <androidx.appcompat.widget.AppCompatButton android:id="@+id/cargasCentro" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Evolución y récords" />
         <androidx.appcompat.widget.AppCompatButton android:id="@+id/calendarioCentro" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Calendario de actividad" />
         <TextView android:id="@+id/tituloMetas" style="@style/PanelTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Mis objetivos" />

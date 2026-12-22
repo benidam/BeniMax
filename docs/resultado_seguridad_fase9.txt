@@ -1,0 +1,78 @@
+OK 200 Catalogo minimo
+OK 200 Catalogo autenticado
+OK 403 Catalogo anonimo
+OK 403 Catalogo inmutable
+OK 403 Sin fecha
+OK 403 Fecha manual
+OK 403 Campos extra
+OK 403 No existe
+OK 200 Favorito de A
+OK 200 Lista de A
+OK 200 Lectura posterior de A
+OK 403 Duplicado
+OK 403 Lista ajena cuentaBa49f9066
+OK 403 Lectura ajena
+OK 403 Eliminar usuarios/cuentaAa49f9066/favoritos_ejercicios/e1
+OK 403 Lista ajena None
+OK 403 Lectura ajena
+OK 403 Eliminar usuarios/cuentaAa49f9066/favoritos_ejercicios/e1
+OK 200 Desmarcar A
+OK 200 Desmarcado persiste
+OK 403 Alta ajena
+OK 403 Alta ajena
+OK 200 Alta de B
+OK 200 A no ve B
+OK 200 Catalogo intacto
+TOTAL 25 Counter({403: 15, 200: 10})
+OK 200 Alta
+OK 200 Editar pausa
+OK 200 Recuperar pausa
+OK 200 Serie por tiempo
+OK 403 Duplicado serie
+OK 200 Sesion
+OK 403 Duplicado sesion
+OK 200 Mismos datos
+OK 200 Pagina 21
+OK 403 Limite 22
+OK 403 Privacidad sesion
+OK 403 Privacidad rutina
+OK 403 Proteccion rutina
+OK 403 Proteccion serie
+OK 403 Privacidad historial
+OK 403 Privacidad pesos
+OK 403 Eliminar usuarios/cuentaAa49f9066/sesiones/h1
+OK 403 Privacidad sesion
+OK 403 Privacidad rutina
+OK 403 Proteccion rutina
+OK 403 Proteccion serie
+OK 403 Privacidad historial
+OK 403 Privacidad pesos
+OK 403 Eliminar usuarios/cuentaAa49f9066/sesiones/h1
+OK 403 Eliminar usuarios/cuentaAa49f9066/sesiones/h1
+OK 403 Eliminar usuarios/cuentaAa49f9066/rutinas/r1
+TOTAL FINAL 51 Counter({403: 34, 200: 17})
+OK 200 Peso gramos valido
+OK 200 Peso gramos valido
+OK 403 Peso invalido
+OK 403 Peso invalido
+OK 403 Peso invalido
+OK 403 Peso invalido
+OK 200 Peso propietario
+OK 403 Peso limite incorrecto
+OK 403 Peso no propietario
+OK 403 Peso privado
+OK 403 Peso no propietario
+OK 403 Peso privado
+OK 200 Serie fase 9
+OK 200 Sesion fase 9
+OK 403 Reintento mismo ID
+OK 200 Instantanea inalterada
+OK 200 Serie fase 9
+OK 200 Sesion fase 9
+OK 403 Reintento mismo ID
+OK 200 Instantanea inalterada
+OK 200 Serie fase 9
+OK 200 Sesion fase 9
+OK 403 Reintento mismo ID
+OK 200 Instantanea inalterada
+TOTAL FASE 9 75 Counter({403: 46, 200: 29})

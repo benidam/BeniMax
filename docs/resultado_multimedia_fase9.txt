@@ -1,0 +1,163 @@
+--------- beginning of main
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/AduT4Eq-iP0/hqdefault.jpg 480x360
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 0 Press de Banca Plano con Mancuernas
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 0 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 1 Remo Unilateral con Mancuerna
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/ZRSGpBUVcNw/hqdefault.jpg 480x360
+I/BMXtest (27776): evento about:blank
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 1 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 2 Peso Muerto Rumano con Mancuernas
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/xAL7lHwj30E/hqdefault.jpg 480x360
+I/BMXtest (27776): evento about:blank
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 2 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 3 Sentadilla Goblet
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/zBV3ceGyAxw/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 3 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 4 Press de Suelo con Mancuernas
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/T0Y3OBF1bNI/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 4 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 5 Encogimientos con Mancuernas
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/sWeYG_I5HA4/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 5 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 6 Extensión de Tríceps sobre Cabeza con Mancuerna
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/9wxRhONFsRA/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 6 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 7 Aperturas con Mancuernas
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/Nhvz9EzdJ4U/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 7 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 8 Pájaros con Mancuernas Sentado
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/nlkF7_2O_Lw/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 8 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 9 Peso Muerto Convencional
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/3UwO0fKukRw/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 9 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 10 Press Militar con Barra
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/Y0Bxr57uPbk/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 10 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 11 Sentadilla Frontal con Barra
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/Q1Ypb8ZNzI4/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 11 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 12 Encogimientos con Barra
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/3YOpdKxHaBs/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 12 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 13 Curl de Bíceps en Polea
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/GNlopToAZyg/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 13 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 14 Elevación Lateral en Polea
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/Z5FA9aq3L6A/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 14 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 15 Crunch en Polea
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/NkrCjGwuY0Q/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 15 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 16 Press de Pecho en Máquina
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/sqNwDkUU_Ps/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 16 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 17 Press de Hombros en Máquina
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/TnhIyp4kmO8/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 17 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 18 Sentadilla sin Peso
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/l83R5PblSMA/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 18 true
+I/BMXtest (27776): id 4d78bc47-1496-4f72-929c-c6c5873ee787
+I/BMXtest (27776): inicio 19 Crunch Inverso
+I/BMXtest (27776): imagen https://i.ytimg.com/vi/XY8KzdDcMFg/hqdefault.jpg 480x360
+I/BMXtest (27776): evento listo
+I/BMXtest (27776): evento estado:1
+I/BMXtest (27776): antes externo false
+I/BMXtest (27776): tras fallo externo false
+I/BMXtest (27776): cierre 19 true

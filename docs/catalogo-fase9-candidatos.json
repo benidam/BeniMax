@@ -1,0 +1,202 @@
+{
+  "bm9_press_mancuernas_plano": {
+    "nombre": "Press de Banca Plano con Mancuernas",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Mancuernas y banco",
+    "descripcion": "Empuje horizontal con mancuernas.",
+    "instrucciones": "Tumbado en banco plano, baja las mancuernas hacia el pecho flexionando los codos y vuelve a empujar.",
+    "consejos": "Apoya los pies y controla la bajada.",
+    "erroresHabituales": "Rebotar o perder el apoyo de los pies.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=AduT4Eq-iP0"
+  },
+  "bm9_remo_mancuerna": {
+    "nombre": "Remo Unilateral con Mancuerna",
+    "grupoMuscular": "Espalda",
+    "equipamiento": "Mancuerna y banco",
+    "descripcion": "Tracción horizontal a un brazo.",
+    "instrucciones": "Apoya la mano y rodilla contrarias en el banco. Lleva la mancuerna hacia la cadera y desciende lentamente.",
+    "consejos": "Mantén el tronco estable.",
+    "erroresHabituales": "Girar el torso para subir la carga.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ZRSGpBUVcNw"
+  },
+  "bm9_rumano_mancuernas": {
+    "nombre": "Peso Muerto Rumano con Mancuernas",
+    "grupoMuscular": "Isquiotibiales",
+    "equipamiento": "Mancuernas",
+    "descripcion": "Bisagra de cadera con carga.",
+    "instrucciones": "Con rodillas ligeramente flexionadas, desplaza la cadera atrás y baja las mancuernas cerca de las piernas. Vuelve extendiendo la cadera.",
+    "consejos": "Utiliza un recorrido que controles.",
+    "erroresHabituales": "Redondear la espalda o convertirlo en sentadilla.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=xAL7lHwj30E"
+  },
+  "bm9_goblet": {
+    "nombre": "Sentadilla Goblet",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Mancuerna",
+    "descripcion": "Sentadilla con carga delante del pecho.",
+    "instrucciones": "Sujeta una mancuerna junto al pecho. Flexiona cadera y rodillas y vuelve a levantarte.",
+    "consejos": "Mantén los pies apoyados y controla el descenso.",
+    "erroresHabituales": "Levantar los talones o perder el equilibrio.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=zBV3ceGyAxw"
+  },
+  "bm9_floor_press": {
+    "nombre": "Press de Suelo con Mancuernas",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Mancuernas y esterilla",
+    "descripcion": "Empuje horizontal desde el suelo.",
+    "instrucciones": "Tumbado con rodillas flexionadas, baja hasta que la parte posterior de los brazos toque suavemente el suelo y vuelve a empujar.",
+    "consejos": "No golpees el suelo.",
+    "erroresHabituales": "Rebotar los codos.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=T0Y3OBF1bNI"
+  },
+  "bm9_shrug_mancuernas": {
+    "nombre": "Encogimientos con Mancuernas",
+    "grupoMuscular": "Trapecio",
+    "equipamiento": "Mancuernas",
+    "descripcion": "Elevación de hombros.",
+    "instrucciones": "Con los brazos extendidos a los lados, eleva los hombros y desciéndelos despacio.",
+    "consejos": "Evita el balanceo.",
+    "erroresHabituales": "Girar los hombros o flexionar los codos.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=sWeYG_I5HA4"
+  },
+  "bm9_triceps_mancuerna": {
+    "nombre": "Extensión de Tríceps sobre Cabeza con Mancuerna",
+    "grupoMuscular": "Tríceps",
+    "equipamiento": "Mancuerna",
+    "descripcion": "Extensión de codo por encima de la cabeza.",
+    "instrucciones": "Sujeta una mancuerna con ambas manos sobre la cabeza. Flexiona los codos para bajarla detrás y extiéndelos.",
+    "consejos": "Mantén el tronco estable.",
+    "erroresHabituales": "Balancear todo el cuerpo.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=9wxRhONFsRA"
+  },
+  "bm9_fly_mancuernas": {
+    "nombre": "Aperturas con Mancuernas",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Mancuernas y banco",
+    "descripcion": "Apertura horizontal con mancuernas.",
+    "instrucciones": "Tumbado, abre los brazos conservando una ligera flexión de codos y vuelve a juntarlos.",
+    "consejos": "No fuerces la amplitud.",
+    "erroresHabituales": "Bajar más allá de un recorrido cómodo o doblar mucho los codos.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Nhvz9EzdJ4U"
+  },
+  "bm9_pajaros_mancuernas": {
+    "nombre": "Pájaros con Mancuernas Sentado",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Mancuernas y banco",
+    "descripcion": "Apertura posterior del hombro.",
+    "instrucciones": "Sentado, inclina el torso. Eleva los brazos hacia los lados y desciende lentamente.",
+    "consejos": "Utiliza una carga controlable.",
+    "erroresHabituales": "Impulsar el tronco.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=nlkF7_2O_Lw"
+  },
+  "bm9_peso_muerto": {
+    "nombre": "Peso Muerto Convencional",
+    "grupoMuscular": "Isquiotibiales",
+    "equipamiento": "Barra y discos",
+    "descripcion": "Elevación de una barra desde el suelo.",
+    "instrucciones": "Acércate a la barra, flexiona cadera y rodillas, sujétala y elévate extendiéndolas. Baja de forma controlada.",
+    "consejos": "Aprende primero el movimiento con carga ligera.",
+    "erroresHabituales": "Separar mucho la barra del cuerpo.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=3UwO0fKukRw"
+  },
+  "bm9_press_barra": {
+    "nombre": "Press Militar con Barra",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Barra",
+    "descripcion": "Empuje vertical con barra.",
+    "instrucciones": "Con la barra frente a los hombros, extiende los brazos por encima de la cabeza y baja controlando.",
+    "consejos": "Estabiliza el tronco.",
+    "erroresHabituales": "Arquear en exceso la zona lumbar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Y0Bxr57uPbk"
+  },
+  "bm9_sentadilla_frontal": {
+    "nombre": "Sentadilla Frontal con Barra",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Barra y soporte",
+    "descripcion": "Sentadilla con barra sobre la parte frontal de los hombros.",
+    "instrucciones": "Coloca la barra en apoyo frontal manteniendo los codos elevados. Flexiona rodillas y cadera y vuelve a subir.",
+    "consejos": "Practica primero con carga ligera.",
+    "erroresHabituales": "Dejar caer los codos y perder la posición de la barra.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Q1Ypb8ZNzI4"
+  },
+  "bm9_shrug_barra": {
+    "nombre": "Encogimientos con Barra",
+    "grupoMuscular": "Trapecio",
+    "equipamiento": "Barra",
+    "descripcion": "Elevación de la cintura escapular.",
+    "instrucciones": "Sostén la barra con los brazos extendidos y eleva los hombros antes de bajarlos.",
+    "consejos": "Mantén el cuello cómodo.",
+    "erroresHabituales": "Girar los hombros o balancear la barra.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=3YOpdKxHaBs"
+  },
+  "bm9_curl_polea": {
+    "nombre": "Curl de Bíceps en Polea",
+    "grupoMuscular": "Bíceps",
+    "equipamiento": "Polea baja",
+    "descripcion": "Flexión del codo con cable.",
+    "instrucciones": "Frente a la polea baja, lleva el agarre hacia arriba flexionando los codos y vuelve lentamente.",
+    "consejos": "Mantén los codos cerca del cuerpo.",
+    "erroresHabituales": "Balancearte para tirar del cable.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=GNlopToAZyg"
+  },
+  "bm9_lateral_polea": {
+    "nombre": "Elevación Lateral en Polea",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Polea baja y asa",
+    "descripcion": "Elevación lateral con cable.",
+    "instrucciones": "Sujeta el asa y eleva el brazo hacia el lado hasta una altura controlable. Vuelve despacio.",
+    "consejos": "Mantén una ligera flexión de codo.",
+    "erroresHabituales": "Impulsar el tronco.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Z5FA9aq3L6A"
+  },
+  "bm9_crunch_polea": {
+    "nombre": "Crunch en Polea",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Polea alta y cuerda",
+    "descripcion": "Flexión de tronco contra la resistencia del cable.",
+    "instrucciones": "De rodillas, sujeta la cuerda junto a la cabeza y flexiona el tronco antes de volver.",
+    "consejos": "Mantén la tensión con un recorrido controlado.",
+    "erroresHabituales": "Tirar solo con los brazos.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=NkrCjGwuY0Q"
+  },
+  "bm9_press_maquina": {
+    "nombre": "Press de Pecho en Máquina",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Máquina de press",
+    "descripcion": "Empuje horizontal guiado.",
+    "instrucciones": "Ajusta el asiento. Empuja las asas y regresa lentamente.",
+    "consejos": "Elige una posición cómoda de los hombros.",
+    "erroresHabituales": "Rebotar en el final de recorrido.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=sqNwDkUU_Ps"
+  },
+  "bm9_hombro_maquina": {
+    "nombre": "Press de Hombros en Máquina",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Máquina de press vertical",
+    "descripcion": "Empuje vertical guiado.",
+    "instrucciones": "Ajusta el asiento y empuja las asas hacia arriba, luego baja de forma controlada.",
+    "consejos": "Mantén el respaldo y los pies apoyados.",
+    "erroresHabituales": "Usar impulso o elevar los hombros en exceso.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=TnhIyp4kmO8"
+  },
+  "bm9_sentadilla_sin_peso": {
+    "nombre": "Sentadilla sin Peso",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Sin equipamiento",
+    "descripcion": "Sentadilla con el propio peso corporal.",
+    "instrucciones": "Flexiona rodillas y cadera manteniendo los pies apoyados y vuelve a levantarte.",
+    "consejos": "Controla la profundidad.",
+    "erroresHabituales": "Levantar los talones.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=l83R5PblSMA"
+  },
+  "bm9_crunch_inverso": {
+    "nombre": "Crunch Inverso",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Esterilla",
+    "descripcion": "Flexión de tronco con elevación de pelvis.",
+    "instrucciones": "Tumbado con rodillas flexionadas, acerca las rodillas al pecho elevando ligeramente la pelvis y vuelve despacio.",
+    "consejos": "Evita el impulso.",
+    "erroresHabituales": "Balancear las piernas para elevar la cadera.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=XY8KzdDcMFg"
+  }
+}

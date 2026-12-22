@@ -49,7 +49,8 @@ final class Entrenamiento implements Serializable {
 
     static final class Ejercicio implements Serializable {
         private static final long serialVersionUID = 1L;
-        final String nombre;
+        String nombre;
+        boolean calentamiento;
         final List<Serie> series = new ArrayList<>();
         int objetivo = 3;
         int tipo;
@@ -66,12 +67,18 @@ final class Entrenamiento implements Serializable {
             this.nombre = nombre;
         }
 
+        int efectivas() {
+            int n = 0;
+            for (Serie s : series) if (!s.calentamiento) n++;
+            return n;
+        }
+
         boolean completo() {
-            return series.size() >= objetivo;
+            return efectivas() >= objetivo;
         }
 
         void configurar(int cantidad, String carga, String repeticiones, int descanso) {
-            if (cantidad < 1 || cantidad < series.size() || cantidad > 99
+            if (cantidad < 1 || cantidad < efectivas() || cantidad > 99
                     || descanso < 0 || descanso > 3600) throw new IllegalArgumentException();
             if (!carga.isEmpty()) leerPeso(carga);
             if (!repeticiones.isEmpty() && Integer.parseInt(repeticiones) <= 0) {
@@ -95,10 +102,14 @@ final class Entrenamiento implements Serializable {
     static final class Serie implements Serializable {
         private static final long serialVersionUID = 1L;
         final double peso;
+        final boolean calentamiento;
+        final String ejercicioReal;
         final int reps, rir, tipo, segundos;
 
         Serie(Ejercicio ejercicio) {
             tipo = ejercicio.tipo;
+            calentamiento = ejercicio.calentamiento;
+            ejercicioReal = ejercicio.nombre;
             int cantidad = Integer.parseInt(ejercicio.reps);
             peso = tipo == TipoSerie.CARGA ? leerPeso(ejercicio.peso) : 0;
             reps = tipo == TipoSerie.TIEMPO ? 0 : cantidad;
@@ -108,6 +119,7 @@ final class Entrenamiento implements Serializable {
         }
         void escribir(java.util.Map<String, Object> datos) {
             TipoSerie.escribir(datos, tipo);
+            if (calentamiento) datos.put("calentamiento", true);
             if (tipo == TipoSerie.TIEMPO) {
                 datos.put("segundos", (long) segundos);
                 return;
@@ -141,7 +153,7 @@ final class Entrenamiento implements Serializable {
     }
 
     boolean cerrar(long ahora) {
-        if (pendiente != null || realizadas() == 0 || ahora < inicio) return false;
+        if (pendiente != null || registradas() == 0 || ahora < inicio) return false;
         // Los reintentos conservan el instante del primer cierre.
         if (fechaFin == 0) fechaFin = fechaInicio + (ahora - inicio);
         return true;
@@ -168,8 +180,28 @@ final class Entrenamiento implements Serializable {
 
     int realizadas() {
         int total = 0;
-        for (Ejercicio e : ejercicios) total += e.series.size();
+        for (Ejercicio e : ejercicios) total += e.efectivas();
         return total;
+    }
+
+    int registradas() {
+        int n = 0;
+        for (Ejercicio e : ejercicios) n += e.series.size();
+        return n;
+    }
+
+    boolean sustituir(String nombre, int tipo, long ahora) {
+        Ejercicio e = actual();
+        if (pendiente != null || fechaFin != 0 || e.completo() || e.restanteTrabajo(ahora) > 0) return false;
+        // Los registros anteriores de borradores antiguos no contienen el nombre individual.
+        for (Serie s : e.series) if (s.ejercicioReal == null) return false;
+        e.nombre = nombre;
+        if (e.tipo != tipo) { e.repsPrevistas = ""; }
+        e.tipo = tipo;
+        e.peso = e.pesoPrevisto = e.rir = "";
+        e.reps = e.repsPrevistas;
+        e.finTrabajo = e.pausaTrabajo = 0;
+        return true;
     }
 
     int completados() {
@@ -190,7 +222,7 @@ final class Entrenamiento implements Serializable {
     double volumen() {
         double total = 0;
         for (Ejercicio e : ejercicios) {
-            for (Serie serie : e.series) total += serie.peso * serie.reps;
+            for (Serie serie : e.series) if (!serie.calentamiento) total += serie.peso * serie.reps;
         }
         return total;
     }

@@ -52,7 +52,7 @@ public class MiProgresoActivity extends AppCompatActivity {
         reintentar = cabecera.findViewById(R.id.reintentarPeso);
         peso.setText(historial.borrador);
         guardar.setOnClickListener(v -> registrar());
-        reintentar.setOnClickListener(v -> historial.cargar());
+        reintentar.setOnClickListener(v -> historial.actualizar());
         anteriores.setOnClickListener(v -> historial.cargar());
         historial.estado.observe(this, this::mostrarEstado);
         if (historial.estado.getValue() == null) historial.cargar();
@@ -72,7 +72,10 @@ public class MiProgresoActivity extends AppCompatActivity {
                 RegistroPeso registro = getItem(posicion);
                 TextView dia = fila.findViewById(R.id.fechaMedicion);
                 TextView valor = fila.findViewById(R.id.valorMedicion);
-                dia.setText(fecha.format(new Date(registro.fechaMillis)));
+                int indice = historial.registros.indexOf(registro);
+                String diferencia = indice >= 0 && indice + 1 < historial.registros.size()
+                        ? "\n" + registro.diferencia(historial.registros.get(indice+1)) + " kg respecto a la anterior" : "";
+                dia.setText(fecha.format(new Date(registro.fechaMillis))+diferencia);
                 valor.setText(getString(R.string.peso_en_kg, RegistroPeso.kilos(registro.gramos)));
                 return fila;
             }
@@ -94,6 +97,7 @@ public class MiProgresoActivity extends AppCompatActivity {
         peso.clearFocus();
         InputMethodManager teclado = getSystemService(InputMethodManager.class);
         if (teclado != null) teclado.hideSoftInputFromWindow(peso.getWindowToken(), 0);
+        historial.borrador = peso.getText().toString();
         historial.guardar(gramos);
     }
 
@@ -201,7 +205,10 @@ public class MiProgresoActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        if (comprobarSesion()) FirebaseAuth.getInstance().addAuthStateListener(cambioSesion);
+        if (comprobarSesion()) {
+            FirebaseAuth.getInstance().addAuthStateListener(cambioSesion);
+            historial.actualizar();
+        }
     }
 
     @Override

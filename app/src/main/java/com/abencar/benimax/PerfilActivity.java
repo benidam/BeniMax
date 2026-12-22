@@ -18,6 +18,7 @@ public class PerfilActivity extends AppCompatActivity {
     private FirebaseUser usuario;
     private SharedPreferences datos;
     private String prefijo;
+    private HistorialPeso pesos;
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
@@ -31,6 +32,7 @@ public class PerfilActivity extends AppCompatActivity {
             campo(campos[i]).setText(datos.getString(prefijo + claves[i], campos[i] == R.id.descansoPerfil ? "120" : ""));
         }
         identidad();
+        configurarPeso();
         findViewById(R.id.guardarPerfil).setOnClickListener(v -> guardar());
         findViewById(R.id.cambiarCorreo).setOnClickListener(v -> correo());
         findViewById(R.id.verMetas).setOnClickListener(v -> startActivity(new Intent(this, MiProgresoActivity.class)));
@@ -47,7 +49,38 @@ public class PerfilActivity extends AppCompatActivity {
     @Override protected void onStart() {
         super.onStart();
         if (!titular()) { finish(); return; }
+        pesos.actualizar();
         usuario.reload().addOnSuccessListener(this, unused -> { if (titular()) identidad(); });
+    }
+
+    private void configurarPeso() {
+        pesos = new androidx.lifecycle.ViewModelProvider(this).get(HistorialPeso.class);
+        EditText entrada = campo(R.id.pesoPerfilEntrada);
+        entrada.setRawInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        android.widget.Button guardar = findViewById(R.id.pesoPerfilGuardar);
+        TextView actual = findViewById(R.id.pesoPerfilActual);
+        TextView fecha = findViewById(R.id.pesoPerfilFecha);
+        entrada.setText(pesos.borrador);
+        guardar.setOnClickListener(v -> {
+            try {
+                pesos.borrador = entrada.getText().toString();
+                pesos.guardar(RegistroPeso.leerGramos(pesos.borrador));
+            } catch (IllegalArgumentException error) { entrada.setError("Introduce un peso válido en kg"); }
+        });
+        findViewById(R.id.pesoPerfilReintentar).setOnClickListener(v -> pesos.actualizar());
+        pesos.estado.observe(this, estado -> {
+            if (!titular()) { finish(); return; }
+            guardar.setEnabled(pesos.puedeGuardar());
+            entrada.setEnabled(pesos.puedeGuardar());
+            if (pesos.guardado) { entrada.setText(""); pesos.guardado = false; aviso("Medición guardada"); }
+            boolean error = estado == HistorialPeso.Estado.ERROR_LECTURA || estado == HistorialPeso.Estado.SIN_PERMISO || estado == HistorialPeso.Estado.PENDIENTE;
+            findViewById(R.id.pesoPerfilReintentar).setVisibility(error ? android.view.View.VISIBLE : android.view.View.GONE);
+            actual.setText(pesos.registros.isEmpty() ? (estado == HistorialPeso.Estado.LISTO ? "Sin mediciones" : "Peso no disponible")
+                    : RegistroPeso.kilos(pesos.registros.get(0).gramos) + " kg");
+            fecha.setText(estado == HistorialPeso.Estado.GUARDANDO ? "Guardando…" : error ? "No se pudo confirmar la lectura" :
+                    estado == HistorialPeso.Estado.ERROR_ENVIO ? "No se pudo guardar. Reintenta." : pesos.registros.isEmpty() ? "" :
+                    android.text.format.DateFormat.format("dd/MM/yyyy HH:mm", pesos.registros.get(0).fechaMillis));
+        });
     }
 
     private void identidad() {

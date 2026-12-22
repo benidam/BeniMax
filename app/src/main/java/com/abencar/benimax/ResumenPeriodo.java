@@ -31,6 +31,7 @@ final class ResumenPeriodo {
             duracion += s.duracion;
             volumen += s.volumen;
             for (SesionGuardada.Serie serie : s.series) {
+                if (serie.calentamiento) continue;
                 // Se asigna una sola vez, únicamente al grupo principal.
                 String grupo = catalogo.get(serie.ejercicio);
                 grupos.merge(grupo == null || grupo.isEmpty() ? "Sin clasificar" : grupo, 1, Integer::sum);

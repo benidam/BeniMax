@@ -169,6 +169,7 @@
                         android:hint="@string/dash"/>
                 </LinearLayout>
             </LinearLayout>
+            <CheckBox android:id="@+id/calentar" android:layout_width="match_parent" android:layout_height="48dp" android:text="Serie de calentamiento" android:textColor="@color/ink" android:buttonTint="@color/lima" android:saveEnabled="false"/>
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/relojSerie" style="@style/Outline"
                 android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
@@ -197,6 +198,9 @@
             <androidx.appcompat.widget.AppCompatButton android:id="@+id/usarAnterior"
                 style="@style/BotonFicha" android:text="@string/usar_anterior"
                 android:textColor="@color/lima" android:visibility="gone"/>
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/cambiarEjercicio" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cambiar ejercicio"/>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/notasEjercicio" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mis notas"/>
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnConfigurar"
                 android:layout_width="match_parent"
