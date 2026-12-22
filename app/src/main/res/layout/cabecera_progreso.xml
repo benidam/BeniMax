@@ -24,40 +24,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:labelFor="@id/pesoCorporal"
         android:text="@string/peso_corporal" />
 
-    <LinearLayout
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/registrarPeso"
+        style="@style/Action"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
-
-        <androidx.appcompat.widget.AppCompatEditText
-            android:id="@+id/pesoCorporal"
-            style="@style/Input"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="@string/peso_hint"
-            android:imeOptions="actionDone"
-            android:importantForAutofill="no"
-            android:inputType="textNoSuggestions"
-            android:saveEnabled="false" />
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/registrarPeso"
-            style="@style/Action"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:backgroundTint="@color/lima"
-            android:enabled="false"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:text="@string/registrar_peso" />
-    </LinearLayout>
+        android:backgroundTint="@color/lima"
+        android:enabled="false"
+        android:text="@string/peso_nuevo" />
 
     <TextView
         android:id="@+id/estadoPeso"

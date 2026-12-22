@@ -1,18 +1,16 @@
 package com.abencar.benimax;
 
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -29,7 +27,7 @@ public class MiProgresoActivity extends AppCompatActivity {
     private HistorialPeso historial;
     private ListView lista;
     private View cabecera;
-    private EditText peso;
+    private AlertDialog dialogoPeso;
     private Button guardar, reintentar, anteriores;
     private TextView aviso;
     private ArrayAdapter<RegistroPeso> filas;
@@ -44,14 +42,10 @@ public class MiProgresoActivity extends AppCompatActivity {
         findViewById(R.id.volverProgreso).setOnClickListener(v -> finish());
         configurarLista();
         centro = new CentroProgreso(this, cabecera, estado == null ? 1 : estado.getInt("periodo", 1));
-        peso = cabecera.findViewById(R.id.pesoCorporal);
-        // El teclado es decimal, pero al pegar se valida el texto completo, incluido el signo.
-        peso.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         guardar = cabecera.findViewById(R.id.registrarPeso);
         aviso = cabecera.findViewById(R.id.estadoPeso);
         reintentar = cabecera.findViewById(R.id.reintentarPeso);
-        peso.setText(historial.borrador);
-        guardar.setOnClickListener(v -> registrar());
+        guardar.setOnClickListener(v -> abrirRegistro());
         reintentar.setOnClickListener(v -> historial.actualizar());
         anteriores.setOnClickListener(v -> historial.cargar());
         historial.estado.observe(this, this::mostrarEstado);
@@ -83,22 +77,15 @@ public class MiProgresoActivity extends AppCompatActivity {
         lista.setAdapter(filas);
     }
 
-    private void registrar() {
+    private void abrirRegistro() {
         if (!comprobarSesion() || !historial.puedeGuardar()) return;
-        int gramos;
-        try {
-            gramos = RegistroPeso.leerGramos(peso.getText().toString());
-        } catch (IllegalArgumentException error) {
-            peso.setError(getString(R.string.peso_invalido));
-            peso.requestFocus();
-            return;
-        }
-        peso.setError(null);
-        peso.clearFocus();
-        InputMethodManager teclado = getSystemService(InputMethodManager.class);
-        if (teclado != null) teclado.hideSoftInputFromWindow(peso.getWindowToken(), 0);
-        historial.borrador = peso.getText().toString();
-        historial.guardar(gramos);
+        if (dialogoPeso != null && dialogoPeso.isShowing()) return;
+        dialogoPeso = DialogoPeso.mostrar(this, historial.borrador,
+                texto -> historial.borrador = texto, gramos -> {
+                    if (!comprobarSesion() || !historial.puedeGuardar()) return false;
+                    historial.guardar(gramos);
+                    return true;
+                });
     }
 
     private void mostrarEstado(HistorialPeso.Estado estado) {
@@ -109,19 +96,15 @@ public class MiProgresoActivity extends AppCompatActivity {
         }
         if (historial.guardado) {
             historial.guardado = false;
-            peso.setText("");
-            lista.setSelection(0);
             Toast.makeText(this, R.string.peso_guardado, Toast.LENGTH_SHORT).show();
         }
 
         boolean disponible = historial.puedeGuardar();
         guardar.setEnabled(disponible);
         guardar.setAlpha(disponible ? 1f : 0.45f);
-        peso.setEnabled(disponible);
         boolean repetir = estado == HistorialPeso.Estado.ERROR_LECTURA
                 || estado == HistorialPeso.Estado.SIN_PERMISO || estado == HistorialPeso.Estado.PENDIENTE;
         reintentar.setVisibility(repetir ? View.VISIBLE : View.GONE);
-        if (repetir) lista.setSelection(0);
         anteriores.setVisibility(historial.hayMas ? View.VISIBLE : View.GONE);
         anteriores.setEnabled(disponible);
         anteriores.setText(estado == HistorialPeso.Estado.CARGANDO
@@ -195,6 +178,7 @@ public class MiProgresoActivity extends AppCompatActivity {
     }
 
     private void cerrar() {
+        if (dialogoPeso != null) dialogoPeso.dismiss();
         if (lista != null) lista.setVisibility(View.GONE);
         if (!isFinishing()) {
             Toast.makeText(this, R.string.peso_sesion, Toast.LENGTH_SHORT).show();
@@ -214,7 +198,11 @@ public class MiProgresoActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
         FirebaseAuth.getInstance().removeAuthStateListener(cambioSesion);
-        if (peso != null && !historial.guardado) historial.borrador = peso.getText().toString();
         super.onStop();
+    }
+
+    @Override protected void onDestroy() {
+        if (dialogoPeso != null) dialogoPeso.dismiss();
+        super.onDestroy();
     }
 }

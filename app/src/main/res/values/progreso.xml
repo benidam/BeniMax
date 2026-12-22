@@ -4,6 +4,7 @@
     <string name="peso_corporal">Peso corporal</string>
     <string name="peso_hint">Peso en kg</string>
     <string name="registrar_peso">Registrar</string>
+    <string name="peso_nuevo">Registrar peso corporal</string>
     <string name="peso_invalido">Introduce un peso entre 0,001 y 999,999 kg, con hasta tres decimales.</string>
     <string name="peso_cargando">Consultando tus mediciones…</string>
     <string name="peso_guardando">Esperando confirmación del registro…</string>

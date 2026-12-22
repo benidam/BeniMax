@@ -26,7 +26,7 @@
         <activity
             android:name=".MiProgresoActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustNothing|stateAlwaysHidden" />
         <activity
             android:name=".BibliotecaActivity"
             android:exported="false"
