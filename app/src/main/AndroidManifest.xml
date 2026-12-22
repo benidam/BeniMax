@@ -17,7 +17,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"></activity>
-        <activity android:name=".PerfilActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".EntrenadorActivity" android:exported="false"/><activity android:name=".ConfiguracionActivity" android:exported="false"/><activity android:name=".PerfilActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ExplorarRutinasActivity" android:exported="false"/>
         <activity android:name=".PlanActivity" android:exported="false" />
         <activity

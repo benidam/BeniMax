@@ -1,0 +1,9 @@
+
+com.abencar.benimax.ImportacionPersonalF10Test:.
+
+Time: 3.739
+
+OK (1 test)
+
+
+Registro del test: Importadas nuevas=0; verificadas=6; reintento=0 (lectura Source.SERVER). Cuenta autorizada comprobada. Copia independiente.

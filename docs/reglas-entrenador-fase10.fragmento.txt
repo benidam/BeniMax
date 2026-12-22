@@ -1,0 +1,96 @@
+
+    // Fase 10. Las relaciones no conceden acceso a /usuarios.
+    function autenticado() { return request.auth != null; }
+    function vinculo(id) {
+      return get(/databases/$(database)/documents/vinculos/$(id)).data;
+    }
+    function participante(v) {
+      return autenticado() && (request.auth.uid == v.entrenador || request.auth.uid == v.cliente);
+    }
+    function activo(id) { return participante(vinculo(id)) && vinculo(id).activo == true; }
+    function codigoValido(c) { return c.matches('[a-f0-9]{32}'); }
+    function nombreValido(n) { return n is string && n.size() > 0 && n.size() <= 80; }
+    match /invitaciones/{codigo} {
+      function abierta() {
+        return resource.data.estado == 'abierta' &&
+          request.time < resource.data.creada + duration.value(24, 'h');
+      }
+      function vinculoNuevo() {
+        let c = request.auth.uid;
+        let e = resource.data.entrenador;
+        let id = e + '~' + c;
+        let ruta = /databases/$(database)/documents/vinculos/$(id);
+        return existsAfter(ruta) && getAfter(ruta).data.codigo == codigo &&
+          getAfter(ruta).data.entrenador == e && getAfter(ruta).data.cliente == c &&
+          getAfter(ruta).data.activo == true;
+      }
+      allow get: if autenticado() && codigoValido(codigo) && abierta();
+      allow create: if autenticado() && codigoValido(codigo)
+        && request.resource.data.keys().hasOnly(['entrenador','nombre','creada','estado'])
+        && request.resource.data.entrenador == request.auth.uid
+        && nombreValido(request.resource.data.nombre)
+        && request.resource.data.creada == request.time && request.resource.data.estado == 'abierta';
+      allow update: if autenticado() && abierta()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+        && ((request.auth.uid == resource.data.entrenador && request.resource.data.estado == 'cancelada')
+        || (request.auth.uid != resource.data.entrenador &&
+           (request.resource.data.estado == 'rechazada' ||
+           (request.resource.data.estado == 'aceptada' && vinculoNuevo()))));
+    }
+    match /vinculos/{id} {
+      function nuevo() {
+        let d = request.resource.data;
+        let ruta = /databases/$(database)/documents/invitaciones/$(d.codigo);
+        let invitacion = get(ruta).data;
+        return autenticado() && d.keys().hasOnly(['entrenador','cliente','nombreEntrenador','nombreCliente','codigo','activo'])
+          && d.cliente == request.auth.uid && d.entrenador != d.cliente
+          && d.entrenador.matches('[^~]+') && d.cliente.matches('[^~]+')
+          && id == d.entrenador + '~' + d.cliente && codigoValido(d.codigo)
+          && invitacion.entrenador == d.entrenador && invitacion.nombre == d.nombreEntrenador
+          && nombreValido(d.nombreCliente) && invitacion.estado == 'abierta'
+          && request.time < invitacion.creada + duration.value(24, 'h')
+          && getAfter(ruta).data.estado == 'aceptada' && d.activo == true;
+      }
+      allow get: if participante(resource.data);
+      allow list: if participante(resource.data) && request.query.limit is int && request.query.limit <= 50;
+      allow create: if nuevo();
+      // Una revocación es terminal. Para volver a vincular se necesitará un nuevo diseño de renovación.
+      allow update: if participante(resource.data) && resource.data.activo == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activo'])
+        && request.resource.data.activo == false;
+
+      match /propuestas/{propuesta} {
+        function planValido(p) {
+          return p is map && p.keys().hasOnly(['nombre','ejercicios','objetivos'])
+            && p.nombre is string && p.nombre.size() > 0 && p.nombre.size() <= 120
+            && p.ejercicios is list && p.ejercicios.size() > 0 && p.ejercicios.size() <= 50
+            && p.objetivos is list && p.objetivos.size() == p.ejercicios.size();
+        }
+        function copiaAceptada() {
+          let r = getAfter(/databases/$(database)/documents/usuarios/$(vinculo(id).cliente)/rutinas/$(propuesta)).data;
+          return r.origenPropuesta == id + '/' + propuesta && r.nombre == resource.data.plan.nombre
+            && r.ejercicios == resource.data.plan.ejercicios && r.objetivos == resource.data.plan.objetivos;
+        }
+        allow get, list: if activo(id);
+        allow create: if activo(id) && request.auth.uid == vinculo(id).entrenador
+          && codigoValido(propuesta) && request.resource.data.keys().hasOnly(['plan','dia','comentario','estado'])
+          && planValido(request.resource.data.plan)
+          && request.resource.data.dia is int && request.resource.data.dia >= 0 && request.resource.data.dia <= 6
+          && request.resource.data.comentario is string && request.resource.data.comentario.size() <= 1000
+          && request.resource.data.estado == 'pendiente';
+        allow update: if activo(id) && request.auth.uid == vinculo(id).cliente
+          && resource.data.estado == 'pendiente'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+          && (request.resource.data.estado == 'rechazada' ||
+            (request.resource.data.estado == 'aceptada' && copiaAceptada()));
+      }
+      match /compartidas/{sesion} {
+        allow get, list: if activo(id);
+        allow create: if activo(id) && request.auth.uid == vinculo(id).cliente
+          && request.resource.data.keys().hasOnly(['sesion','observacion'])
+          && request.resource.data.observacion is string && request.resource.data.observacion.size() <= 1000
+          && request.resource.data.sesion ==
+            get(/databases/$(database)/documents/usuarios/$(request.auth.uid)/sesiones/$(sesion)).data;
+        allow delete: if activo(id) && request.auth.uid == vinculo(id).cliente;
+      }
+    }

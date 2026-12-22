@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.BeniMax" parent="Base.Theme.BeniMax">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_benimax</item>
+        <item name="android:windowSplashScreenBackground">@color/canvas</item>
+    </style>
+</resources>

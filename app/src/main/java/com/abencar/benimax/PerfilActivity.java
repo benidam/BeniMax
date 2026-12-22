@@ -36,10 +36,9 @@ public class PerfilActivity extends AppCompatActivity {
         findViewById(R.id.guardarPerfil).setOnClickListener(v -> guardar());
         findViewById(R.id.cambiarCorreo).setOnClickListener(v -> correo());
         findViewById(R.id.verMetas).setOnClickListener(v -> startActivity(new Intent(this, MiProgresoActivity.class)));
-        findViewById(R.id.salirCuenta).setOnClickListener(v -> {
-            FirebaseAuth.getInstance().signOut();
-            startActivity(new Intent(this, LoginActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
-        });
+        findViewById(R.id.modoEntrenador).setOnClickListener(v -> startActivity(new Intent(this,EntrenadorActivity.class).putExtra("entrenador",true)));
+        findViewById(R.id.miEntrenador).setOnClickListener(v -> startActivity(new Intent(this,EntrenadorActivity.class).putExtra("entrenador",false)));
+        findViewById(R.id.abrirConfiguracion).setOnClickListener(v -> startActivity(new Intent(this,ConfiguracionActivity.class)));
     }
 
     private boolean titular() {

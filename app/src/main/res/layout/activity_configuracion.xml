@@ -1,0 +1,12 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/canvas" android:fitsSystemWindows="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Configuración"/>
+<ImageView android:layout_width="120dp" android:layout_height="104dp" android:layout_gravity="center_horizontal" android:src="@drawable/benimax_logo_alfa" android:scaleType="fitCenter" android:contentDescription="@string/app_name"/>
+<TextView android:id="@+id/cuentaActual" style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/notificacionesConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Permisos de notificaciones"/>
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/importarConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Importar rutinas (JSON)"/>
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/instagramConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Instagram · @benimax.app"/>
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/salirConfig" style="@style/Action" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cerrar sesión"/>
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/volverConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Volver"/>
+</LinearLayout>
+</ScrollView>

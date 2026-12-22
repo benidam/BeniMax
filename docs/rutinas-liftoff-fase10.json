@@ -1,0 +1,1153 @@
+{
+  "version": 1,
+  "origen": "Liftoff",
+  "rutinas": [
+    {
+      "id": "cmktq1dip10x28pda0gpj99lu",
+      "nombre": "PUSH",
+      "ejercicios": [
+        {
+          "nombre": "Press de banca inclinado ( en máquina Smith )",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 7,
+              "lbs": 143.3,
+              "kg": 65,
+              "marcaOrigen": "F"
+            },
+            {
+              "reps": 9,
+              "lbs": 132.3,
+              "kg": 60.01,
+              "marcaOrigen": "F"
+            },
+            {
+              "reps": 8,
+              "lbs": 132.3,
+              "kg": 60.01,
+              "marcaOrigen": "F"
+            },
+            {
+              "reps": 8,
+              "lbs": 132.3,
+              "kg": 60.01
+            }
+          ]
+        },
+        {
+          "nombre": "Press de Pecho en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 134.5,
+              "kg": 61.01,
+              "marcaOrigen": "F"
+            },
+            {
+              "reps": 11,
+              "lbs": 114.6,
+              "kg": 51.98
+            },
+            {
+              "reps": 10,
+              "lbs": 114.6,
+              "kg": 51.98
+            },
+            {
+              "reps": 10,
+              "lbs": 114.6,
+              "kg": 51.98
+            }
+          ]
+        },
+        {
+          "nombre": "Elevaciones Laterales en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 14,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 12,
+              "lbs": 68.3,
+              "kg": 30.98,
+              "marcaOrigen": "F"
+            },
+            {
+              "reps": 12,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 12,
+              "lbs": 68.3,
+              "kg": 30.98
+            }
+          ]
+        },
+        {
+          "nombre": "Extensión de Tríceps sobre Cabeza en Polea",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 9,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 8,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 9,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 10,
+              "lbs": 77.2,
+              "kg": 35.02
+            },
+            {
+              "reps": 11,
+              "lbs": 66.1,
+              "kg": 29.98
+            }
+          ]
+        },
+        {
+          "nombre": "Elevaciones Laterales",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 9,
+              "lbs": 27.6,
+              "kg": 12.52
+            },
+            {
+              "reps": 9,
+              "lbs": 27.6,
+              "kg": 12.52
+            },
+            {
+              "reps": 10,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 10,
+              "lbs": 22,
+              "kg": 9.98
+            }
+          ]
+        },
+        {
+          "nombre": "Extensión de Tríceps Tumbado con Mancuernas",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 12,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 10,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 9,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 9,
+              "lbs": 22,
+              "kg": 9.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmktqb8wk13zq8pdavfjaaywl",
+      "nombre": "PULL",
+      "ejercicios": [
+        {
+          "nombre": "Jalón al Pecho",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 11,
+              "lbs": 165.3,
+              "kg": 74.98
+            },
+            {
+              "reps": 10,
+              "lbs": 165.3,
+              "kg": 74.98
+            },
+            {
+              "reps": 12,
+              "lbs": 154.3,
+              "kg": 69.99
+            },
+            {
+              "reps": 10,
+              "lbs": 154.3,
+              "kg": 69.99
+            }
+          ]
+        },
+        {
+          "nombre": "Dominadas con Agarre Neutro",
+          "tipo": "libre",
+          "series": [
+            {
+              "reps": 8
+            },
+            {
+              "reps": 8
+            },
+            {
+              "reps": 8
+            },
+            {
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "nombre": "Elevaciones Laterales en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 16,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 13,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 13,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 12,
+              "lbs": 48.5,
+              "kg": 22
+            }
+          ]
+        },
+        {
+          "nombre": "Remo Sentado en Polea",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 132.3,
+              "kg": 60.01
+            },
+            {
+              "reps": 11,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 11,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 11,
+              "lbs": 99.2,
+              "kg": 45
+            }
+          ]
+        },
+        {
+          "nombre": "Pájaros en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 11,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 12,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 12,
+              "lbs": 77.2,
+              "kg": 35.02
+            }
+          ]
+        },
+        {
+          "nombre": "Curl de Bíceps en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 165.3,
+              "kg": 74.98
+            },
+            {
+              "reps": 8,
+              "lbs": 165.3,
+              "kg": 74.98
+            },
+            {
+              "reps": 8,
+              "lbs": 143.3,
+              "kg": 65
+            },
+            {
+              "reps": 10,
+              "lbs": 143.3,
+              "kg": 65
+            }
+          ]
+        },
+        {
+          "nombre": "Extensión de Tríceps en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 14,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 14,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 13,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 12,
+              "lbs": 121.3,
+              "kg": 55.02
+            }
+          ]
+        },
+        {
+          "nombre": "Curl de Bíceps con Mancuernas",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 11,
+              "lbs": 33.1,
+              "kg": 15.01
+            },
+            {
+              "reps": 10,
+              "lbs": 33.1,
+              "kg": 15.01
+            },
+            {
+              "reps": 10,
+              "lbs": 33.1,
+              "kg": 15.01
+            },
+            {
+              "reps": 10,
+              "lbs": 33.1,
+              "kg": 15.01
+            }
+          ]
+        },
+        {
+          "nombre": "Crunch Sentado en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 9,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 9,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 10,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 10,
+              "lbs": 88.2,
+              "kg": 40.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cm41j0jln031dlbz2hxzznj1b",
+      "nombre": "Pierna",
+      "ejercicios": [
+        {
+          "nombre": "Sentadilla Pendular",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 9,
+              "lbs": 155.1,
+              "kg": 70.35
+            },
+            {
+              "reps": 8,
+              "lbs": 55.1,
+              "kg": 24.99
+            },
+            {
+              "reps": 8,
+              "lbs": 44.1,
+              "kg": 20
+            }
+          ]
+        },
+        {
+          "nombre": "Hip Thrust",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 132.3,
+              "kg": 60.01
+            },
+            {
+              "reps": 9,
+              "lbs": 132.3,
+              "kg": 60.01
+            },
+            {
+              "reps": 9,
+              "lbs": 132.3,
+              "kg": 60.01
+            }
+          ]
+        },
+        {
+          "nombre": "Curl Femoral Sentado",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 134.5,
+              "kg": 61.01
+            },
+            {
+              "reps": 10,
+              "lbs": 119,
+              "kg": 53.98
+            },
+            {
+              "reps": 10,
+              "lbs": 103.6,
+              "kg": 46.99
+            },
+            {
+              "reps": 12,
+              "lbs": 103.6,
+              "kg": 46.99
+            },
+            {
+              "reps": 11,
+              "lbs": 103.6,
+              "kg": 46.99
+            }
+          ]
+        },
+        {
+          "nombre": "Extensiones de Cuádriceps",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 103.6,
+              "kg": 46.99
+            },
+            {
+              "reps": 8,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 8,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 8,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 11,
+              "lbs": 70.5,
+              "kg": 31.98
+            }
+          ]
+        },
+        {
+          "nombre": "Crunch Sentado en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 12,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 11,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 10,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 10,
+              "lbs": 88.2,
+              "kg": 40.01
+            }
+          ]
+        },
+        {
+          "nombre": "Elevaciones Laterales en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 16,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 13,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 13,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 13,
+              "lbs": 68.3,
+              "kg": 30.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmsolif3h0lv9gizfp8p6s2xn",
+      "nombre": "Empuje B",
+      "ejercicios": [
+        {
+          "nombre": "Press Inclinado con Mancuernas",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 11,
+              "lbs": 60.6,
+              "kg": 27.49
+            },
+            {
+              "reps": 9,
+              "lbs": 60.6,
+              "kg": 27.49
+            },
+            {
+              "reps": 9,
+              "lbs": 60.6,
+              "kg": 27.49
+            },
+            {
+              "reps": 9,
+              "lbs": 60.6,
+              "kg": 27.49
+            }
+          ]
+        },
+        {
+          "nombre": "Press de Pecho en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 134.5,
+              "kg": 61.01
+            },
+            {
+              "reps": 11,
+              "lbs": 114.6,
+              "kg": 51.98
+            },
+            {
+              "reps": 10,
+              "lbs": 114.6,
+              "kg": 51.98
+            },
+            {
+              "reps": 10,
+              "lbs": 114.6,
+              "kg": 51.98
+            },
+            {
+              "reps": 8,
+              "lbs": 114.6,
+              "kg": 51.98
+            }
+          ]
+        },
+        {
+          "nombre": "Elevaciones Laterales en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 16,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 15,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 14,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 14,
+              "lbs": 68.3,
+              "kg": 30.98
+            }
+          ]
+        },
+        {
+          "nombre": "Aperturas de Pecho en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 9,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 8,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 12,
+              "lbs": 77.2,
+              "kg": 35.02
+            },
+            {
+              "reps": 10,
+              "lbs": 77.2,
+              "kg": 35.02
+            }
+          ]
+        },
+        {
+          "nombre": "Elevaciones Laterales",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 12,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 12,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 11,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 11,
+              "lbs": 22,
+              "kg": 9.98
+            }
+          ]
+        },
+        {
+          "nombre": "Extensión de Tríceps Tumbado con Mancuernas",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 11,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 11,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 9,
+              "lbs": 22,
+              "kg": 9.98
+            },
+            {
+              "reps": 9,
+              "lbs": 22,
+              "kg": 9.98
+            }
+          ]
+        },
+        {
+          "nombre": "Extensión de Tríceps con Mancuerna",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 19.8,
+              "kg": 8.98
+            },
+            {
+              "reps": 13,
+              "lbs": 16.5,
+              "kg": 7.48
+            },
+            {
+              "reps": 12,
+              "lbs": 16.5,
+              "kg": 7.48
+            },
+            {
+              "reps": 11,
+              "lbs": 16.5,
+              "kg": 7.48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmsolp9zu00getf59qt0fzfux",
+      "nombre": "Tirón B",
+      "ejercicios": [
+        {
+          "nombre": "Dominadas",
+          "tipo": "libre",
+          "series": [
+            {
+              "reps": 9
+            },
+            {
+              "reps": 8
+            },
+            {
+              "reps": 7
+            },
+            {
+              "reps": 6
+            }
+          ]
+        },
+        {
+          "nombre": "Remo con Barra T",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 8,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 10,
+              "lbs": 77.2,
+              "kg": 35.02
+            },
+            {
+              "reps": 10,
+              "lbs": 77.2,
+              "kg": 35.02
+            }
+          ]
+        },
+        {
+          "nombre": "Jalón al Pecho con Agarre Cerrado",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 143.3,
+              "kg": 65
+            },
+            {
+              "reps": 10,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 10,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 10,
+              "lbs": 110.2,
+              "kg": 49.99
+            }
+          ]
+        },
+        {
+          "nombre": "Pájaros en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 13,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 12,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 11,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 10,
+              "lbs": 99.2,
+              "kg": 45
+            }
+          ]
+        },
+        {
+          "nombre": "Curl de Bíceps en Polea",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 13,
+              "lbs": 77.2,
+              "kg": 35.02
+            },
+            {
+              "reps": 12,
+              "lbs": 77.2,
+              "kg": 35.02
+            },
+            {
+              "reps": 12,
+              "lbs": 77.2,
+              "kg": 35.02
+            },
+            {
+              "reps": 11,
+              "lbs": 77.2,
+              "kg": 35.02
+            }
+          ]
+        },
+        {
+          "nombre": "Curl de Bíceps con Mancuernas",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 13,
+              "lbs": 27.6,
+              "kg": 12.52
+            },
+            {
+              "reps": 12,
+              "lbs": 27.6,
+              "kg": 12.52
+            },
+            {
+              "reps": 12,
+              "lbs": 27.6,
+              "kg": 12.52
+            },
+            {
+              "reps": 10,
+              "lbs": 27.6,
+              "kg": 12.52
+            }
+          ]
+        },
+        {
+          "nombre": "Crunch Sentado en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 9,
+              "lbs": 110.2,
+              "kg": 49.99
+            },
+            {
+              "reps": 10,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 9,
+              "lbs": 99.2,
+              "kg": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmugmxge40003mke2zyxb0fc3",
+      "nombre": "Puntos débiles",
+      "ejercicios": [
+        {
+          "nombre": "Press Inclinado en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 7,
+              "lbs": 264.6,
+              "kg": 120.02
+            },
+            {
+              "reps": 8,
+              "lbs": 220.5,
+              "kg": 100.02
+            },
+            {
+              "reps": 10,
+              "lbs": 198.4,
+              "kg": 89.99
+            },
+            {
+              "reps": 9,
+              "lbs": 198.4,
+              "kg": 89.99
+            },
+            {
+              "reps": 9,
+              "lbs": 198.4,
+              "kg": 89.99
+            }
+          ]
+        },
+        {
+          "nombre": "Dominadas con Agarre Neutro",
+          "tipo": "libre",
+          "series": [
+            {
+              "reps": 9
+            },
+            {
+              "reps": 8
+            },
+            {
+              "reps": 8
+            },
+            {
+              "reps": 7
+            },
+            {
+              "reps": 6
+            }
+          ]
+        },
+        {
+          "nombre": "Elevaciones Laterales en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 13,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 12,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 12,
+              "lbs": 68.3,
+              "kg": 30.98
+            },
+            {
+              "reps": 12,
+              "lbs": 68.3,
+              "kg": 30.98
+            }
+          ]
+        },
+        {
+          "nombre": "Extensión de Tríceps en TRX",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 13,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 13,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 12,
+              "lbs": 99.2,
+              "kg": 45
+            },
+            {
+              "reps": 12,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 10,
+              "lbs": 88.2,
+              "kg": 40.01
+            }
+          ]
+        },
+        {
+          "nombre": "Curl de Bíceps en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 8,
+              "lbs": 165.3,
+              "kg": 74.98
+            },
+            {
+              "reps": 8,
+              "lbs": 143.3,
+              "kg": 65
+            },
+            {
+              "reps": 9,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 10,
+              "lbs": 121.3,
+              "kg": 55.02
+            },
+            {
+              "reps": 9,
+              "lbs": 121.3,
+              "kg": 55.02
+            }
+          ]
+        },
+        {
+          "nombre": "Crunch Sentado en Máquina",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 10,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 9,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 9,
+              "lbs": 88.2,
+              "kg": 40.01
+            },
+            {
+              "reps": 9,
+              "lbs": 88.2,
+              "kg": 40.01
+            }
+          ]
+        },
+        {
+          "nombre": "Curl de Bíceps con Mancuernas",
+          "tipo": "carga",
+          "series": [
+            {
+              "reps": 7,
+              "lbs": 38.6,
+              "kg": 17.51
+            },
+            {
+              "reps": 10,
+              "lbs": 33.1,
+              "kg": 15.01
+            },
+            {
+              "reps": 8,
+              "lbs": 33.1,
+              "kg": 15.01
+            },
+            {
+              "reps": 8,
+              "lbs": 33.1,
+              "kg": 15.01
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+OK 200 Catalogo minimo
+OK 200 Catalogo autenticado
+OK 403 Catalogo anonimo
+OK 403 Catalogo inmutable
+OK 403 Sin fecha
+OK 403 Fecha manual
+OK 403 Campos extra
+OK 403 No existe
+OK 200 Favorito de A
+OK 200 Lista de A
+OK 200 Lectura posterior de A
+OK 403 Duplicado
+OK 403 Lista ajena cuentaBc4e2037f
+OK 403 Lectura ajena
+OK 403 Eliminar usuarios/cuentaAc4e2037f/favoritos_ejercicios/e1
+OK 403 Lista ajena None
+OK 403 Lectura ajena
+OK 403 Eliminar usuarios/cuentaAc4e2037f/favoritos_ejercicios/e1
+OK 200 Desmarcar A
+OK 200 Desmarcado persiste
+OK 403 Alta ajena
+OK 403 Alta ajena
+OK 200 Alta de B
+OK 200 A no ve B
+OK 200 Catalogo intacto
+TOTAL 25 Counter({403: 15, 200: 10})
+OK 200 Alta
+OK 200 Editar pausa
+OK 200 Recuperar pausa
+OK 200 Serie por tiempo
+OK 403 Duplicado serie
+OK 200 Sesion
+OK 403 Duplicado sesion
+OK 200 Mismos datos
+OK 200 Pagina 21
+OK 403 Limite 22
+OK 403 Privacidad sesion
+OK 403 Privacidad rutina
+OK 403 Proteccion rutina
+OK 403 Proteccion serie
+OK 403 Privacidad historial
+OK 403 Privacidad pesos
+OK 403 Eliminar usuarios/cuentaAc4e2037f/sesiones/h1
+OK 403 Privacidad sesion
+OK 403 Privacidad rutina
+OK 403 Proteccion rutina
+OK 403 Proteccion serie
+OK 403 Privacidad historial
+OK 403 Privacidad pesos
+OK 403 Eliminar usuarios/cuentaAc4e2037f/sesiones/h1
+OK 403 Eliminar usuarios/cuentaAc4e2037f/sesiones/h1
+OK 403 Eliminar usuarios/cuentaAc4e2037f/rutinas/r1
+TOTAL FINAL 51 Counter({403: 34, 200: 17})
+OK 200 Peso gramos valido
+OK 200 Peso gramos valido
+OK 403 Peso invalido
+OK 403 Peso invalido
+OK 403 Peso invalido
+OK 403 Peso invalido
+OK 200 Peso propietario
+OK 403 Peso limite incorrecto
+OK 403 Peso no propietario
+OK 403 Peso privado
+OK 403 Peso no propietario
+OK 403 Peso privado
+OK 200 Serie fase 9
+OK 200 Sesion fase 9
+OK 403 Reintento mismo ID
+OK 200 Instantanea inalterada
+OK 200 Serie fase 9
+OK 200 Sesion fase 9
+OK 403 Reintento mismo ID
+OK 200 Instantanea inalterada
+OK 200 Serie fase 9
+OK 200 Sesion fase 9
+OK 403 Reintento mismo ID
+OK 200 Instantanea inalterada
+TOTAL FASE 9 75 Counter({403: 46, 200: 29})
+OK 200 Crear invitacion
+OK 403 Invitacion anonima
+OK 403 Enumerar invitaciones
+OK 200 Cliente conoce codigo
+OK 403 Aceptar sin vinculo
+OK 403 Entrenador no se atribuye cliente
+OK 403 Cliente sin consumir invitacion
+OK 200 Aceptacion atomica cuentaBc4e2037f
+OK 403 Aceptacion atomica cuentaCc4e2037f
+OK 403 Codigo consumido
+OK 200 Entrenador vinculado
+OK 200 Cliente vinculado
+OK 403 Ajeno no ve vinculo
+OK 403 Anonimo no ve vinculo
+OK 403 Listado indiscriminado
+OK 403 Entrenador no lee rutinas privadas
+OK 200 Crear invitacion
+OK 200 Rechazar invitacion
+OK 403 Aceptacion atomica cuentaCc4e2037f
+OK 403 Caducidad
+OK 403 Aceptacion atomica cuentaCc4e2037f
+OK 200 Asignar plan
+OK 200 Cliente lee propuesta
+OK 403 Ajeno no lee propuesta
+OK 403 Cliente no asigna
+OK 403 Cliente no altera plan
+OK 403 Aceptar sin copia
+OK 200 Aceptar con copia
+OK 200 Copia privada
+OK 403 Coach no ve copia
+OK 200 Sesion privada
+OK 403 Coach no puede leer original
+OK 403 Coach no puede compartir
+OK 403 Cliente no puede falsificar
+OK 200 Cliente comparte voluntariamente
+OK 200 Coach ve solo copia compartida
+OK 403 Ajeno no ve compartida
+OK 403 Coach no modifica sesion
+OK 200 Cliente retira copia
+OK 404 Coach ya no lee retirada
+OK 200 Compartir otra vez
+OK 200 Revocar vinculo
+OK 403 Revocado no lee compartida
+OK 403 Revocado no lee propuesta
+OK 403 No reactivar
+OK 200 Original intacto
+TOTAL ACUMULADO 121 Counter({403: 73, 200: 47, 404: 1})

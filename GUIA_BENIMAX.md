@@ -171,3 +171,14 @@ Consulta [INFORME_FASE_8.md](docs/INFORME_FASE_8.md) para ver el detalle de las 
 La biblioteca dispone de 60 ejercicios en Firestore. Los 20 incorporados en esta fase tienen su propia ficha y vídeo con miniatura, probados en Android.
 
 Consulta [INFORME_FASE_9.md](docs/INFORME_FASE_9.md).
+## Fase 10 — Espacios personal y entrenador
+
+- Desde Perfil, entra en **Modo entrenador** para crear un código privado de 24 horas, o en **Mi entrenador** para consultar y aceptar/rechazar una invitación. El nombre mostrado es declarado por cada usuario; no acredita ninguna titulación.
+- El entrenador selecciona una rutina existente, un día y unas indicaciones. El cliente recibe una propuesta independiente y puede rechazarla o guardar una copia con referencia a la propuesta. Puede asignarla al Planificador manualmente. Una actualización se envía como nueva propuesta, nunca sobrescribe la anterior.
+- El cliente puede compartir y retirar individualmente una sesión completa con observaciones. El entrenador solo ve los datos compartidos, no el historial privado, peso, notas ni perfil. Revocar bloquea el acceso futuro; por seguridad, una misma pareja no puede reactivar automáticamente un vínculo revocado.
+- Desde Configuración se puede cerrar sesión, consultar la cuenta, gestionar permisos de notificaciones del sistema, abrir Instagram @benimax.app e importar rutinas mediante JSON BeniMax v1.
+- La sesión de Firebase Auth se conserva al volver a abrir la app. El botón Google requiere activar el proveedor, registrar la huella SHA-1 del certificado correcto y descargar la configuración actualizada. No requiere contratar Storage.
+- Importación: los identificadores se generan a partir del origen y el identificador de la rutina. Se usan transacciones y se mantienen documentos que ya existen. Las cargas y repeticiones individuales de Liftoff quedan en seriesOrigen como datos de origen, no como sesiones ejecutadas.
+- Para reproducir las comprobaciones de reglas, inicia el emulador de Firestore en 127.0.0.1:18666 con proyecto demo-benimax y ejecuta docs/pruebas_seguridad_fase10.py. No uses credenciales reales en el emulador.
+
+Consulta [INFORME_FASE_10.md](docs/INFORME_FASE_10.md).

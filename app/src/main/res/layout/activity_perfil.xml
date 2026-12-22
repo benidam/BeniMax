@@ -3,6 +3,7 @@
     android:background="@color/canvas" android:fitsSystemWindows="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="20dp">
+        <ImageView android:layout_width="104dp" android:layout_height="80dp" android:layout_gravity="center_horizontal" android:scaleType="fitCenter" android:src="@drawable/benimax_logo_alfa" android:contentDescription="BeniMax" />
         <TextView android:id="@+id/tituloPerfil" style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Mi perfil" />
         <TextView android:id="@+id/avatar" android:layout_width="72dp" android:layout_height="72dp"
             android:layout_marginTop="16dp" android:gravity="center" android:textSize="26sp"
@@ -31,6 +32,6 @@
         <EditText android:id="@+id/descansoPerfil" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:inputType="number" android:maxLength="4" />
         <androidx.appcompat.widget.AppCompatButton android:id="@+id/guardarPerfil" style="@style/Action" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Guardar perfil" />
         <androidx.appcompat.widget.AppCompatButton android:id="@+id/verMetas" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Objetivos y peso corporal" />
-        <androidx.appcompat.widget.AppCompatButton android:id="@+id/salirCuenta" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Cerrar sesión" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/modoEntrenador" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Modo entrenador"/><androidx.appcompat.widget.AppCompatButton android:id="@+id/miEntrenador" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mi entrenador · invitaciones"/><androidx.appcompat.widget.AppCompatButton android:id="@+id/abrirConfiguracion" style="@style/Action" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Configuración"/>
     </LinearLayout>
 </ScrollView>
