@@ -91,7 +91,8 @@
     <style name="CeldaSerieEntreno" parent="BodyText">
         <item name="android:gravity">center</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:paddingVertical">6dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
     </style>
     <style name="CeldaDatoEntreno" parent="CeldaSerieEntreno">
         <item name="android:layout_marginStart">4dp</item>

@@ -61,4 +61,8 @@ final class BorradorEntreno {
         Entrenamiento anterior = leer();
         if (anterior != null && id.equals(anterior.id)) archivo.delete();
     }
+
+    void borrarDatosCuenta() {
+        archivo.delete();
+    }
 }

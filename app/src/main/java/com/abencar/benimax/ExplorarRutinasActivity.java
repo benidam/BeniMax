@@ -55,7 +55,7 @@ public class ExplorarRutinasActivity extends AppCompatActivity {
     private void ficha(ProgramasRutinas.Programa p,int dia) {
         Rutina r=p.preparar(uid,dia);
         ScrollView scroll=new ScrollView(this);
-        LinearLayout lista=new LinearLayout(this); lista.setOrientation(1); lista.setPadding(16,12,16,12); scroll.addView(lista);
+        LinearLayout lista=new LinearLayout(this); lista.setOrientation(LinearLayout.VERTICAL); lista.setPadding(16,12,16,12); scroll.addView(lista);
         boolean completa=true;
         for(Rutina.Paso paso:r.pasos) {
             EjercicioCatalogo e=catalogo.get(paso.nombre);

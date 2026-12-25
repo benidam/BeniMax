@@ -117,7 +117,7 @@ public class EntrenadorActivity extends AppCompatActivity {
             titulo.setText(v.texto(entrenador?"nombreCliente":"nombreEntrenador"));
             List<DatosEntrenador.Doc> propuestas=(List<DatosEntrenador.Doc>)datos.get(1),sesiones=(List<DatosEntrenador.Doc>)datos.get(2);
             compartidasVisibles.clear(); for(DatosEntrenador.Doc d:sesiones) compartidasVisibles.put(d.id,d.datos); int pendientes=0;for(DatosEntrenador.Doc p:propuestas)if(p.texto("estado").equals("pendiente"))pendientes++;
-            LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);contenido.addView(panel);
+            LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);contenido.addView(panel);
             TarjetasMetricas.pintar(panel,"PROGRAMAS",String.valueOf(propuestas.size()),"POR REVISAR",String.valueOf(pendientes),"SESIONES COMPARTIDAS",String.valueOf(sesiones.size()));
             if(propuestas.size()==50||sesiones.size()==50)texto("Se muestran hasta 50 elementos por sección.");
             if(entrenador)boton("Asignar una de mis rutinas",()->asignar(id));else boton("Compartir una sesión",()->compartir(id));
@@ -150,7 +150,7 @@ public class EntrenadorActivity extends AppCompatActivity {
             frecuencia.merge(s.nombre,1,Integer::sum);
             for(Map.Entry<String,Double> e:s.cargas.entrySet())marcas.merge(e.getKey(),e.getValue(),Math::max);
         }
-        LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);contenido.addView(panel);
+        LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);contenido.addView(panel);
         TarjetasMetricas.pintar(panel,"VOLUMEN",Math.round(volumen)+" kg","TIEMPO",duracion/60000+" min","ÚLTIMA SESIÓN",new java.text.SimpleDateFormat("dd/MM/yy",Locale.getDefault()).format(new Date(ultima)));
         texto("Distribución por rutina compartida");
         for(Map.Entry<String,Integer> e:frecuencia.entrySet()) texto(e.getKey()+" · "+e.getValue()+" sesiones");

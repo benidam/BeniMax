@@ -20,6 +20,7 @@
         <activity android:name=".EntrenadorActivity" android:exported="false"/><activity android:name=".ConfiguracionActivity" android:exported="false"/><activity android:name=".PerfilActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ExplorarRutinasActivity" android:exported="false"/>
         <activity android:name=".AmigosActivity" android:exported="false"/>
+        <activity android:name=".PrivacidadActivity" android:exported="false"/>
         <activity android:name=".PlanActivity" android:exported="false" />
         <activity
             android:name=".HistorialActivity"

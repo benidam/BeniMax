@@ -29,6 +29,8 @@ public class ConfiguracionActivity extends AppCompatActivity {
         vista = new VistaCuenta(this);
         mostrarCuenta(u);
         findViewById(R.id.cambiarClaveConfig).setOnClickListener(v -> cambiarClave());
+        findViewById(R.id.privacidadConfig).setOnClickListener(v ->
+                startActivity(new Intent(this, PrivacidadActivity.class)));
         findViewById(R.id.reenviarVerificacion).setOnClickListener(v -> vista.reenviar(operaciones, usuario()));
         findViewById(R.id.comprobarVerificacion).setOnClickListener(v -> operaciones.comprobar(usuario()));
         operaciones.estado().observe(this, this::mostrarOperacion);
@@ -70,6 +72,7 @@ public class ConfiguracionActivity extends AppCompatActivity {
         cambiar.setEnabled(!ocupado);
         findViewById(R.id.salirConfig).setEnabled(!ocupado);
         findViewById(R.id.volverConfig).setEnabled(!ocupado);
+        findViewById(R.id.privacidadConfig).setEnabled(!ocupado);
     }
 
     private void mostrarOperacion(OperacionesCuenta.Estado estado) {

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacidad_titulo">Privacidad y gestión de datos</string>
+    <string name="privacidad_datos_titulo">Datos de tu cuenta</string>
+    <string name="privacidad_datos">Firebase guarda tu cuenta de acceso, rutinas, ejercicios personales, favoritos, peso, sesiones y vínculos. Tus amigos no pueden consultar tu historial ni tu peso. Un entrenador solo recibe lo que compartes con él.</string>
+    <string name="privacidad_dispositivo">La foto de perfil, el plan semanal, los objetivos, las notas y el borrador de entrenamiento se guardan en este dispositivo.</string>
+    <string name="privacidad_borrado">Cuando se acepte la solicitud, se cerrará tu sesión mientras el servidor termina el borrado. Se conserva temporalmente un identificador de la solicitud para bloquear sesiones antiguas y completar el proceso.</string>
+    <string name="cuenta_borrado_titulo">Eliminar cuenta</string>
+    <string name="cuenta_borrado_confirmar">Eliminar definitivamente</string>
+    <string name="cuenta_borrado_confirmacion">Se solicitará el borrado definitivo de tu cuenta, rutinas, sesiones, peso, ejercicios personales y vínculos. Se retirarán las sesiones que compartiste. Tendrás que confirmar tu identidad para enviarlo.</string>
+    <string name="cuenta_borrado_identidad">Confirma tu identidad</string>
+    <string name="cuenta_borrado_misma_cuenta">Confirma la identidad con la misma cuenta que estás usando en BeniMax.</string>
+    <string name="cuenta_borrado_enviando">Confirmando identidad y solicitando el borrado…</string>
+    <string name="cuenta_borrado_aceptado">Solicitud aceptada. El servidor completará el borrado.</string>
+    <string name="cuenta_borrado_aceptado_cache">Solicitud aceptada. No se pudo confirmar la limpieza de la caché en este dispositivo.</string>
+    <string name="cuenta_borrado_reautenticar">Vuelve a confirmar tu identidad para solicitar el borrado.</string>
+    <string name="cuenta_borrado_servicio_no_disponible">El servicio de eliminación de cuentas no está disponible en este momento.</string>
+    <string name="cuenta_borrado_incierto">No pudimos confirmar la solicitud. Comprueba tu conexión y vuelve a intentarlo.</string>
+    <string name="cuenta_borrado_error">No pudimos confirmar el borrado. Vuelve a intentarlo desde Privacidad.</string>
+</resources>

@@ -3,7 +3,16 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function esTitular(uid) {
-      return request.auth != null && request.auth.uid == uid;
+      return autenticado() && request.auth.uid == uid;
+    }
+
+    function cuentaDisponible(uid) {
+      return !exists(/databases/$(database)/documents/borrados_cuenta/$(uid));
+    }
+
+    match /borrados_cuenta/{uid} {
+      // Solo permite comprobar una solicitud propia, incluso cuando la cuenta está bloqueada.
+      allow get: if request.auth != null && request.auth.uid == uid;
     }
 
     match /catalogo_ejercicios/{ejercicioId} {
@@ -81,14 +90,18 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
 
 
     // Fase 10. Las relaciones no conceden acceso a /usuarios.
-    function autenticado() { return request.auth != null; }
+    function autenticado() { return request.auth != null && cuentaDisponible(request.auth.uid); }
     function vinculo(id) {
       return get(/databases/$(database)/documents/vinculos/$(id)).data;
     }
     function participante(v) {
       return autenticado() && (request.auth.uid == v.entrenador || request.auth.uid == v.cliente);
     }
-    function activo(id) { return participante(vinculo(id)) && vinculo(id).activo == true; }
+    function activo(id) {
+      let v = vinculo(id);
+      return participante(v) && v.activo == true
+        && cuentaDisponible(v.entrenador) && cuentaDisponible(v.cliente);
+    }
     function codigoValido(c) { return c.matches('[a-f0-9]{32}'); }
     function nombreValido(n) { return n is string && n.size() > 0 && n.size() <= 80; }
 
@@ -109,7 +122,7 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
 
     match /codigos_amigos/{codigo} {
       allow get: if autenticado() && codigoValido(codigo)
-        && request.time < resource.data.creado + duration.value(24, 'h');
+        && request.time < resource.data.creado + duration.value(24, 'h') && cuentaDisponible(resource.data.uid);
       allow create: if autenticado() && codigoValido(codigo)
         && request.resource.data.keys().hasAll(['uid','nombre','creado'])
         && request.resource.data.keys().hasOnly(['uid','nombre','creado'])
@@ -129,6 +142,7 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
           && d.origen.matches('[^~]+') && d.destino.matches('[^~]+')
           && id == (d.origen < d.destino ? d.origen + '~' + d.destino : d.destino + '~' + d.origen)
           && codigoValido(d.codigo) && codigo.uid == d.destino && codigo.nombre == d.nombreDestino
+          && cuentaDisponible(d.destino)
           && request.time < codigo.creado + duration.value(24, 'h')
           && nombreValido(d.nombreOrigen) && d.estado == 'pendiente' && d.creada == request.time;
       }
@@ -136,6 +150,7 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
       allow list: if parte(resource.data) && request.query.limit is int && request.query.limit <= 50;
       allow create: if autenticado() && nueva(request.resource.data);
       allow update: if esTitular(resource.data.destino) && resource.data.estado == 'pendiente'
+        && cuentaDisponible(resource.data.origen)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
         && request.resource.data.estado == 'aceptada';
       allow delete: if parte(resource.data);
@@ -144,7 +159,8 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
     match /invitaciones/{codigo} {
       function abierta() {
         return resource.data.estado == 'abierta' &&
-          request.time < resource.data.creada + duration.value(24, 'h');
+          request.time < resource.data.creada + duration.value(24, 'h')
+          && cuentaDisponible(resource.data.entrenador);
       }
       function vinculoNuevo() {
         let c = request.auth.uid;
@@ -178,6 +194,7 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
           && d.entrenador.matches('[^~]+') && d.cliente.matches('[^~]+')
           && id == d.entrenador + '~' + d.cliente && codigoValido(d.codigo)
           && invitacion.entrenador == d.entrenador && invitacion.nombre == d.nombreEntrenador
+          && cuentaDisponible(d.entrenador)
           && nombreValido(d.nombreCliente) && invitacion.estado == 'abierta'
           && request.time < invitacion.creada + duration.value(24, 'h')
           && getAfter(ruta).data.estado == 'aceptada' && d.activo == true;

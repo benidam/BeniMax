@@ -2,5 +2,9 @@
   "firestore": {
     "database": "(default)",
     "rules": "firestore.rules"
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22"
   }
 }

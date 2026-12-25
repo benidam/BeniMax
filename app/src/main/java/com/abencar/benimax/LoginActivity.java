@@ -11,18 +11,8 @@ import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-import androidx.credentials.Credential;
-import androidx.credentials.CredentialManager;
-import androidx.credentials.CredentialManagerCallback;
-import androidx.credentials.CustomCredential;
-import androidx.credentials.GetCredentialRequest;
-import androidx.credentials.GetCredentialResponse;
-import androidx.credentials.exceptions.GetCredentialException;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -169,40 +159,17 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void google() {
-        int id = getResources().getIdentifier("default_web_client_id", "string", getPackageName());
+        int id = CredencialGoogle.cliente(this);
         if (id == 0) { vista.mensaje(R.string.cuenta_google_sin_configuracion); return; }
         if (!operaciones.elegirGoogle()) return;
-        try {
-            GetCredentialRequest solicitud = new GetCredentialRequest.Builder()
-                    .addCredentialOption(new GetSignInWithGoogleOption.Builder(getString(id)).build()).build();
-            eleccionGoogle = new CancellationSignal();
-            CredentialManager.create(this).getCredentialAsync(this, solicitud, eleccionGoogle,
-                    ContextCompat.getMainExecutor(this), new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
-                    @Override public void onResult(GetCredentialResponse respuesta) {
-                        if (isDestroyed() || isFinishing()) return;
-                        eleccionGoogle = null;
-                        try {
-                            Credential c = respuesta.getCredential();
-                            if (!(c instanceof CustomCredential)
-                                    || !GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
-                                throw new IllegalArgumentException();
-                            }
-                            operaciones.aceptarGoogle(GoogleIdTokenCredential.createFrom(c.getData()).getIdToken());
-                        } catch (Exception error) {
-                            operaciones.terminarEleccionGoogle(error);
-                        }
-                    }
-
-                    @Override public void onError(GetCredentialException error) {
-                        if (isDestroyed() || isFinishing()) return;
-                        eleccionGoogle = null;
-                        operaciones.terminarEleccionGoogle(error);
-                    }
-                    });
-        } catch (RuntimeException error) {
+        eleccionGoogle = new CancellationSignal();
+        CredencialGoogle.solicitar(this, id, eleccionGoogle, token -> {
+            eleccionGoogle = null;
+            operaciones.aceptarGoogle(token);
+        }, error -> {
             eleccionGoogle = null;
             operaciones.terminarEleccionGoogle(error);
-        }
+        });
     }
 
     @Override protected void onSaveInstanceState(Bundle estado) {

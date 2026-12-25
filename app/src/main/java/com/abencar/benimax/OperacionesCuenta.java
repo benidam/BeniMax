@@ -1,5 +1,6 @@
 package com.abencar.benimax;
 
+import android.content.Context;
 import android.os.SystemClock;
 
 import androidx.lifecycle.LiveData;
@@ -9,6 +10,7 @@ import androidx.lifecycle.ViewModel;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.EmailAuthProvider;
+import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
@@ -16,7 +18,7 @@ import com.google.firebase.auth.GoogleAuthProvider;
 import java.util.function.Supplier;
 
 public class OperacionesCuenta extends ViewModel {
-    enum Accion { ACCEDER, REGISTRAR, RECUPERAR, ELEGIR_GOOGLE, GOOGLE, REENVIAR, COMPROBAR, CAMBIAR }
+    enum Accion { ACCEDER, REGISTRAR, RECUPERAR, ELEGIR_GOOGLE, GOOGLE, REENVIAR, COMPROBAR, CAMBIAR, ELIMINAR }
 
     static final class Estado {
         final Accion accion;
@@ -35,6 +37,7 @@ public class OperacionesCuenta extends ViewModel {
     private final FirebaseAuth auth = FirebaseAuth.getInstance();
     private String uidRegistro;
     private long proximoEnvio;
+    private boolean limpiezaConfirmada;
 
     LiveData<Estado> estado() { return estado; }
     boolean ocupado() { return estado.getValue() != null && estado.getValue().cargando; }
@@ -102,6 +105,29 @@ public class OperacionesCuenta extends ViewModel {
                 .onSuccessTask(ignorado -> usuario.getUid().equals(auth.getUid())
                         ? usuario.updatePassword(nueva) : Tasks.forException(new IllegalStateException())));
     }
+
+    void eliminar(Context contexto, FirebaseUser usuario, AuthCredential credencial) {
+        String uid = usuario.getUid();
+        if (!uid.equals(auth.getUid())) return;
+        ejecutar(Accion.ELIMINAR, () -> usuario.reauthenticate(credencial)
+                .onSuccessTask(ignorado -> uid.equals(auth.getUid())
+                        ? usuario.getIdToken(true) : Tasks.forException(new IllegalStateException()))
+                .onSuccessTask(ignorado -> BorradoCuenta.solicitar(uid))
+                .onSuccessTask(ignorado -> limpiarBorrado(contexto, uid)));
+    }
+
+    void continuarBorrado(Context contexto, String uid) {
+        if (uid.equals(auth.getUid())) ejecutar(Accion.ELIMINAR, () -> limpiarBorrado(contexto, uid));
+    }
+
+    private Task<Boolean> limpiarBorrado(Context contexto, String uid) {
+        return BorradoCuenta.cerrarSesion(contexto, uid).continueWith(tarea -> {
+            limpiezaConfirmada = tarea.isSuccessful() && Boolean.TRUE.equals(tarea.getResult());
+            return limpiezaConfirmada;
+        });
+    }
+
+    boolean limpiezaConfirmada() { return limpiezaConfirmada; }
 
     boolean elegirGoogle() {
         if (ocupado()) return false;

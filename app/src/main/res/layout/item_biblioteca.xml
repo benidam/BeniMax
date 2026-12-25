@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_routine"
@@ -65,7 +66,7 @@
         android:padding="6dp"
         android:rotation="90"
         android:src="@drawable/ic_arrow"
-        android:tint="@color/lima"
+        app:tint="@color/lima"
         android:importantForAccessibility="no" />
 
     <ImageButton

@@ -52,13 +52,17 @@ final class ErroresCuenta {
             case "ERROR_ACCOUNT_EXISTS_WITH_DIFFERENT_CREDENTIAL":
                 if (accion == OperacionesCuenta.Accion.GOOGLE) return R.string.cuenta_google_otro_metodo;
                 break;
+            case "ERROR_USER_MISMATCH":
+                if (accion == OperacionesCuenta.Accion.ELIMINAR) return R.string.cuenta_borrado_misma_cuenta;
+                break;
             case "ERROR_USER_NOT_FOUND":
             case "ERROR_USER_DISABLED":
             case "ERROR_WRONG_PASSWORD":
             case "ERROR_INVALID_CREDENTIAL":
             case "ERROR_INVALID_LOGIN_CREDENTIALS":
                 if (accion == OperacionesCuenta.Accion.RECUPERAR) return R.string.cuenta_recuperar_confirmado;
-                if (accion == OperacionesCuenta.Accion.CAMBIAR) return R.string.cuenta_clave_actual_incorrecta;
+                if (accion == OperacionesCuenta.Accion.CAMBIAR || accion == OperacionesCuenta.Accion.ELIMINAR)
+                    return R.string.cuenta_clave_actual_incorrecta;
                 if (accion == OperacionesCuenta.Accion.ACCEDER) return R.string.cuenta_acceso_incorrecto;
                 break;
             default:
@@ -73,6 +77,7 @@ final class ErroresCuenta {
             case REENVIAR: return R.string.cuenta_error_envio_verificacion;
             case COMPROBAR: return R.string.cuenta_error_comprobar;
             case CAMBIAR: return R.string.cuenta_error_cambiar;
+            case ELIMINAR: return R.string.cuenta_borrado_error;
             default: return R.string.cuenta_error_general;
         }
     }

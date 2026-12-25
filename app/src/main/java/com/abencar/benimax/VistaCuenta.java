@@ -50,6 +50,7 @@ final class VistaCuenta {
             case REENVIAR: texto = R.string.cuenta_enviando; break;
             case COMPROBAR: texto = R.string.cuenta_comprobando; break;
             case CAMBIAR: texto = R.string.cuenta_cambiando; break;
+            case ELIMINAR: texto = R.string.cuenta_borrado_enviando; break;
             default: texto = R.string.cuenta_accediendo; break;
         }
         mensaje(pantalla.getString(texto), true);

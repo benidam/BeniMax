@@ -39,6 +39,10 @@ dependencies {
     implementation libs.credentials
     implementation libs.credentials.play.services.auth
     implementation libs.firebase.auth
+    implementation(libs.firebase.functions) {
+        // El endpoint usa Auth. BeniMax no usa tokens de Firebase Instance ID.
+        exclude group: 'com.google.firebase', module: 'firebase-iid'
+    }
     implementation libs.firebase.firestore
     implementation libs.firebase.storage
     implementation libs.googleid

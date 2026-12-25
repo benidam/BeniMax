@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageButton android:id="@+id/volverPrivacidad" style="@style/VolverBiblioteca"/>
+
+        <TextView
+            style="@style/ScreenTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/privacidad_titulo" />
+
+        <LinearLayout style="@style/Panel"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+            <TextView style="@style/PanelTitle" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/privacidad_datos_titulo" />
+            <TextView style="@style/DatoFicha" android:text="@string/privacidad_datos" />
+            <TextView style="@style/DatoFicha" android:text="@string/privacidad_dispositivo" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Panel"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+            <TextView style="@style/PanelTitle" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/cuenta_borrado_titulo" />
+            <TextView style="@style/DatoFicha" android:text="@string/privacidad_borrado" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/eliminarCuenta"
+                style="@style/BotonFicha" android:text="@string/cuenta_borrado_titulo" />
+        </LinearLayout>
+
+        <include layout="@layout/estado_operacion_cuenta" />
+    </LinearLayout>
+</ScrollView>
