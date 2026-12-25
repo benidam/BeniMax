@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/panelVerificacion"
+    style="@style/Panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:visibility="gone">
+
+    <TextView
+        style="@style/PanelTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cuenta_correo_titulo" />
+
+    <TextView
+        android:id="@+id/estadoVerificacion"
+        style="@style/BodyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/lima" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/comprobarVerificacion"
+        style="@style/BotonFicha"
+        android:text="@string/cuenta_comprobar" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/reenviarVerificacion"
+        style="@style/BotonFicha"
+        android:text="@string/cuenta_reenviar" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/continuarVerificacion"
+        style="@style/Action"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/lima"
+        android:text="@string/cuenta_entrar_app"
+        android:visibility="gone" />
+</LinearLayout>

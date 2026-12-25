@@ -12,7 +12,20 @@
           "package_name": "com.abencar.benimax"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "23665629632-1nofglnhlu3im1htr23hr3t08859s0k5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.abencar.benimax",
+            "certificate_hash": "acc73cc8b0794d4b8f7056ff795a26cd3a7ee893"
+          }
+        },
+        {
+          "client_id": "23665629632-13es5pqhimao9f848aipatnaqr1uri2d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA5MdqcRhgZzxgNvf-uCWlTinG_pONP3tQ"

@@ -88,4 +88,16 @@
         <item name="android:paddingBottom">6dp</item>
         <item name="android:paddingEnd">12dp</item>
     </style>
+    <style name="CeldaSerieEntreno" parent="BodyText">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingVertical">6dp</item>
+    </style>
+    <style name="CeldaDatoEntreno" parent="CeldaSerieEntreno">
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:background">@drawable/bg_celda_entreno</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
 </resources>

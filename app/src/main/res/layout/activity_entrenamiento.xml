@@ -185,14 +185,6 @@
                 android:textSize="15sp"
                 android:layout_marginTop="12dp"
                 android:backgroundTint="@color/lima"/>
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/tvGuardadas"
-                style="@style/BodyText"
-                android:textSize="14sp"
-                android:layout_marginTop="8dp"
-                android:accessibilityLiveRegion="polite"/>
             <TextView android:id="@+id/ultimaCarga" style="@style/DatoFicha"
                 android:visibility="gone" android:textColor="@color/ink"/>
             <androidx.appcompat.widget.AppCompatButton android:id="@+id/usarAnterior"

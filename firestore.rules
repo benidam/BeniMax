@@ -73,7 +73,8 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
   allow create: if esTitular(uid)
     && request.resource.data.keys().hasOnly(['fecha'])
     && request.resource.data.fecha == request.time
-    && exists(/databases/$(database)/documents/catalogo_ejercicios/$(ejercicioId));
+    && (exists(/databases/$(database)/documents/catalogo_ejercicios/$(ejercicioId))
+        || exists(/databases/$(database)/documents/usuarios/$(uid)/ejercicios_personales/$(ejercicioId)));
   // Solo se retira la marca. El ejercicio del catálogo queda intacto.
   allow delete: if esTitular(uid);
 }
@@ -90,6 +91,56 @@ match /usuarios/{uid}/favoritos_ejercicios/{ejercicioId} {
     function activo(id) { return participante(vinculo(id)) && vinculo(id).activo == true; }
     function codigoValido(c) { return c.matches('[a-f0-9]{32}'); }
     function nombreValido(n) { return n is string && n.size() > 0 && n.size() <= 80; }
+
+    match /usuarios/{uid}/ejercicios_personales/{id} {
+      function valido(d) {
+        return d.keys().hasAll(['nombre','grupoMuscular','equipamiento','instrucciones','youtubeUrl'])
+          && d.keys().hasOnly(['nombre','grupoMuscular','equipamiento','instrucciones','youtubeUrl'])
+          && d.nombre is string && d.nombre.trim().size() > 0 && d.nombre.size() <= 100
+          && d.grupoMuscular is string && d.grupoMuscular.trim().size() > 0 && d.grupoMuscular.size() <= 60
+          && d.equipamiento is string && d.equipamiento.trim().size() > 0 && d.equipamiento.size() <= 120
+          && d.instrucciones is string && d.instrucciones.trim().size() > 0 && d.instrucciones.size() <= 1200
+          && d.youtubeUrl is string && (d.youtubeUrl == ''
+            || d.youtubeUrl.matches('https://www[.]youtube[.]com/watch[?]v=[a-zA-Z0-9_-]{11}'));
+      }
+      allow get, list: if esTitular(uid);
+      allow create: if esTitular(uid) && id.matches('per_[a-f0-9-]{36}') && valido(request.resource.data);
+    }
+
+    match /codigos_amigos/{codigo} {
+      allow get: if autenticado() && codigoValido(codigo)
+        && request.time < resource.data.creado + duration.value(24, 'h');
+      allow create: if autenticado() && codigoValido(codigo)
+        && request.resource.data.keys().hasAll(['uid','nombre','creado'])
+        && request.resource.data.keys().hasOnly(['uid','nombre','creado'])
+        && request.resource.data.uid == request.auth.uid && nombreValido(request.resource.data.nombre)
+        && request.resource.data.creado == request.time;
+    }
+
+    match /amistades/{id} {
+      function parte(d) {
+        return autenticado() && (request.auth.uid == d.origen || request.auth.uid == d.destino);
+      }
+      function nueva(d) {
+        let codigo = get(/databases/$(database)/documents/codigos_amigos/$(d.codigo)).data;
+        return d.keys().hasAll(['origen','destino','nombreOrigen','nombreDestino','codigo','estado','creada'])
+          && d.keys().hasOnly(['origen','destino','nombreOrigen','nombreDestino','codigo','estado','creada'])
+          && d.origen == request.auth.uid && d.destino != d.origen
+          && d.origen.matches('[^~]+') && d.destino.matches('[^~]+')
+          && id == (d.origen < d.destino ? d.origen + '~' + d.destino : d.destino + '~' + d.origen)
+          && codigoValido(d.codigo) && codigo.uid == d.destino && codigo.nombre == d.nombreDestino
+          && request.time < codigo.creado + duration.value(24, 'h')
+          && nombreValido(d.nombreOrigen) && d.estado == 'pendiente' && d.creada == request.time;
+      }
+      allow get: if parte(resource.data);
+      allow list: if parte(resource.data) && request.query.limit is int && request.query.limit <= 50;
+      allow create: if autenticado() && nueva(request.resource.data);
+      allow update: if esTitular(resource.data.destino) && resource.data.estado == 'pendiente'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+        && request.resource.data.estado == 'aceptada';
+      allow delete: if parte(resource.data);
+    }
+
     match /invitaciones/{codigo} {
       function abierta() {
         return resource.data.estado == 'abierta' &&

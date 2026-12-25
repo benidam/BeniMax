@@ -35,7 +35,7 @@ final class Entrenamiento implements Serializable {
     final long fechaInicio = System.currentTimeMillis();
     long fechaFin;
     final List<Ejercicio> ejercicios = new ArrayList<>();
-    final Descanso descanso = new Descanso();
+    Descanso descanso = new Descanso();
     int indice;
     Serie pendiente;
 
@@ -69,12 +69,31 @@ final class Entrenamiento implements Serializable {
 
         int efectivas() {
             int n = 0;
-            for (Serie s : series) if (!s.calentamiento) n++;
+            for (Serie s : series) if (!s.desmarcada && !s.calentamiento) n++;
             return n;
         }
 
         boolean completo() {
             return efectivas() >= objetivo;
+        }
+
+        int filasPlan() {
+            return series.size() + Math.max(0, objetivo - filasEfectivasGuardadas());
+        }
+
+        int filasEfectivasGuardadas() {
+            int cantidad = 0;
+            for (Serie serie : series) if (!serie.calentamiento) cantidad++;
+            return cantidad;
+        }
+
+        Serie fila(int posicion) {
+            return posicion < series.size() ? series.get(posicion) : null;
+        }
+
+        void escribirFila(int posicion, Serie serie) {
+            while (series.size() <= posicion) series.add(new Serie(nombre, tipo));
+            series.set(posicion, serie);
         }
 
         void configurar(int cantidad, String carga, String repeticiones, int descanso) {
@@ -105,16 +124,43 @@ final class Entrenamiento implements Serializable {
         final boolean calentamiento;
         final String ejercicioReal;
         final int reps, rir, tipo, segundos;
+        // Los borradores anteriores se leen con todas sus series marcadas.
+        boolean desmarcada;
 
         Serie(Ejercicio ejercicio) {
-            tipo = ejercicio.tipo;
-            calentamiento = ejercicio.calentamiento;
-            ejercicioReal = ejercicio.nombre;
-            int cantidad = Integer.parseInt(ejercicio.reps);
-            peso = tipo == TipoSerie.CARGA ? leerPeso(ejercicio.peso) : 0;
+            this(ejercicio.tipo, ejercicio.calentamiento, ejercicio.nombre,
+                    ejercicio.peso, ejercicio.reps, ejercicio.rir);
+        }
+
+        Serie corregir(String carga, String cantidad, String reserva) {
+            Serie corregida = new Serie(tipo, calentamiento, ejercicioReal, carga, cantidad, reserva);
+            corregida.desmarcada = desmarcada;
+            return corregida;
+        }
+
+        // Una serie puede confirmarse antes que las anteriores.
+        private Serie(String ejercicioReal, int tipo) {
+            this.ejercicioReal = ejercicioReal;
+            this.tipo = tipo;
+            calentamiento = false;
+            desmarcada = true;
+            peso = reps = rir = segundos = 0;
+        }
+
+        boolean vacia() {
+            return reps == 0 && segundos == 0;
+        }
+
+        private Serie(int tipo, boolean calentamiento, String ejercicioReal,
+                      String carga, String repeticiones, String reserva) {
+            this.tipo = tipo;
+            this.calentamiento = calentamiento;
+            this.ejercicioReal = ejercicioReal;
+            int cantidad = Integer.parseInt(repeticiones);
+            peso = tipo == TipoSerie.CARGA ? leerPeso(carga) : 0;
             reps = tipo == TipoSerie.TIEMPO ? 0 : cantidad;
             segundos = tipo == TipoSerie.TIEMPO ? cantidad : 0;
-            rir = tipo == TipoSerie.TIEMPO ? 0 : Integer.parseInt(ejercicio.rir);
+            rir = tipo == TipoSerie.TIEMPO ? 0 : Integer.parseInt(reserva);
             if (cantidad <= 0 || rir < 0) throw new IllegalArgumentException();
         }
         void escribir(java.util.Map<String, Object> datos) {
@@ -135,10 +181,28 @@ final class Entrenamiento implements Serializable {
     }
 
     boolean mover(int paso) {
-        int destino = indice + paso;
-        if (pendiente != null || destino < 0 || destino >= ejercicios.size()) return false;
+        return seleccionar(indice + paso);
+    }
+
+    boolean seleccionEditable() {
+        return pendiente == null && fechaFin == 0;
+    }
+
+    boolean seleccionar(int destino) {
+        if (!seleccionEditable() || destino < 0 || destino >= ejercicios.size()) return false;
         indice = destino;
         return true;
+    }
+
+    boolean marcar(Ejercicio ejercicio, Serie serie, boolean marcada) {
+        if (!seleccionEditable() || !ejercicio.series.contains(serie) || serie.vacia()
+                || (marcada && serie.desmarcada && !serie.calentamiento && ejercicio.completo())) return false;
+        serie.desmarcada = !marcada;
+        return true;
+    }
+
+    long duracion(long ahora) {
+        return fechaFin == 0 ? Math.max(0, ahora - inicio) : fechaFin - fechaInicio;
     }
 
     // Reintentar una serie siempre apunta al mismo documento, incluso tras un giro.
@@ -186,7 +250,7 @@ final class Entrenamiento implements Serializable {
 
     int registradas() {
         int n = 0;
-        for (Ejercicio e : ejercicios) n += e.series.size();
+        for (Ejercicio e : ejercicios) for (Serie serie : e.series) if (!serie.desmarcada) n++;
         return n;
     }
 
@@ -222,7 +286,9 @@ final class Entrenamiento implements Serializable {
     double volumen() {
         double total = 0;
         for (Ejercicio e : ejercicios) {
-            for (Serie serie : e.series) if (!serie.calentamiento) total += serie.peso * serie.reps;
+            for (Serie serie : e.series) {
+                if (!serie.desmarcada && !serie.calentamiento) total += serie.peso * serie.reps;
+            }
         }
         return total;
     }

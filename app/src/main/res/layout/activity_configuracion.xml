@@ -3,6 +3,10 @@
 <TextView style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Configuración"/>
 <ImageView android:layout_width="120dp" android:layout_height="104dp" android:layout_gravity="center_horizontal" android:src="@drawable/benimax_logo_alfa" android:scaleType="fitCenter" android:contentDescription="@string/app_name"/>
 <TextView android:id="@+id/cuentaActual" style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+<include layout="@layout/panel_verificacion_cuenta" />
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/cambiarClaveConfig" style="@style/BotonFicha"
+    android:text="@string/cuenta_cambiar_clave" android:visibility="gone"/>
+<include layout="@layout/estado_operacion_cuenta" />
 <androidx.appcompat.widget.AppCompatButton android:id="@+id/notificacionesConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Permisos de notificaciones"/>
 <androidx.appcompat.widget.AppCompatButton android:id="@+id/importarConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Importar rutinas (JSON)"/>
 <androidx.appcompat.widget.AppCompatButton android:id="@+id/instagramConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Instagram · @benimax.app"/>

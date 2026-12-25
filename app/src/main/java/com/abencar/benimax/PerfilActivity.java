@@ -2,12 +2,22 @@ package com.abencar.benimax;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
@@ -19,6 +29,9 @@ public class PerfilActivity extends AppCompatActivity {
     private SharedPreferences datos;
     private String prefijo;
     private HistorialPeso pesos;
+    private boolean guardandoFoto;
+    private final ActivityResultLauncher<String> selectorFoto = registerForActivityResult(
+            new ActivityResultContracts.GetContent(), this::guardarFoto);
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
@@ -35,6 +48,9 @@ public class PerfilActivity extends AppCompatActivity {
         configurarPeso();
         findViewById(R.id.guardarPerfil).setOnClickListener(v -> guardar());
         findViewById(R.id.cambiarCorreo).setOnClickListener(v -> correo());
+        findViewById(R.id.elegirFotoPerfil).setOnClickListener(v -> elegirFoto());
+        findViewById(R.id.calcularCalorias).setOnClickListener(v -> calcularCalorias());
+        findViewById(R.id.verAmigos).setOnClickListener(v -> startActivity(new Intent(this, AmigosActivity.class)));
         findViewById(R.id.verMetas).setOnClickListener(v -> startActivity(new Intent(this, MiProgresoActivity.class)));
         findViewById(R.id.modoEntrenador).setOnClickListener(v -> startActivity(new Intent(this,EntrenadorActivity.class).putExtra("entrenador",true)));
         findViewById(R.id.miEntrenador).setOnClickListener(v -> startActivity(new Intent(this,EntrenadorActivity.class).putExtra("entrenador",false)));
@@ -94,6 +110,100 @@ public class PerfilActivity extends AppCompatActivity {
         }
         ((TextView) findViewById(R.id.avatar)).setText(iniciales.toUpperCase(java.util.Locale.ROOT));
         ((TextView) findViewById(R.id.correo)).setText(usuario.getEmail());
+        TextView verificacion = findViewById(R.id.estadoCorreoPerfil);
+        boolean conClave = OperacionesCuenta.conClave(usuario);
+        verificacion.setVisibility(conClave ? View.VISIBLE : View.GONE);
+        verificacion.setText(usuario.isEmailVerified() ? R.string.cuenta_correo_verificado : R.string.cuenta_correo_pendiente);
+        try (java.io.InputStream entrada = FotoPerfil.archivo(this, usuario.getUid()).openRead()) {
+            mostrarFoto(BitmapFactory.decodeStream(entrada));
+        } catch (java.io.IOException ignorada) {
+            mostrarFoto(null);
+        }
+    }
+
+    private void mostrarFoto(Bitmap foto) {
+        ImageView vista = findViewById(R.id.fotoPerfil);
+        vista.setImageBitmap(foto);
+        vista.setVisibility(foto == null ? View.GONE : View.VISIBLE);
+        findViewById(R.id.avatar).setVisibility(foto == null ? View.VISIBLE : View.GONE);
+    }
+
+    private void elegirFoto() {
+        if (!titular() || guardandoFoto) return;
+        if (findViewById(R.id.fotoPerfil).getVisibility() != View.VISIBLE) {
+            selectorFoto.launch("image/*");
+            return;
+        }
+        new MaterialAlertDialogBuilder(this).setTitle("Foto de perfil")
+                .setItems(new String[]{"Elegir otra foto", "Quitar foto"}, (d, i) -> {
+                    if (!titular()) return;
+                    if (i == 0) selectorFoto.launch("image/*");
+                    else {
+                        FotoPerfil.archivo(this, usuario.getUid()).delete();
+                        mostrarFoto(null);
+                    }
+                }).show();
+    }
+
+    private void guardarFoto(Uri foto) {
+        if (foto == null || !titular() || guardandoFoto) return;
+        guardandoFoto = true;
+        String uid = usuario.getUid();
+        new Thread(() -> {
+            Bitmap imagen = null;
+            try { imagen = FotoPerfil.guardar(getApplicationContext(), uid, foto); }
+            catch (java.io.IOException | RuntimeException ignorada) { }
+            Bitmap resultado = imagen;
+            runOnUiThread(() -> {
+                guardandoFoto = false;
+                if (!titular() || isDestroyed()) return;
+                if (resultado == null) aviso("No se pudo guardar la foto");
+                else mostrarFoto(resultado);
+            });
+        }, "foto-perfil").start();
+    }
+
+    private void calcularCalorias() {
+        View vista = getLayoutInflater().inflate(R.layout.dialogo_calorias, null);
+        EditText peso = vista.findViewById(R.id.caloriasPeso);
+        EditText altura = vista.findViewById(R.id.caloriasAltura);
+        EditText edad = vista.findViewById(R.id.caloriasEdad);
+        Spinner formula = vista.findViewById(R.id.caloriasFormula);
+        Spinner actividad = vista.findViewById(R.id.caloriasActividad);
+        TextView resultado = vista.findViewById(R.id.caloriasResultado);
+        if (!pesos.registros.isEmpty()) {
+            peso.setText(java.math.BigDecimal.valueOf(pesos.registros.get(0).gramos, 3)
+                    .stripTrailingZeros().toPlainString());
+        }
+        altura.setText(valor(R.id.altura));
+        edad.setText(valor(R.id.edad));
+        opciones(formula, "Elige la fórmula", "Referencia femenina", "Referencia masculina");
+        opciones(actividad, "Elige tu nivel de actividad", "Sedentaria", "Poco activa", "Activa", "Muy activa");
+        AlertDialog dialogo = new MaterialAlertDialogBuilder(this).setTitle("Calculadora de calorías")
+                .setView(vista).setNegativeButton("Cerrar", null).setPositiveButton("Calcular", null).show();
+        dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            try {
+                if (formula.getSelectedItemPosition() == 0 || actividad.getSelectedItemPosition() == 0) {
+                    resultado.setText("Elige la fórmula y el nivel de actividad");
+                    return;
+                }
+                double kg = RegistroPeso.leerGramos(peso.getText().toString()) / 1000d;
+                int[] estimacion = Calorias.estimar(kg, Integer.parseInt(altura.getText().toString().trim()),
+                        Integer.parseInt(edad.getText().toString().trim()),
+                        formula.getSelectedItemPosition() == 1, actividad.getSelectedItemPosition() - 1);
+                resultado.setText(String.format(java.util.Locale.getDefault(),
+                        "En reposo · %,d kcal/día\nMantenimiento estimado · %,d–%,d kcal/día",
+                        estimacion[0], estimacion[1], estimacion[2]));
+            } catch (IllegalArgumentException error) {
+                resultado.setText("Revisa los datos. La estimación requiere 18–120 años, 100–250 cm y 25–500 kg.");
+            }
+        });
+    }
+
+    private void opciones(Spinner selector, String... valores) {
+        ArrayAdapter<String> opciones = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, valores);
+        opciones.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        selector.setAdapter(opciones);
     }
 
     private EditText campo(int id) { return findViewById(id); }

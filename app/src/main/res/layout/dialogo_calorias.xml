@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="12dp">
+
+        <EditText
+            android:id="@+id/caloriasPeso"
+            style="@style/Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Peso (kg)"
+            android:inputType="numberDecimal"
+            android:maxLength="7" />
+
+        <EditText
+            android:id="@+id/caloriasAltura"
+            style="@style/Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Altura (cm)"
+            android:inputType="number"
+            android:maxLength="3" />
+
+        <EditText
+            android:id="@+id/caloriasEdad"
+            style="@style/Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Edad (años)"
+            android:inputType="number"
+            android:maxLength="3" />
+
+        <Spinner
+            android:id="@+id/caloriasFormula"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:contentDescription="Fórmula de referencia" />
+
+        <Spinner
+            android:id="@+id/caloriasActividad"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:contentDescription="Nivel de actividad" />
+
+        <TextView
+            android:id="@+id/caloriasResultado"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:text="Estimación diaria de mantenimiento para personas adultas."
+            android:textColor="@color/lima" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,212 @@
+{
+  "bm12_swing_pesa_rusa": {
+    "nombre": "Swing con Pesa Rusa",
+    "grupoMuscular": "Glúteos",
+    "equipamiento": "Pesa rusa",
+    "musculos": [
+      "Glúteo mayor",
+      "isquiotibiales"
+    ],
+    "musculosSecundarios": [
+      "Abdominales",
+      "antebrazo"
+    ],
+    "descripcion": "Bisagra de cadera dinámica con una pesa rusa.",
+    "instrucciones": [
+      "1. Coloca la pesa ligeramente por delante y llévala atrás entre las piernas.",
+      "2. Extiende la cadera para impulsar la pesa hasta delante del torso.",
+      "3. Deja que vuelva entre las piernas sin perder el control."
+    ],
+    "consejos": "Aprende primero la bisagra de cadera y practica con una carga ligera.",
+    "erroresHabituales": "Elevar la pesa tirando de los hombros o arquear la espalda al final.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=4JzSjWen6uI"
+  },
+  "bm12_sentadilla_hack": {
+    "nombre": "Sentadilla Hack en Máquina",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Máquina hack",
+    "musculos": [
+      "Cuádriceps",
+      "glúteo mayor"
+    ],
+    "musculosSecundarios": [
+      "Aductores"
+    ],
+    "descripcion": "Sentadilla guiada con la espalda apoyada.",
+    "instrucciones": [
+      "1. Coloca la espalda y los hombros contra los soportes y apoya los pies por completo.",
+      "2. Libera los seguros y flexiona las rodillas de forma controlada.",
+      "3. Empuja la plataforma hasta volver a la posición inicial."
+    ],
+    "consejos": "Familiarízate con los seguros sin añadir carga.",
+    "erroresHabituales": "Levantar los talones o bajar más allá de lo que puedas controlar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=scs5XcsZuc8"
+  },
+  "bm12_face_pull_banda": {
+    "nombre": "Face Pull con Banda Elástica",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Banda elástica",
+    "musculos": [
+      "Deltoides posterior",
+      "trapecio medio"
+    ],
+    "musculosSecundarios": [
+      "Rotadores externos del hombro"
+    ],
+    "descripcion": "Tracción hacia el rostro con resistencia elástica.",
+    "instrucciones": [
+      "1. Fija la banda a un anclaje firme cerca de la altura de los ojos.",
+      "2. Retrocede hasta tensarla y acerca las manos a los lados de la cara.",
+      "3. Estira los brazos de forma controlada."
+    ],
+    "consejos": "Revisa el estado de la banda y mantén estable el tronco.",
+    "erroresHabituales": "Encoger los hombros o dejar que la banda tire de los brazos en la vuelta.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=aonDh-appmU"
+  },
+  "bm12_rotacion_tronco_polea": {
+    "nombre": "Corte Diagonal en Polea",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Polea y asa",
+    "musculos": [
+      "Oblicuos"
+    ],
+    "musculosSecundarios": [
+      "Abdominales",
+      "glúteos"
+    ],
+    "descripcion": "Tracción diagonal para entrenar la rotación controlada del tronco.",
+    "instrucciones": [
+      "1. Colócate de lado a una polea alta y toma el asa con ambas manos.",
+      "2. Tira en diagonal hacia la cadera del lado contrario, permitiendo que giren los pies.",
+      "3. Vuelve lentamente y repite hacia el otro lado."
+    ],
+    "consejos": "Empieza con una carga ligera que te permita frenar en ambos extremos.",
+    "erroresHabituales": "Girar con un tirón o mover solo los brazos.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PCQCwP1Xy0g"
+  },
+  "bm12_copenhague_rodilla": {
+    "nombre": "Plancha Copenhague con Rodilla Apoyada",
+    "grupoMuscular": "Aductores",
+    "equipamiento": "Banco",
+    "musculos": [
+      "Aductores"
+    ],
+    "musculosSecundarios": [
+      "Oblicuos",
+      "glúteo medio"
+    ],
+    "descripcion": "Estabilidad lateral con el apoyo acortado sobre la rodilla superior.",
+    "instrucciones": [
+      "1. Coloca el antebrazo en el suelo y la rodilla superior sobre un banco firme.",
+      "2. Eleva la pelvis hasta alinear el tronco.",
+      "3. Mantén la posición respirando y baja despacio antes de cambiar de lado."
+    ],
+    "consejos": "Empieza con apoyos breves y conserva el hombro encima del codo.",
+    "erroresHabituales": "Girar el pecho hacia el suelo o dejar caer la pelvis.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=EoN3-9TQAMs"
+  },
+  "bm12_curl_femoral_fitball": {
+    "nombre": "Curl Femoral con Fitball",
+    "grupoMuscular": "Isquiotibiales",
+    "equipamiento": "Fitball",
+    "musculos": [
+      "Isquiotibiales"
+    ],
+    "musculosSecundarios": [
+      "Glúteos",
+      "abdominales"
+    ],
+    "descripcion": "Flexión de rodillas con los talones sobre una pelota de ejercicio.",
+    "instrucciones": [
+      "1. Túmbate boca arriba con los talones sobre la pelota y eleva la pelvis.",
+      "2. Dobla las rodillas para acercar la pelota.",
+      "3. Extiende las piernas lentamente y baja la pelvis al acabar."
+    ],
+    "consejos": "Apoya los brazos en el suelo para ganar estabilidad.",
+    "erroresHabituales": "Dejar caer la cadera o rodar la pelota demasiado rápido.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=rqRQJ2ji3qw"
+  },
+  "bm12_press_mancuernas_neutro": {
+    "nombre": "Press Plano con Mancuernas y Agarre Neutro",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Mancuernas y banco",
+    "musculos": [
+      "Pectoral mayor",
+      "tríceps"
+    ],
+    "musculosSecundarios": [
+      "Deltoides anterior"
+    ],
+    "descripcion": "Empuje horizontal con las palmas enfrentadas.",
+    "instrucciones": [
+      "1. Túmbate sobre un banco y deja los pies firmes en el suelo.",
+      "2. Baja las mancuernas a los lados del pecho con las palmas mirándose.",
+      "3. Empuja hacia arriba sin chocar las mancuernas."
+    ],
+    "consejos": "Mantén las muñecas alineadas con los antebrazos.",
+    "erroresHabituales": "Perder el apoyo del banco o bajar sin controlar la carga.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=_Yl2rghq8oM"
+  },
+  "bm12_hip_thrust_smith": {
+    "nombre": "Hip Thrust en Máquina Smith",
+    "grupoMuscular": "Glúteos",
+    "equipamiento": "Máquina Smith y banco",
+    "musculos": [
+      "Glúteo mayor"
+    ],
+    "musculosSecundarios": [
+      "Isquiotibiales",
+      "abdominales"
+    ],
+    "descripcion": "Extensión de cadera con barra guiada.",
+    "instrucciones": [
+      "1. Asegura el banco y coloca la parte superior de la espalda en el borde.",
+      "2. Sitúa la barra acolchada sobre la pelvis y apoya ambos pies.",
+      "3. Eleva la pelvis hasta alinear el tronco con los muslos y baja controlando."
+    ],
+    "consejos": "Ajusta los seguros y practica primero con la barra sin carga adicional.",
+    "erroresHabituales": "Confundir la extensión de cadera con arquear la espalda.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=s3N-i46gR8o"
+  },
+  "bm12_triceps_polea_alta_cabeza": {
+    "nombre": "Extensión de Tríceps sobre Cabeza en Polea",
+    "grupoMuscular": "Tríceps",
+    "equipamiento": "Polea y cuerda",
+    "musculos": [
+      "Tríceps braquial"
+    ],
+    "musculosSecundarios": [
+      "Abdominales"
+    ],
+    "descripcion": "Extensión de codos con el cable por detrás del cuerpo.",
+    "instrucciones": [
+      "1. Sujeta la cuerda y colócate de espaldas a la polea con un pie adelantado.",
+      "2. Lleva la cuerda por encima de la cabeza y extiende los codos.",
+      "3. Regresa sin mover la posición de los brazos."
+    ],
+    "consejos": "Ajusta la carga hasta que puedas mantener el torso estable.",
+    "erroresHabituales": "Abrir mucho los codos o impulsar la cuerda con el tronco.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=9wxRhONFsRA"
+  },
+  "bm12_rotacion_externa_mancuerna": {
+    "nombre": "Rotación Externa de Hombro con Mancuerna Sentado",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Mancuerna y banco",
+    "musculos": [
+      "Infraespinoso",
+      "redondo menor"
+    ],
+    "musculosSecundarios": [
+      "Deltoides posterior"
+    ],
+    "descripcion": "Rotación externa con el codo apoyado en la rodilla.",
+    "instrucciones": [
+      "1. Siéntate y apoya el codo sobre la rodilla flexionada.",
+      "2. Gira el antebrazo hacia arriba sin desplazar el codo.",
+      "3. Vuelve despacio hasta el inicio."
+    ],
+    "consejos": "Usa una mancuerna ligera y un recorrido cómodo.",
+    "erroresHabituales": "Levantar el codo o inclinar hacia atrás el torso.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=thFPlZYJejE"
+  }
+}

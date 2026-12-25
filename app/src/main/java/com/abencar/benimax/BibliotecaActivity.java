@@ -42,6 +42,7 @@ public class BibliotecaActivity extends AppCompatActivity {
     private final Set<String> grupos = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     private final Set<String> equipos = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     private String grupo = "", equipo = "", idFicha = "";
+    private String idDesplegado = "";
     private String uid;
     private FavoritosEjercicios favoritos;
     private Set<String> marcas = Collections.emptySet();
@@ -82,6 +83,7 @@ public class BibliotecaActivity extends AppCompatActivity {
             grupo = estado.getString("grupo", "");
             equipo = estado.getString("equipo", "");
             idFicha = estado.getString("ficha", "");
+            idDesplegado = estado.getString("desplegado", "");
         }
         configurarLista();
         configurarBotones();
@@ -98,7 +100,24 @@ public class BibliotecaActivity extends AppCompatActivity {
                 titulo.setText(e.nombre);
                 String detalle = e.grupo;
                 if (!e.equipo.isEmpty()) detalle += detalle.isEmpty() ? e.equipo : " · " + e.equipo;
+                if (e.id.startsWith("per_")) detalle += detalle.isEmpty() ? "Personal" : " · Personal";
                 mostrarTexto(fila.findViewById(R.id.detalleLista), detalle);
+                boolean desplegado = e.id.equals(idDesplegado);
+                View cabecera = fila.findViewById(R.id.cabeceraEjercicioBiblioteca);
+                cabecera.setContentDescription((desplegado ? "Contraer " : "Desplegar ") + e.nombre);
+                cabecera.setOnClickListener(v -> alternarEjercicio(e));
+                cabecera.setFocusable(false);
+                fila.findViewById(R.id.flechaEjercicioBiblioteca).setRotation(desplegado ? -90 : 90);
+                fila.findViewById(R.id.desplegableEjercicioBiblioteca).setVisibility(desplegado ? View.VISIBLE : View.GONE);
+                String guia = e.ejecucion.isEmpty() ? e.descripcion : e.ejecucion;
+                mostrarTexto(fila.findViewById(R.id.guiaEjercicioBiblioteca), guia);
+                Button demo = fila.findViewById(R.id.videoDesdeBiblioteca);
+                demo.setVisibility(e.tieneVideo() ? View.VISIBLE : View.GONE);
+                demo.setOnClickListener(v -> reproductor = new VideoEjercicio(BibliotecaActivity.this, e));
+                View ficha = fila.findViewById(R.id.abrirFichaLista);
+                ficha.setContentDescription(getString(R.string.abrir_ficha_nombre, e.nombre));
+                ficha.setOnClickListener(v -> abrirFicha(e));
+                ficha.setFocusable(false);
                 configurarCorazon(fila.findViewById(R.id.favoritoLista), e);
                 imagenes.mostrar(fila.findViewById(R.id.imagenLista), e);
                 fila.findViewById(R.id.playLista).setVisibility(e.tieneVideo() ? View.VISIBLE : View.GONE);
@@ -106,7 +125,7 @@ public class BibliotecaActivity extends AppCompatActivity {
             }
         };
         lista.setAdapter(adaptador);
-        lista.setOnItemClickListener((padre, vista, posicion, id) -> abrirFicha(visibles.get(posicion)));
+        lista.setOnItemClickListener((padre, vista, posicion, id) -> alternarEjercicio(visibles.get(posicion)));
         buscar.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
@@ -116,6 +135,12 @@ public class BibliotecaActivity extends AppCompatActivity {
             ocultarTeclado();
             return true;
         });
+    }
+
+    private void alternarEjercicio(EjercicioCatalogo ejercicio) {
+        ocultarTeclado();
+        idDesplegado = ejercicio.id.equals(idDesplegado) ? "" : ejercicio.id;
+        adaptador.notifyDataSetChanged();
     }
 
     @Override
@@ -172,6 +197,13 @@ public class BibliotecaActivity extends AppCompatActivity {
         });
         findViewById(R.id.volverInicio).setOnClickListener(v -> finish());
         findViewById(R.id.volverBiblioteca).setOnClickListener(v -> volver());
+        findViewById(R.id.crearEjercicioPersonal).setOnClickListener(v ->
+                EjercicioPersonal.crear(this, uid, catalogo, nombre -> {
+                    soloFavoritos = false;
+                    grupo = equipo = "";
+                    buscar.setText(nombre);
+                    cargar();
+                }));
         filtroGrupo.setOnClickListener(v -> elegirFiltro(true));
         filtroEquipo.setOnClickListener(v -> elegirFiltro(false));
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -191,7 +223,8 @@ public class BibliotecaActivity extends AppCompatActivity {
     private void cargar() {
         aviso.setText(R.string.catalogo_cargando);
         accion.setVisibility(View.GONE);
-        CatalogoEjercicios.cargar((ejercicios, cache, error) -> {
+        aviso.setVisibility(View.VISIBLE);
+        CatalogoEjercicios.cargarConPersonales((ejercicios, cache, error) -> {
             if (isFinishing() || isDestroyed()) return;
             if (error != 0) {
                 aviso.setText(error);
@@ -208,6 +241,9 @@ public class BibliotecaActivity extends AppCompatActivity {
     }
 
     private void mostrarCatalogo(List<EjercicioCatalogo> ejercicios) {
+        catalogo.clear();
+        grupos.clear();
+        equipos.clear();
         catalogo.addAll(ejercicios);
         if (idFicha == null || idFicha.isEmpty()) idFicha = getIntent().getStringExtra("fichaPlantilla");
         Collator orden = Collator.getInstance(new Locale("es", "ES"));
@@ -362,6 +398,7 @@ public class BibliotecaActivity extends AppCompatActivity {
         estado.putString("grupo", grupo);
         estado.putString("equipo", equipo);
         estado.putString("ficha", idFicha);
+        estado.putString("desplegado", idDesplegado);
     }
 
     @Override

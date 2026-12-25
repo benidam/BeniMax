@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="historial">Historial</string>
-    <string name="sesion_vacia">Todavía no hay series confirmadas. Si finalizas ahora, no se creará una sesión.</string>
+    <string name="sesion_vacia">Marca al menos una serie para guardar el entrenamiento en el historial.</string>
     <string name="sesion_guardada">Entrenamiento guardado en el historial</string>
     <string name="sesion_enviando">Guardando sesión…</string>
-    <string name="sesion_error">No se pudo confirmar la sesión. Las series guardadas se conservan. Comprueba la conexión y vuelve a intentarlo.</string>
-    <string name="sesion_permiso">Falta permiso para guardar la sesión en el historial. Las series confirmadas siguen guardadas en la rutina.</string>
+    <string name="sesion_error">No se pudo confirmar la sesión. Tu borrador sigue disponible. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="sesion_permiso">Falta permiso para guardar la sesión en el historial. Tu borrador sigue disponible.</string>
     <string name="sesion_conflicto">Ya existe una sesión con este identificador y datos diferentes. Se ha conservado la original.</string>
     <string name="sesion_reintentar">Reintentar guardado</string>
-    <string name="sesion_salir">Salir sin guardar la sesión</string>
-    <string name="sesion_confirmar_salida">¿Salir sin completar el guardado en el historial? Se conservarán las series ya confirmadas en la rutina.</string>
+    <string name="sesion_salir">Finalizar sin guardar</string>
+    <string name="sesion_confirmar_salida">Se descartará el entrenamiento en curso y sus series del borrador.</string>
+    <string name="sesion_confirmar_vacia">Se descartará el entrenamiento en curso.</string>
+    <string name="guardar_en_historial">Guardar en historial</string>
+    <string name="guardar_borrador_y_salir">Guardar borrador y salir</string>
     <string name="historial_semana">Esta semana</string>
     <string name="historial_lista">Entrenamientos</string>
     <string name="historial_cargas">Evolución de cargas y récords</string>

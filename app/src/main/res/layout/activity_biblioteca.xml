@@ -55,6 +55,13 @@
             android:maxLength="100"
             android:textSize="16sp" />
 
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/crearEjercicioPersonal"
+            style="@style/BotonFicha"
+            android:minHeight="48dp"
+            android:text="Crear ejercicio personal"
+            android:textColor="@color/lima" />
+
         <HorizontalScrollView
             android:id="@+id/filtrosBiblioteca"
             android:layout_width="match_parent"

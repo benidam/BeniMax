@@ -87,6 +87,75 @@ public class SesionGuardadaTest {
     }
 
     @Test
+    public void soloExportaLasSeriesMarcadasConSusUltimasCorrecciones() {
+        preparar(directo, "20");
+        directo.resolver(true, 200);
+        preparar(directo, "30");
+        directo.resolver(true, 300);
+        Entrenamiento.Ejercicio remo = directo.actual();
+        Entrenamiento.Serie primera = remo.series.get(0);
+        Entrenamiento.Serie segunda = remo.series.get(1);
+
+        assertTrue(directo.marcar(remo, primera, false));
+        assertEquals(1, directo.realizadas());
+        assertEquals(240, directo.volumen(), 0);
+        assertTrue(directo.marcar(remo, primera, true));
+        assertTrue(directo.marcar(remo, segunda, false));
+        remo.series.set(0, primera.corregir("22,5", "10", "1"));
+        assertTrue(directo.seleccionar(1));
+        assertEquals(0, directo.actual().efectivas());
+        assertTrue(directo.cerrar(1100));
+        assertEquals(1000, directo.duracion(5000));
+
+        SesionGuardada guardada = new SesionGuardada(directo.id, directo.uid,
+                SesionGuardada.documento(directo, "Torso"));
+        assertEquals(1, guardada.series.size());
+        assertEquals(0, guardada.series.get(0).posicion);
+        assertEquals(10, guardada.series.get(0).reps);
+        assertEquals(1, guardada.series.get(0).rir);
+        assertEquals(225, guardada.volumen, 0);
+    }
+
+    @Test
+    public void corregirTiempoConservaElCalentamientoYLaMarca() {
+        Entrenamiento.Ejercicio ejercicio = directo.actual();
+        ejercicio.tipo = TipoSerie.TIEMPO;
+        ejercicio.calentamiento = true;
+        ejercicio.reps = "30";
+        assertTrue(directo.prepararSerie());
+        directo.resolver(true, 300);
+        Entrenamiento.Serie serie = ejercicio.series.get(0);
+        assertTrue(directo.marcar(ejercicio, serie, false));
+
+        Entrenamiento.Serie corregida = serie.corregir("", "45", "");
+        assertEquals(TipoSerie.TIEMPO, corregida.tipo);
+        assertEquals(45, corregida.segundos);
+        assertTrue(corregida.calentamiento);
+        assertTrue(corregida.desmarcada);
+        assertThrows(IllegalArgumentException.class, () -> serie.corregir("", "0", ""));
+    }
+
+    @Test
+    public void marcarLaTerceraFilaNoRegistraLasDosAnteriores() {
+        Entrenamiento.Ejercicio remo = directo.actual();
+        preparar(directo, "22");
+        Entrenamiento.Serie tercera = directo.pendiente;
+        directo.pendiente = null;
+        remo.escribirFila(2, tercera);
+
+        assertEquals(3, remo.filasPlan());
+        assertTrue(remo.fila(0).vacia());
+        assertTrue(remo.fila(1).vacia());
+        assertFalse(directo.marcar(remo, remo.fila(0), true));
+        assertEquals(1, directo.realizadas());
+        assertTrue(directo.cerrar(1100));
+        SesionGuardada guardada = new SesionGuardada(directo.id, directo.uid,
+                SesionGuardada.documento(directo, "Torso"));
+        assertEquals(1, guardada.series.size());
+        assertEquals(22, guardada.series.get(0).peso, 0);
+    }
+
+    @Test
     public void rechazaOtraCuentaYDatosIncoherentes() {
         preparar(directo, "10");
         directo.resolver(true, 500);

@@ -21,6 +21,7 @@
             android:scaleType="fitCenter"
             android:src="@drawable/benimax_logo_alfa" />
         <LinearLayout
+            android:id="@+id/formularioAcceso"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -63,7 +64,26 @@
                 android:hint="@string/password_hint"
                 android:inputType="textPassword"
                 android:layout_marginTop="6dp"
-                android:autofillHints="password" />
+                android:autofillHints="password"
+                android:saveEnabled="false" />
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/confirmarClaveRegistro"
+                style="@style/Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:autofillHints="newPassword"
+                android:hint="@string/cuenta_confirmacion_clave"
+                android:inputType="textPassword"
+                android:saveEnabled="false"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/requisitosClaveRegistro"
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />
             <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -79,7 +99,12 @@
                 android:id="@+id/btnRegistrarse"
                 android:text="@string/register"
                 android:layout_marginTop="10dp" />
-            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnGoogle" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Continuar con Google"/>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnRecuperar"
+                style="@style/BotonFicha" android:text="@string/cuenta_recuperar"
+                android:textColor="@color/lima"/>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnGoogle" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/cuenta_google"/>
         </LinearLayout>
+        <include layout="@layout/panel_verificacion_cuenta" />
+        <include layout="@layout/estado_operacion_cuenta" />
     </LinearLayout>
 </ScrollView>

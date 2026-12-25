@@ -3,9 +3,15 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_routine"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     android:padding="12dp">
+
+    <LinearLayout
+        android:id="@+id/cabeceraEjercicioBiblioteca"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:foreground="?attr/selectableItemBackground">
 
     <FrameLayout
         android:layout_width="96dp"
@@ -49,10 +55,51 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textSize="14sp" />
+
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/flechaEjercicioBiblioteca"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:padding="6dp"
+        android:rotation="90"
+        android:src="@drawable/ic_arrow"
+        android:tint="@color/lima"
+        android:importantForAccessibility="no" />
 
     <ImageButton
         android:id="@+id/favoritoLista"
         style="@style/CorazonBiblioteca"
         android:focusable="false" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/desplegableEjercicioBiblioteca"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/guiaEjercicioBiblioteca"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="4dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/videoDesdeBiblioteca"
+            style="@style/BotonFicha"
+            android:minHeight="48dp"
+            android:text="@string/ver_youtube"
+            android:textColor="@color/lima" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/abrirFichaLista"
+            style="@style/BotonFicha"
+            android:minHeight="48dp"
+            android:text="@string/abrir_ficha_ejercicio" />
+    </LinearLayout>
 </LinearLayout>

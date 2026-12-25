@@ -1,11 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/pantallasEntreno"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/canvas"
+    android:orientation="vertical"
     android:fitsSystemWindows="true">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp">
+
+        <Chronometer
+            android:id="@+id/tiempoEntrenando"
+            style="@style/BodyText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:format="@string/tiempo_entrenando"
+            android:textColor="@color/lima"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/volverListaEntreno"
+            style="@style/Outline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/lista_ejercicios_entreno"
+            android:visibility="gone" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/finalizarDesdeLista"
+            style="@style/Outline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/finalizar_desde_lista"
+            android:textColor="@color/lima" />
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/descansoDesdeLista"
+        style="@style/BotonFicha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:textColor="@color/lima"
+        android:visibility="gone" />
+
+    <ViewFlipper
+        android:id="@+id/pantallasEntreno"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+    <include layout="@layout/entrenamiento_lista" />
     <include layout="@layout/activity_entrenamiento" />
 
     <ScrollView
@@ -73,11 +125,19 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:backgroundTint="@color/lima"
-                android:text="@string/salir_entreno" />
+                android:text="@string/guardar_en_historial" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSalirSinHistorial"
+                style="@style/Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/sesion_salir" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/guardarSalida" style="@style/BotonFicha"
-                android:text="@string/guardar_salida" />
+                android:text="@string/guardar_borrador_y_salir" />
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnContinuarEntreno"
                 style="@style/Outline"
@@ -86,14 +146,7 @@
                 android:layout_marginTop="10dp"
                 android:text="@string/continuar_entreno" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnSalirSinHistorial"
-                style="@style/Outline"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="@string/sesion_salir"
-                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
-</ViewFlipper>
+    </ViewFlipper>
+</LinearLayout>

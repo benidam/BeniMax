@@ -9,8 +9,10 @@
     <string name="sin_resultados">No hay ejercicios con esos criterios.</string>
     <string name="limpiar_filtros">Limpiar búsqueda y filtros</string>
     <string name="ficha_titulo">Ficha del ejercicio</string>
+    <string name="abrir_ficha_ejercicio">Ver ficha</string>
+    <string name="abrir_ficha_nombre">Ver ficha de %1$s</string>
     <string name="musculos_ficha">Músculos implicados</string>
-    <string name="ejecucion_ficha">Ejecución</string>
+    <string name="ejecucion_ficha">Guía de ejecución</string>
     <string name="ficha_sin_datos">Este ejercicio aún no tiene una descripción en el catálogo.</string>
     <string name="ver_youtube">Ver demostración</string>
     <string name="ver_video">Ver vídeo de BeniMax</string>

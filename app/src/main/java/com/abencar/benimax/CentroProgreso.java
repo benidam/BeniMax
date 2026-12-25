@@ -46,7 +46,7 @@ final class CentroProgreso {
         total.setOnClickListener(v -> { if (!listo()) historial.cargar(); });
         historial.mensaje.observe(pantalla, estado -> actualizar());
         if (historial.mensaje.getValue() == null) historial.cargar();
-        CatalogoEjercicios.cargar((lista, cache, error) -> {
+        CatalogoEjercicios.cargarConPersonales((lista, cache, error) -> {
             if (!historial.esTitular() || pantalla.isDestroyed()) return;
             for (EjercicioCatalogo e : lista) grupos.put(e.nombre, e.grupo);
             actualizar();

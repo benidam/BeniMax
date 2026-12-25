@@ -1,0 +1,221 @@
+{
+  "bm11_rueda_abdominal": {
+    "nombre": "Rueda Abdominal de Rodillas",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Rueda abdominal",
+    "musculos": [
+      "Recto abdominal",
+      "oblicuos"
+    ],
+    "musculosSecundarios": [
+      "Dorsales",
+      "deltoides"
+    ],
+    "descripcion": "Ejercicio de estabilidad del tronco con desplazamiento de la rueda.",
+    "instrucciones": [
+      "1. Arrodíllate con la rueda debajo de los hombros.",
+      "2. Rueda hacia delante lo que puedas sin arquear la espalda.",
+      "3. Vuelve acercando la rueda a las rodillas."
+    ],
+    "consejos": "Empieza con un recorrido corto y amplíalo cuando puedas controlar la vuelta.",
+    "erroresHabituales": "Dejar caer la cadera o impulsar el regreso con un tirón.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PK4n7qJpOhM"
+  },
+  "bm11_rodillas_colgado": {
+    "nombre": "Elevación de Rodillas Colgado",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Barra de dominadas",
+    "musculos": [
+      "Recto abdominal",
+      "flexores de cadera"
+    ],
+    "musculosSecundarios": [
+      "Oblicuos",
+      "musculatura del agarre"
+    ],
+    "descripcion": "Elevación de rodillas desde una posición suspendida.",
+    "instrucciones": [
+      "1. Cuélgate de la barra y deja que las piernas se estabilicen.",
+      "2. Lleva las rodillas hacia el pecho inclinando ligeramente la pelvis.",
+      "3. Baja despacio hasta recuperar la posición inicial."
+    ],
+    "consejos": "Mantén el balanceo al mínimo y exhala al elevar las rodillas.",
+    "erroresHabituales": "Tomar impulso con las piernas o soltar la bajada de golpe.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=O7iDA3ory-w"
+  },
+  "bm11_plancha_lateral_descensos": {
+    "nombre": "Plancha Lateral con Descenso de Cadera",
+    "grupoMuscular": "Abdomen",
+    "equipamiento": "Peso corporal",
+    "musculos": [
+      "Oblicuos"
+    ],
+    "musculosSecundarios": [
+      "Glúteo medio",
+      "deltoides"
+    ],
+    "descripcion": "Variante dinámica de la plancha lateral.",
+    "instrucciones": [
+      "1. Apoya el antebrazo con el codo debajo del hombro.",
+      "2. Baja la cadera de forma controlada y elévala hasta alinear el tronco.",
+      "3. Completa el lado y repite con el otro."
+    ],
+    "consejos": "Usa las rodillas como apoyo si necesitas acortar la palanca.",
+    "erroresHabituales": "Rotar el pecho hacia el suelo al bajar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=BWQRVB4LyFI"
+  },
+  "bm11_remo_sentado_polea": {
+    "nombre": "Remo Sentado en Polea",
+    "grupoMuscular": "Espalda",
+    "equipamiento": "Polea baja",
+    "musculos": [
+      "Dorsal ancho",
+      "romboides",
+      "trapecio medio"
+    ],
+    "musculosSecundarios": [
+      "Bíceps",
+      "deltoides posterior"
+    ],
+    "descripcion": "Tracción horizontal bilateral sentado en una polea baja.",
+    "instrucciones": [
+      "1. Apoya los pies y sujeta el agarre con los brazos extendidos.",
+      "2. Lleva los codos hacia atrás y acerca el agarre al abdomen.",
+      "3. Devuelve el agarre despacio manteniendo el torso estable."
+    ],
+    "consejos": "Deja que los brazos se extiendan sin tirar de la espalda baja.",
+    "erroresHabituales": "Balancearse hacia atrás o encoger los hombros.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=lJoozxC0Rns"
+  },
+  "bm11_step_up_mancuernas": {
+    "nombre": "Subida al Cajón con Mancuernas",
+    "grupoMuscular": "Cuádriceps",
+    "equipamiento": "Mancuernas y cajón",
+    "musculos": [
+      "Cuádriceps",
+      "glúteo mayor"
+    ],
+    "musculosSecundarios": [
+      "Isquiotibiales",
+      "glúteo medio"
+    ],
+    "descripcion": "Subida unilateral a una plataforma estable.",
+    "instrucciones": [
+      "1. Coloca un pie entero en el cajón y deja las mancuernas a los lados.",
+      "2. Empuja con el pie de arriba hasta ponerte de pie sobre la plataforma.",
+      "3. Baja con control y vuelve a colocar el pie para la siguiente repetición."
+    ],
+    "consejos": "Escoge una altura que puedas subir sin impulsarte con la pierna de abajo.",
+    "erroresHabituales": "Apoyar solo la punta en el cajón o dejar caer la rodilla hacia dentro.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=DxUNi119Qzs"
+  },
+  "bm11_paseo_granjero": {
+    "nombre": "Paseo del Granjero con Mancuernas",
+    "grupoMuscular": "Trapecio",
+    "equipamiento": "Mancuernas",
+    "musculos": [
+      "Trapecio",
+      "flexores del antebrazo"
+    ],
+    "musculosSecundarios": [
+      "Abdominales",
+      "glúteos"
+    ],
+    "descripcion": "Caminata con una carga en cada mano.",
+    "instrucciones": [
+      "1. Levanta ambas mancuernas y colócalas a los lados.",
+      "2. Avanza con pasos cortos, manteniendo el tronco erguido.",
+      "3. Detente antes de bajar las mancuernas con control."
+    ],
+    "consejos": "Despeja el recorrido y elige una carga que te permita caminar sin inclinarte.",
+    "erroresHabituales": "Apresurar el paso o dejar que las mancuernas golpeen las piernas.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=7mzKcADa46c"
+  },
+  "bm11_press_landmine": {
+    "nombre": "Press Landmine con una Rodilla Apoyada",
+    "grupoMuscular": "Hombros",
+    "equipamiento": "Barra y anclaje landmine",
+    "musculos": [
+      "Deltoides anterior",
+      "tríceps"
+    ],
+    "musculosSecundarios": [
+      "Pectoral superior",
+      "abdominales"
+    ],
+    "descripcion": "Empuje unilateral en diagonal con una barra anclada.",
+    "instrucciones": [
+      "1. Arrodíllate sobre una rodilla y lleva el extremo de la barra al hombro del lado que presiona.",
+      "2. Empuja la barra hacia delante y arriba.",
+      "3. Vuelve al hombro de manera controlada y cambia de lado."
+    ],
+    "consejos": "Mantén la pelvis estable y ajusta la distancia al anclaje antes de empezar.",
+    "erroresHabituales": "Girar el tronco o arquear la espalda para terminar el empuje.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=BQE4_5yTVf8"
+  },
+  "bm11_puente_gluteos_una_pierna": {
+    "nombre": "Puente de Glúteos a una Pierna",
+    "grupoMuscular": "Glúteos",
+    "equipamiento": "Peso corporal",
+    "musculos": [
+      "Glúteo mayor"
+    ],
+    "musculosSecundarios": [
+      "Isquiotibiales",
+      "abdominales"
+    ],
+    "descripcion": "Extensión de cadera tumbado con un solo pie apoyado.",
+    "instrucciones": [
+      "1. Túmbate boca arriba con un pie plano y el otro separado del suelo.",
+      "2. Empuja con el pie apoyado y eleva la pelvis manteniendo ambos lados a la misma altura.",
+      "3. Baja despacio y repite antes de cambiar de pierna."
+    ],
+    "consejos": "Detén la subida cuando alineas hombros, cadera y rodilla de apoyo.",
+    "erroresHabituales": "Girar la pelvis o subir a costa de arquear la zona lumbar.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=_K_di6h2-Wg"
+  },
+  "bm11_flexiones_inclinadas": {
+    "nombre": "Flexiones Inclinadas con Manos Elevadas",
+    "grupoMuscular": "Pecho",
+    "equipamiento": "Banco o soporte estable",
+    "musculos": [
+      "Pectoral mayor",
+      "tríceps"
+    ],
+    "musculosSecundarios": [
+      "Deltoides anterior",
+      "abdominales"
+    ],
+    "descripcion": "Empuje con el peso corporal y las manos sobre un apoyo elevado.",
+    "instrucciones": [
+      "1. Apoya las manos en un soporte firme y lleva los pies hacia atrás.",
+      "2. Dobla los codos y acerca el pecho al apoyo manteniendo el tronco alineado.",
+      "3. Empuja hasta volver a la posición inicial."
+    ],
+    "consejos": "Un apoyo más alto reduce la dificultad.",
+    "erroresHabituales": "Dejar caer la cadera o usar un soporte que se pueda mover.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=yAbg3_pJKvw"
+  },
+  "bm11_dominadas_asistidas_maquina": {
+    "nombre": "Dominadas Asistidas en Máquina",
+    "grupoMuscular": "Espalda",
+    "equipamiento": "Máquina de dominadas asistidas",
+    "musculos": [
+      "Dorsal ancho",
+      "bíceps"
+    ],
+    "musculosSecundarios": [
+      "Trapecio medio",
+      "romboides"
+    ],
+    "descripcion": "Tracción vertical con contrapeso de asistencia.",
+    "instrucciones": [
+      "1. Selecciona la asistencia y sube con cuidado al apoyo de la máquina.",
+      "2. Tira de los codos hacia abajo hasta acercar el pecho a la barra.",
+      "3. Desciende despacio sin perder la tensión y baja de la máquina con control."
+    ],
+    "consejos": "En una máquina de contrapeso, más peso seleccionado suele dar más asistencia.",
+    "erroresHabituales": "Usar rebotes en la plataforma o soltarla de golpe.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=wFj808u2HWU"
+  }
+}

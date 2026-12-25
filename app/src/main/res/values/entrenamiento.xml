@@ -18,6 +18,7 @@
     <string name="posicion">Ejercicio %1$d de %2$d</string>
     <string name="serie_actual">Serie %1$d de %2$d</string>
     <string name="progreso_entreno">Series realizadas %1$d/%2$d\nSeries restantes %3$d · Ejercicios restantes %4$d</string>
+    <string name="progreso_lista_entreno">%1$d/%2$d series · %3$d ejercicios pendientes</string>
     <string name="serie_detalle">%1$d.  %2$s kg × %3$d · RIR %4$d</string>
     <string name="fin_descanso">¡Descanso terminado!</string>
     <string name="error_serie">Revisa el peso, las repeticiones y el RIR. Las repeticiones deben ser mayores que cero.</string>
@@ -42,4 +43,24 @@
     <string name="objetivo_plan">Objetivo · %1$s</string>
     <string name="series_completas">%1$d de %1$d series completadas</string>
     <string name="confirmacion_desconocida">Se interrumpió el guardado. No se pudo verificar la última serie.</string>
+    <string name="tiempo_entrenando">Tiempo · %s</string>
+    <string name="lista_ejercicios_entreno">Ejercicios</string>
+    <string name="ejercicio_en_lista">%1$s\n%2$d/%3$d series efectivas</string>
+    <string name="marcar_serie">Marcar serie</string>
+    <string name="marcar_serie_descanso">Marcar serie e iniciar descanso</string>
+    <string name="editar_serie_numero">Editar serie %1$d · %2$s</string>
+    <string name="limite_series_marcadas">Desmarca una serie efectiva o aumenta el objetivo para volver a marcar esta.</string>
+    <string name="error_borrador_entreno">No se pudo guardar el borrador local.</string>
+    <string name="finalizar_desde_lista">Finalizar</string>
+    <string name="anadir_serie_entreno">+ Añadir serie</string>
+    <string name="opciones_ejercicio_entreno">Opciones de %1$s</string>
+    <string name="objetivo_tarjeta_entreno">%1$d de %2$d series · %3$d s descanso</string>
+    <string name="cabecera_serie_entreno">Serie</string>
+    <string name="cabecera_previo_entreno">Previo</string>
+    <string name="cabecera_segundos_entreno">Seg.</string>
+    <string name="marca_serie_entreno">Serie %1$s · %2$s</string>
+    <string name="celda_serie_entreno">%1$s, serie %2$s de %3$s, %4$s. Toca para editar.</string>
+    <string name="descanso_desde_lista">Descanso · %1$s</string>
+    <string name="previo_peso_entreno">%1$s × %2$d</string>
+    <string name="serie_con_reloj_activo">Deja que termine el reloj de la serie o deténlo antes de marcarla.</string>
 </resources>

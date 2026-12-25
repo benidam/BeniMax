@@ -101,7 +101,7 @@ public class CrearRutinaActivity extends AppCompatActivity {
         estadoCatalogo.setText(R.string.catalogo_cargando);
         estadoCatalogo.setVisibility(View.VISIBLE);
 
-        CatalogoEjercicios.cargar((ejercicios, desdeCache, error) -> {
+        CatalogoEjercicios.cargarConPersonales((ejercicios, desdeCache, error) -> {
             if (isFinishing() || isDestroyed()) return;
             if (error != 0) {
                 permitirReintento(error);

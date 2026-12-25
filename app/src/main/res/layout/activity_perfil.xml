@@ -3,14 +3,44 @@
     android:background="@color/canvas" android:fitsSystemWindows="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="20dp">
-        <ImageView android:layout_width="104dp" android:layout_height="80dp" android:layout_gravity="center_horizontal" android:scaleType="fitCenter" android:src="@drawable/benimax_logo_alfa" android:contentDescription="BeniMax" />
         <TextView android:id="@+id/tituloPerfil" style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Mi perfil" />
-        <TextView android:id="@+id/avatar" android:layout_width="72dp" android:layout_height="72dp"
-            android:layout_marginTop="16dp" android:gravity="center" android:textSize="26sp"
-            android:background="@drawable/bg_primary" android:textColor="@color/canvas" android:textStyle="bold"/>
-        <TextView android:id="@+id/correo" style="@style/BodyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"  />
-        <androidx.appcompat.widget.AppCompatButton android:id="@+id/cambiarCorreo" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Cambiar correo" />
-        <EditText android:id="@+id/nombrePerfil" style="@style/Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="Nombre" android:inputType="textPersonName" android:maxLength="80" />
+        <LinearLayout style="@style/Panel"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <FrameLayout android:layout_width="72dp" android:layout_height="72dp"
+                    android:background="@drawable/bg_primary" android:clipToOutline="true">
+                    <TextView android:id="@+id/avatar" android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:gravity="center" android:textSize="26sp"
+                        android:textColor="@color/canvas" android:textStyle="bold"/>
+                    <ImageView android:id="@+id/fotoPerfil" android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:scaleType="centerCrop"
+                        android:contentDescription="Foto de perfil" android:visibility="gone" />
+                </FrameLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/correo" style="@style/BodyText"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <TextView android:id="@+id/estadoCorreoPerfil" style="@style/BodyText"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textSize="13sp" android:textColor="@color/lima" android:visibility="gone" />
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/elegirFotoPerfil"
+                        style="@style/Outline" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:minHeight="48dp" android:text="Foto de perfil"/>
+                </LinearLayout>
+            </LinearLayout>
+            <EditText android:id="@+id/nombrePerfil" style="@style/Input" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Nombre"
+                android:inputType="textPersonName" android:maxLength="80" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/cambiarCorreo" style="@style/Outline"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:text="Cambiar correo" />
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/calcularCalorias" style="@style/BotonFicha"
+            android:text="Calculadora de calorías" android:textColor="@color/lima" />
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/verAmigos" style="@style/BotonFicha"
+            android:text="Amigos" android:textColor="@color/lima" />
         <LinearLayout style="@style/Panel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp">
             <TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PESO CORPORAL"/>
             <TextView android:id="@+id/pesoPerfilActual" style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Consultando…" android:textColor="@color/lima"/>

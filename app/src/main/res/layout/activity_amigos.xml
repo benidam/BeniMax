@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <ImageButton android:id="@+id/volverAmigos" style="@style/VolverBiblioteca"/>
+            <TextView style="@style/ScreenTitle" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Amigos" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Panel"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/generarCodigoAmigos"
+                style="@style/Outline" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Generar mi código" />
+            <TextView android:id="@+id/codigoAmigos" style="@style/DatoFicha"
+                android:textIsSelectable="true" android:visibility="gone" android:textColor="@color/lima" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/compartirCodigoAmigos"
+                style="@style/BotonFicha" android:text="Compartir código" android:visibility="gone" />
+            <EditText android:id="@+id/entradaCodigoAmigos" style="@style/Input"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:hint="Código de un amigo"
+                android:inputType="textVisiblePassword" android:maxLength="64" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/enviarAmistad"
+                style="@style/Action" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:backgroundTint="@color/lima" android:text="Buscar amigo" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/estadoAmigos" style="@style/DatoFicha" android:accessibilityLiveRegion="polite" />
+        <LinearLayout android:id="@+id/listadoAmigos" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

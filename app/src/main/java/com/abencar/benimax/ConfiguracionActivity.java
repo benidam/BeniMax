@@ -4,10 +4,14 @@ import android.content.*;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.view.View;
 import android.widget.*;
 import androidx.appcompat.app.*;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.activity.OnBackPressedCallback;
+import androidx.lifecycle.ViewModelProvider;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -15,19 +19,96 @@ import java.util.*;
 
 public class ConfiguracionActivity extends AppCompatActivity {
     private String uid;
+    private OperacionesCuenta operaciones;
+    private VistaCuenta vista;
     private final ActivityResultLauncher<String[]> archivo=registerForActivityResult(new ActivityResultContracts.OpenDocument(),uri->{if(uri!=null)leer(uri);});
     @Override public void onCreate(Bundle b){
         super.onCreate(b);FirebaseUser u=FirebaseAuth.getInstance().getCurrentUser();if(u==null){finish();return;}uid=u.getUid();
         setContentView(R.layout.activity_configuracion);
-        ((TextView)findViewById(R.id.cuentaActual)).setText(u.getEmail());
+        operaciones = new ViewModelProvider(this).get(OperacionesCuenta.class);
+        vista = new VistaCuenta(this);
+        mostrarCuenta(u);
+        findViewById(R.id.cambiarClaveConfig).setOnClickListener(v -> cambiarClave());
+        findViewById(R.id.reenviarVerificacion).setOnClickListener(v -> vista.reenviar(operaciones, usuario()));
+        findViewById(R.id.comprobarVerificacion).setOnClickListener(v -> operaciones.comprobar(usuario()));
+        operaciones.estado().observe(this, this::mostrarOperacion);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                if (!operaciones.ocupado()) finish();
+            }
+        });
         findViewById(R.id.volverConfig).setOnClickListener(v->finish());
         findViewById(R.id.notificacionesConfig).setOnClickListener(v->startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName())));
         findViewById(R.id.instagramConfig).setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.instagram.com/benimax.app/")));}catch(ActivityNotFoundException e){mensaje("No hay navegador disponible");}});
         findViewById(R.id.importarConfig).setOnClickListener(v->archivo.launch(new String[]{"application/json","text/plain","application/octet-stream"}));
         findViewById(R.id.salirConfig).setOnClickListener(v->new AlertDialog.Builder(this).setTitle("Cerrar sesión").setMessage("Tus rutinas y sesiones guardadas se conservan.").setNegativeButton("Cancelar",null).setPositiveButton("Cerrar sesión",(d,i)->{
+            if (operaciones.ocupado()) return;
             FirebaseAuth.getInstance().signOut();
             startActivity(new Intent(this,LoginActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK));finish();
         }).show());
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        FirebaseUser usuario = usuario();
+        if (usuario == null) { finish(); return; }
+        mostrarCuenta(usuario);
+    }
+
+    private FirebaseUser usuario() {
+        FirebaseUser usuario = FirebaseAuth.getInstance().getCurrentUser();
+        return usuario != null && usuario.getUid().equals(uid) ? usuario : null;
+    }
+
+    private void mostrarCuenta(FirebaseUser usuario) {
+        ((TextView) findViewById(R.id.cuentaActual)).setText(usuario.getEmail());
+        boolean conClave = OperacionesCuenta.conClave(usuario);
+        boolean ocupado = operaciones.ocupado();
+        vista.verificacion(usuario, conClave, ocupado);
+        View cambiar = findViewById(R.id.cambiarClaveConfig);
+        cambiar.setVisibility(conClave ? View.VISIBLE : View.GONE);
+        cambiar.setEnabled(!ocupado);
+        findViewById(R.id.salirConfig).setEnabled(!ocupado);
+        findViewById(R.id.volverConfig).setEnabled(!ocupado);
+    }
+
+    private void mostrarOperacion(OperacionesCuenta.Estado estado) {
+        FirebaseUser usuario = usuario();
+        if (usuario == null) { finish(); return; }
+        mostrarCuenta(usuario);
+        if (estado == null) { vista.mensaje(0); return; }
+        if (estado.cargando) { vista.carga(estado.accion); return; }
+        if (estado.accion == OperacionesCuenta.Accion.CAMBIAR) {
+            vista.mensaje(estado.error == null ? R.string.cuenta_clave_cambiada
+                    : ErroresCuenta.mensaje(estado.error, estado.accion));
+            return;
+        }
+        vista.resultadoVerificacion(estado, usuario);
+    }
+
+    private void cambiarClave() {
+        FirebaseUser usuario = usuario();
+        if (operaciones.ocupado() || !OperacionesCuenta.conClave(usuario)) return;
+        View formulario = getLayoutInflater().inflate(R.layout.dialogo_cambiar_clave, null);
+        EditText actual = formulario.findViewById(R.id.claveActual);
+        EditText nueva = formulario.findViewById(R.id.claveNueva);
+        EditText confirmacion = formulario.findViewById(R.id.claveRepetida);
+        ((TextView) formulario.findViewById(R.id.requisitosCambioClave)).setText(vista.requisitosClave());
+        AlertDialog dialogo = new MaterialAlertDialogBuilder(this).setTitle(R.string.cuenta_cambiar_clave)
+                .setView(formulario).setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.cuenta_cambiar_clave, null).show();
+        dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (operaciones.ocupado() || usuario() == null) return;
+            String anterior = actual.getText().toString();
+            String siguiente = nueva.getText().toString();
+            if (!vista.requerido(actual, anterior.isEmpty() ? R.string.cuenta_clave_requerida : 0)
+                    || !vista.requerido(nueva, ValidacionCuenta.errorCambio(anterior, siguiente))
+                    || !vista.requerido(confirmacion, ValidacionCuenta.errorConfirmacion(siguiente, confirmacion.getText().toString()))) {
+                return;
+            }
+            dialogo.dismiss();
+            operaciones.cambiar(usuario, anterior, siguiente);
+        });
     }
     private void leer(Uri uri){
         if(!uid.equals(FirebaseAuth.getInstance().getUid()))return;

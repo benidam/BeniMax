@@ -81,21 +81,37 @@ public class RegistroSeries extends ViewModel {
         });
     }
 
-    void guardar() {
+    boolean guardarEnBorrador() {
         Entrenamiento sesion = entrenamiento;
         if (!sesion.uid.equals(FirebaseAuth.getInstance().getUid())) {
-            resolver(false);
-            return;
+            sesion.pendiente = null;
+            return false;
         }
-        if (!persistir()) { resolver(false); return; }
-        Entrenamiento.Serie serie = sesion.pendiente;
-        Map<String, Object> datos = datosSerie(sesion, serie);
+        Entrenamiento.Ejercicio ejercicio = sesion.actual();
+        String peso = ejercicio.peso, reps = ejercicio.reps, rir = ejercicio.rir;
+        Entrenamiento.Descanso descansoAnterior = sesion.descanso;
+        int hueco = -1;
+        Entrenamiento.Serie vacia = null;
+        if (!sesion.pendiente.calentamiento) {
+            for (int i = 0; i < ejercicio.series.size(); i++) {
+                if (!ejercicio.series.get(i).vacia()) continue;
+                hueco = i;
+                vacia = ejercicio.series.get(i);
+                break;
+            }
+        }
+        sesion.descanso = new Entrenamiento.Descanso();
+        sesion.resolver(true, SystemClock.elapsedRealtime());
+        if (hueco >= 0) ejercicio.series.set(hueco, ejercicio.series.remove(ejercicio.series.size() - 1));
+        if (persistir()) return true;
 
-        // La misma ruta admite las series antiguas y los dos formatos nuevos.
-        FirebaseFirestore.getInstance().collection("usuarios").document(sesion.uid)
-                .collection("rutinas").document(sesion.rutinaId)
-                .collection("series").document(sesion.claveSerie()).set(datos)
-                .addOnCompleteListener(tarea -> resolver(tarea.isSuccessful()));
+        if (hueco >= 0) ejercicio.series.set(hueco, vacia);
+        else ejercicio.series.remove(ejercicio.series.size() - 1);
+        ejercicio.peso = peso;
+        ejercicio.reps = reps;
+        ejercicio.rir = rir;
+        sesion.descanso = descansoAnterior;
+        return false;
     }
 
     private void resolver(boolean exito) {

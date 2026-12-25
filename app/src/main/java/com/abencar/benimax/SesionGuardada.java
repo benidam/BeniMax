@@ -30,6 +30,7 @@ final class SesionGuardada {
         for (int i = 0; i < sesion.ejercicios.size(); i++) {
             Entrenamiento.Ejercicio ejercicio = sesion.ejercicios.get(i);
             for (Entrenamiento.Serie serie : ejercicio.series) {
+                if (serie.desmarcada) continue;
                 Map<String, Object> fila = new HashMap<>();
                 fila.put("posicion", (long) i);
                 fila.put("ejercicio", serie.ejercicioReal == null ? ejercicio.nombre : serie.ejercicioReal);
