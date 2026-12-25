@@ -14,22 +14,35 @@ final class Entrenamiento implements Serializable {
     Rutina plan;
     long inicio;
     private long ultimoReloj, ultimaFecha;
+    private int arranque;
 
     void guardarReloj(long ahora, long fecha) {
         ultimoReloj = ahora;
         ultimaFecha = fecha;
     }
 
+    void guardarReloj(long ahora, long fecha, int arranque) {
+        guardarReloj(ahora, fecha);
+        this.arranque = arranque;
+    }
+
     void ajustarReloj(long ahora, long fecha) {
-        // Si el teléfono se reinició, elapsedRealtime comienza de nuevo desde cero.
-        if (ultimaFecha == 0 || Math.abs((fecha - ultimaFecha) - (ahora - ultimoReloj)) < 3000) return;
+        ajustarReloj(ahora, fecha, 0);
+    }
+
+    void ajustarReloj(long ahora, long fecha, int arranqueActual) {
+        if (ultimaFecha == 0) return;
+        boolean mismoArranque = arranque != 0 && arranqueActual != 0
+                ? arranque == arranqueActual
+                : Math.abs((fecha - ultimaFecha) - (ahora - ultimoReloj)) < 3000;
+        if (mismoArranque) return;
         long fuera = Math.max(0, fecha - ultimaFecha);
         inicio = ahora - (ultimoReloj - inicio) - fuera;
         if (descanso.activo()) descanso.iniciar(Math.max(0, descanso.restante(ultimoReloj) - fuera), ahora);
         for (Ejercicio e : ejercicios) {
             if (e.finTrabajo != 0) e.finTrabajo = ahora + Math.max(0, e.restanteTrabajo(ultimoReloj) - fuera);
         }
-        guardarReloj(ahora, fecha);
+        guardarReloj(ahora, fecha, arranqueActual);
     }
     // El reloj del dispositivo da la fecha. El reloj monotónico mide el tiempo transcurrido.
     final long fechaInicio = System.currentTimeMillis();
@@ -307,6 +320,8 @@ final class Entrenamiento implements Serializable {
             return fin != 0;
         }
 
+        long vencimiento() { return fin; }
+
         long restante(long ahora) {
             return activo() ? Math.max(0, fin - ahora) : pausa;
         }
@@ -319,6 +334,12 @@ final class Entrenamiento implements Serializable {
         void ampliar(long ahora) {
             if (pausa > 0) pausa += 30000;
             else iniciar(restante(ahora) + 30000, ahora);
+        }
+
+        void reducir(long ahora) {
+            long tiempo = Math.max(0, restante(ahora) - 30000);
+            if (activo()) iniciar(tiempo, ahora);
+            else pausa = tiempo;
         }
 
         void saltar() {

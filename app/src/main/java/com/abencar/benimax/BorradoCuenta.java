@@ -61,6 +61,7 @@ final class BorradoCuenta {
     }
 
     private static Task<Boolean> limpiarDispositivo(Context contexto, String uid) {
+        AvisosDescanso.cancelar(contexto, uid);
         SharedPreferences perfil = contexto.getSharedPreferences("perfil", Context.MODE_PRIVATE);
         SharedPreferences.Editor borrar = perfil.edit();
         for (String clave : perfil.getAll().keySet()) {

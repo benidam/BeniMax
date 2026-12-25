@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         if (!indicadorInicializado) {
+            AvisosDescanso.vigilarCuenta(this);
             new AvisoSincronizacion(this, findViewById(R.id.sincronizacionInicio), usuario.getUid());
             indicadorInicializado = true;
         }
@@ -64,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
         android.widget.Button retomar = findViewById(R.id.retomar);
         retomar.setVisibility(pendiente == null ? View.GONE : View.VISIBLE);
         if (pendiente != null) {
+            AvisosDescanso.actualizar(this, pendiente);
             Entrenamiento borrador = pendiente;
             retomar.setText(getString(R.string.continuar_sesion) + " · " + pendiente.plan.nombre);
             retomar.setOnClickListener(v -> startActivity(new Intent(this, EntrenamientoActivity.class)

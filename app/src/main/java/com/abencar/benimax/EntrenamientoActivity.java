@@ -1,5 +1,6 @@
 package com.abencar.benimax;
 
+import android.content.Intent;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.os.Bundle;
@@ -52,6 +53,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
     private Chronometer tiempoEntrenando;
     private Button guardar, pausa;
     private CountDownTimer contador;
+    private boolean visible;
     private String nombreRutina;
     private ViewFlipper pantallas;
     private ListaEjerciciosEntreno listaEntreno;
@@ -61,6 +63,13 @@ public class EntrenamientoActivity extends AppCompatActivity {
         super.onCreate(estado);
         String uid = FirebaseAuth.getInstance().getUid();
         Rutina plan = (Rutina) getIntent().getSerializableExtra(Rutina.EXTRA);
+        String cuentaAviso = getIntent().getStringExtra(AvisosDescanso.CUENTA);
+        if (cuentaAviso != null && cuentaAviso.equals(uid)) {
+            Entrenamiento borrador = new BorradorEntreno(this, uid).leer();
+            if (borrador != null && borrador.id.equals(getIntent().getStringExtra(AvisosDescanso.RETOMAR))) {
+                plan = borrador.plan;
+            }
+        }
         if (uid == null || plan == null || !uid.equals(plan.uid) || !plan.sePuedeEntrenar()) {
             cerrarPorSesion();
             return;
@@ -71,7 +80,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         boolean recuperarSerie = false;
         if (registro.entrenamiento == null) {
             Entrenamiento anterior = registro.archivo.leer();
-            String solicitado = getIntent().getStringExtra("retomar");
+            String solicitado = getIntent().getStringExtra(AvisosDescanso.RETOMAR);
             if (estado != null && estado.getString(ID_ESTADO) != null) solicitado = estado.getString(ID_ESTADO);
             if (anterior != null && new ColaSesiones(this, uid).contiene(anterior.id)) {
                 registro.archivo.retirar(anterior.id);
@@ -160,6 +169,13 @@ public class EntrenamientoActivity extends AppCompatActivity {
         finish();
     }
 
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (sesion != null && sesion.uid.equals(intent.getStringExtra(AvisosDescanso.CUENTA))
+                && sesion.id.equals(intent.getStringExtra(AvisosDescanso.RETOMAR))
+                && sesion.uid.equals(FirebaseAuth.getInstance().getUid())) actualizarReloj();
+    }
+
     private void configurarBotones() {
         guardar.setOnClickListener(v -> guardarSerie());
         findViewById(R.id.volverListaEntreno).setOnClickListener(v -> continuar());
@@ -191,6 +207,13 @@ public class EntrenamientoActivity extends AppCompatActivity {
             sesion.descanso.ampliar(ahora());
             actualizarReloj();
         });
+        findViewById(R.id.btnMenosTiempo).setOnClickListener(v -> {
+            sesion.descanso.reducir(ahora());
+            actualizarReloj();
+        });
+        findViewById(R.id.habilitarAvisosDescanso).setOnClickListener(v ->
+                startActivity(new Intent(this, ConfiguracionActivity.class)
+                        .putExtra(ConfiguracionActivity.AVISOS_DESCANSO, true)));
         findViewById(R.id.btnSaltar).setOnClickListener(v -> {
             sesion.descanso.saltar();
             actualizarReloj();
@@ -689,7 +712,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         long ms = e.restanteTrabajo(ahora());
         if (e.finTrabajo != 0 && ms == 0) {
             e.finTrabajo = 0;
-            avisar();
+            avisarFinSerie();
             Toast.makeText(this, "Tiempo cumplido. Confirma los segundos realizados.", Toast.LENGTH_SHORT).show();
         }
         boolean marcha = e.finTrabajo != 0;
@@ -731,7 +754,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
     private void alternarDescanso() {
         long instante = ahora();
         Entrenamiento.Descanso descanso = sesion.descanso;
-        if (descanso.activo()) {
+        if (descanso.activo() && descanso.restante(instante) > 0) {
             descanso.pausar(instante);
         } else {
             long tiempo = descanso.restante(instante);
@@ -746,11 +769,11 @@ public class EntrenamientoActivity extends AppCompatActivity {
 
     private void actualizarReloj() {
         if (contador != null) contador.cancel();
-        persistir();
+        if (persistir()) AvisosDescanso.actualizar(this, sesion);
         if (sesion.fechaFin != 0) return;
         Entrenamiento.Descanso descanso = sesion.descanso;
         long restante = descanso.restante(ahora());
-        boolean activo = descanso.activo();
+        boolean activo = descanso.activo() && restante > 0;
         int segundos = sesion.actual().segundos;
         TextView estado = findViewById(R.id.estadoDescanso);
         if (activo) {
@@ -759,6 +782,9 @@ public class EntrenamientoActivity extends AppCompatActivity {
         } else if (restante > 0) {
             estado.setText(R.string.descanso_pausa);
             pausa.setText(R.string.reanudar);
+        } else if (descanso.activo()) {
+            estado.setText(R.string.descanso_listo);
+            pausa.setText(R.string.iniciar);
         } else {
             estado.setText(segundos == 0 ? getString(R.string.descanso_desactivado)
                     : getString(R.string.descanso_configurado, formatoTiempo(segundos)));
@@ -766,21 +792,21 @@ public class EntrenamientoActivity extends AppCompatActivity {
         }
         pausa.setEnabled(restante > 0 || segundos > 0);
         findViewById(R.id.btnSaltar).setEnabled(restante > 0);
+        findViewById(R.id.btnMenosTiempo).setEnabled(restante > 0);
+        findViewById(R.id.habilitarAvisosDescanso).setVisibility(
+                AvisosDescanso.permitido(this) ? View.GONE : View.VISIBLE);
         pintarDescanso(restante);
-        if (!activo) return;
+        if (!activo || !visible) return;
         contador = new CountDownTimer(restante, 250) {
             @Override
             public void onTick(long ms) {
-                pintarDescanso(ms);
+                pintarDescanso(descanso.restante(ahora()));
             }
 
             @Override
             public void onFinish() {
-                descanso.saltar();
                 actualizarReloj();
-                estado.setText(R.string.descanso_listo);
                 Toast.makeText(EntrenamientoActivity.this, R.string.fin_descanso, Toast.LENGTH_LONG).show();
-                avisar();
             }
         };
         contador.start();
@@ -794,7 +820,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         acceso.setVisibility(restante > 0 && pantallas.getDisplayedChild() == DIRECTO ? View.VISIBLE : View.GONE);
     }
 
-    private void avisar() {
+    private void avisarFinSerie() {
         AudioManager audio = getSystemService(AudioManager.class);
         if (audio == null || audio.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) return;
         try {
@@ -802,8 +828,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
             tono.startTone(ToneGenerator.TONE_PROP_BEEP, 220);
             new android.os.Handler(getMainLooper()).postDelayed(tono::release, 300);
         } catch (RuntimeException error) {
-            // El aviso visual sigue disponible si el dispositivo no admite el tono.
-            android.util.Log.w("BeniMax", "No se pudo emitir el aviso", error);
+            android.util.Log.w("BeniMax", "No se pudo emitir el aviso de la serie", error);
         }
     }
 
@@ -893,7 +918,11 @@ public class EntrenamientoActivity extends AppCompatActivity {
                 .setMessage(sesion.registradas() == 0 && sesion.pendiente == null
                         ? R.string.sesion_confirmar_vacia : R.string.sesion_confirmar_salida)
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.sesion_salir, (dialogo, boton) -> { registro.retirar(); finish(); }).show();
+                .setPositiveButton(R.string.sesion_salir, (dialogo, boton) -> {
+                    registro.retirar();
+                    AvisosDescanso.cancelar(this, sesion.uid);
+                    finish();
+                }).show();
     }
 
     private void resumen() {
@@ -940,6 +969,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        visible = true;
         if (sesion == null || isFinishing()) return;
         if (!sesion.uid.equals(FirebaseAuth.getInstance().getUid())) {
             cerrarPorSesion();
@@ -967,6 +997,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
 
     @Override
     protected void onStop() {
+        visible = false;
         if (reproductor != null) reproductor.cerrar();
         if (contador != null) contador.cancel();
         if (tiempoEntrenando != null) tiempoEntrenando.stop();

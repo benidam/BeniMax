@@ -2,6 +2,7 @@ package com.abencar.benimax;
 
 import android.content.Context;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.util.AtomicFile;
 import android.util.Base64;
 import android.util.Log;
@@ -18,9 +19,11 @@ import java.nio.charset.StandardCharsets;
 final class BorradorEntreno {
     private final String uid;
     private final AtomicFile archivo;
+    private final Context app;
 
     BorradorEntreno(Context contexto, String uid) {
         this.uid = uid;
+        app = contexto.getApplicationContext();
         String clave = Base64.encodeToString(uid.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP | Base64.URL_SAFE);
         archivo = new AtomicFile(new File(contexto.getNoBackupFilesDir(), "entreno_" + clave));
     }
@@ -29,7 +32,7 @@ final class BorradorEntreno {
         try (ObjectInputStream entrada = new ObjectInputStream(archivo.openRead())) {
             Entrenamiento e = (Entrenamiento) entrada.readObject();
             if (!uid.equals(e.uid) || !uid.equals(e.plan.uid) || !e.rutinaId.equals(e.plan.id)) return null;
-            e.ajustarReloj(SystemClock.elapsedRealtime(), System.currentTimeMillis());
+            e.ajustarReloj(SystemClock.elapsedRealtime(), System.currentTimeMillis(), arranque());
             return e;
         } catch (FileNotFoundException vacio) {
             return null;
@@ -43,7 +46,7 @@ final class BorradorEntreno {
         if (!uid.equals(e.uid) || e.plan == null) return false;
         FileOutputStream salida = null;
         try {
-            e.guardarReloj(SystemClock.elapsedRealtime(), System.currentTimeMillis());
+            e.guardarReloj(SystemClock.elapsedRealtime(), System.currentTimeMillis(), arranque());
             salida = archivo.startWrite();
             ObjectOutputStream datos = new ObjectOutputStream(salida);
             datos.writeObject(e);
@@ -66,5 +69,9 @@ final class BorradorEntreno {
 
     void borrarDatosCuenta() {
         archivo.delete();
+    }
+
+    private int arranque() {
+        return Settings.Global.getInt(app.getContentResolver(), Settings.Global.BOOT_COUNT, -1) + 1;
     }
 }

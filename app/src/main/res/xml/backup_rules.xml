@@ -11,4 +11,5 @@
    <exclude domain="sharedpref" path="device.xml"/>
 -->
     <exclude domain="sharedpref" path="perfil.xml"/>
+    <exclude domain="sharedpref" path="aviso_descanso.xml"/>
 </full-backup-content>

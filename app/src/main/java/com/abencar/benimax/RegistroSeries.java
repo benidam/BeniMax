@@ -59,6 +59,7 @@ public class RegistroSeries extends ViewModel {
             return;
         }
         retirar();
+        AvisosDescanso.cancelar(contexto, sesion.uid);
         SincronizarSesiones.activar(contexto, sesion.uid);
         cierre.setValue(Cierre.GUARDADA_LOCAL);
     }

@@ -9,7 +9,22 @@
 <include layout="@layout/estado_operacion_cuenta" />
 <androidx.appcompat.widget.AppCompatButton android:id="@+id/privacidadConfig" style="@style/BotonFicha"
     android:text="@string/privacidad_titulo" android:textColor="@color/lima"/>
-<androidx.appcompat.widget.AppCompatButton android:id="@+id/notificacionesConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Permisos de notificaciones"/>
+<TextView android:id="@+id/tituloDescansoConfig" style="@style/BodyText"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="16dp" android:textColor="@color/lima" android:text="@string/descanso_ajustes"/>
+<com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/sonidoDescansoConfig" style="@style/BodyText"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+    android:text="@string/descanso_sonido"/>
+<com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/vibracionDescansoConfig" style="@style/BodyText"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+    android:text="@string/descanso_vibracion"/>
+<TextView android:id="@+id/estadoAvisosDescansoConfig" style="@style/BodyText"
+    android:layout_width="match_parent" android:layout_height="wrap_content"/>
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/notificacionesConfig" style="@style/Outline"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/descanso_ajustes_notificaciones"/>
+<androidx.appcompat.widget.AppCompatButton android:id="@+id/alarmaDescansoConfig" style="@style/Outline"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:visibility="gone" android:text="@string/descanso_activar_precision"/>
 <androidx.appcompat.widget.AppCompatButton android:id="@+id/importarConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Importar rutinas (JSON)"/>
 <androidx.appcompat.widget.AppCompatButton android:id="@+id/instagramConfig" style="@style/Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Instagram · @benimax.app"/>
 <androidx.appcompat.widget.AppCompatButton android:id="@+id/salirConfig" style="@style/Action" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cerrar sesión"/>

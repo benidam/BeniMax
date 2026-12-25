@@ -1,4 +1,10 @@
 <data-extraction-rules>
-    <cloud-backup><exclude domain="sharedpref" path="perfil.xml"/></cloud-backup>
-    <device-transfer><exclude domain="sharedpref" path="perfil.xml"/></device-transfer>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="perfil.xml"/>
+        <exclude domain="sharedpref" path="aviso_descanso.xml"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="perfil.xml"/>
+        <exclude domain="sharedpref" path="aviso_descanso.xml"/>
+    </device-transfer>
 </data-extraction-rules>

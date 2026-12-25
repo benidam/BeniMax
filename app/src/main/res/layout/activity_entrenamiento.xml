@@ -258,6 +258,19 @@
                     android:textSize="15sp"
                     android:layout_marginStart="8dp"/>
                 <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnMenosTiempo"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    style="@style/Outline"
+                    android:text="@string/descanso_menos_tiempo"
+                    android:contentDescription="@string/descanso_restar_accesible"
+                    android:minWidth="0dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:textSize="15sp"
+                    android:layout_marginStart="8dp"/>
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnSaltar"
                     android:layout_width="0dp"
                     android:layout_weight="1"
@@ -270,6 +283,13 @@
                     android:textSize="15sp"
                     android:layout_marginStart="8dp"/>
             </LinearLayout>
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/habilitarAvisosDescanso"
+                style="@style/Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/descanso_configurar_avisos"
+                android:visibility="gone"/>
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"

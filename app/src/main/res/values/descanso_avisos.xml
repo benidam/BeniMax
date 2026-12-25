@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="descanso_ajustes">Avisos de descanso</string>
+    <string name="descanso_sonido">Sonido al terminar</string>
+    <string name="descanso_vibracion">Vibración al terminar</string>
+    <string name="descanso_ajustes_notificaciones">Permisos de notificaciones</string>
+    <string name="descanso_configurar_avisos">Configurar avisos de descanso</string>
+    <string name="descanso_activar_precision">Permitir alarmas precisas</string>
+    <string name="descanso_permiso_denegado">Android tiene las notificaciones desactivadas. Puedes ver el tiempo restante en el entrenamiento.</string>
+    <string name="descanso_permiso_activo">Los avisos respetan el sonido, la vibración y No molestar del sistema.</string>
+    <string name="descanso_permiso_aproximado">Android puede retrasar el aviso con la pantalla bloqueada. Puedes permitir alarmas precisas para reducir el retraso.</string>
+    <string name="descanso_alarma_no_disponible">Este dispositivo no ofrece un ajuste para alarmas precisas.</string>
+    <string name="descanso_aviso_activo">Descanso en curso</string>
+    <string name="descanso_volver_entreno">Toca para volver al entrenamiento</string>
+    <string name="descanso_canal_ambos">Fin de descanso con sonido y vibración</string>
+    <string name="descanso_canal_sonido">Fin de descanso con sonido</string>
+    <string name="descanso_canal_vibracion">Fin de descanso con vibración</string>
+    <string name="descanso_canal_silencio">Fin de descanso en silencio</string>
+    <string name="descanso_menos_tiempo">−30 s</string>
+    <string name="descanso_restar_accesible">Quitar 30 segundos</string>
+</resources>
