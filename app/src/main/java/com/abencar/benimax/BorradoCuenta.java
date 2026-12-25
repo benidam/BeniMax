@@ -71,7 +71,8 @@ final class BorradoCuenta {
         // deleteSharedPreferences puede devolver false si no había un archivo del plan.
         if (!borradoPlan) borradoPlan = contexto.getSharedPreferences("plan_" + uid, Context.MODE_PRIVATE)
                 .edit().clear().commit();
-        boolean borradoLocal = borradoPerfil && borradoPlan;
+        boolean borradoCola = new ColaSesiones(contexto, uid).borrarCuenta();
+        boolean borradoLocal = borradoPerfil && borradoPlan && borradoCola;
         new BorradorEntreno(contexto, uid).borrarDatosCuenta();
         FotoPerfil.archivo(contexto, uid).delete();
         FirebaseFirestore db = FirebaseFirestore.getInstance();

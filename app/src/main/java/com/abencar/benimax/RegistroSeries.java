@@ -1,5 +1,6 @@
 package com.abencar.benimax;
 
+import android.content.Context;
 import android.os.SystemClock;
 
 import androidx.lifecycle.MutableLiveData;
@@ -9,7 +10,6 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.FirebaseFirestoreException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,41 +44,23 @@ public class RegistroSeries extends ViewModel {
                 });
     }
     final MutableLiveData<Boolean> resultado = new MutableLiveData<>();
-    enum Cierre { ENVIANDO, GUARDADA, PERMISO, ERROR, CONFLICTO }
+    enum Cierre { GUARDADA_LOCAL, ERROR }
     final MutableLiveData<Cierre> cierre = new MutableLiveData<>();
 
-    void finalizar(String nombre) {
+    void finalizar(Context contexto, String nombre) {
         Entrenamiento sesion = entrenamiento;
-        if (cierre.getValue() == Cierre.ENVIANDO || cierre.getValue() == Cierre.GUARDADA
-                || !sesion.cerrar(SystemClock.elapsedRealtime())) return;
-        if (!sesion.uid.equals(FirebaseAuth.getInstance().getUid())) {
-            cierre.setValue(Cierre.PERMISO);
+        if (terminado || !sesion.uid.equals(FirebaseAuth.getInstance().getUid())) return;
+        long finAnterior = sesion.fechaFin;
+        if (!sesion.cerrar(SystemClock.elapsedRealtime())) return;
+        ColaSesiones cola = new ColaSesiones(contexto, sesion.uid);
+        if (!cola.guardar(new SesionPendiente(sesion, nombre))) {
+            sesion.fechaFin = finAnterior;
+            cierre.setValue(Cierre.ERROR);
             return;
         }
-        if (!persistir()) { cierre.setValue(Cierre.ERROR); return; }
-        cierre.setValue(Cierre.ENVIANDO);
-        Map<String, Object> datos = SesionGuardada.documento(sesion, nombre);
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-        DocumentReference destino = db.collection("usuarios").document(sesion.uid)
-                .collection("sesiones").document(sesion.id);
-        // Si se perdió la respuesta anterior, comprobar el mismo ID sin sobrescribirlo.
-        db.runTransaction(transaccion -> {
-            DocumentSnapshot anterior = transaccion.get(destino);
-            if (anterior.exists()) return datos.equals(anterior.getData());
-            transaccion.set(destino, datos);
-            return true;
-        }).addOnCompleteListener(tarea -> {
-            if (tarea.isSuccessful()) {
-                if (tarea.getResult()) retirar();
-                cierre.setValue(tarea.getResult() ? Cierre.GUARDADA : Cierre.CONFLICTO);
-                return;
-            }
-            Exception error = tarea.getException();
-            boolean denegado = error instanceof FirebaseFirestoreException
-                    && ((FirebaseFirestoreException) error).getCode()
-                    == FirebaseFirestoreException.Code.PERMISSION_DENIED;
-            cierre.setValue(denegado ? Cierre.PERMISO : Cierre.ERROR);
-        });
+        retirar();
+        SincronizarSesiones.activar(contexto, sesion.uid);
+        cierre.setValue(Cierre.GUARDADA_LOCAL);
     }
 
     boolean guardarEnBorrador() {

@@ -6,7 +6,6 @@ import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FieldPath;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
@@ -60,10 +59,10 @@ final class RutinasUsuario {
     }
 
     Task<Rutina> paraEntrenar(String id) {
-        // Comprobar el estado real al pulsar Iniciar. La consulta por ID funciona con el list anterior.
-        return rutinas.whereEqualTo(FieldPath.documentId(), id).get(Source.SERVER).onSuccessTask(datos -> {
-            if (datos.isEmpty() || datos.getMetadata().hasPendingWrites()) return Tasks.forResult(null);
-            return Tasks.forResult(Rutina.leer(uid, id, datos.getDocuments().get(0).getData()));
+        // El servidor decide cuando responde. Sin red, se usa la última versión confirmada en caché.
+        return rutinas.document(id).get(Source.DEFAULT).onSuccessTask(doc -> {
+            if (!doc.exists() || doc.getMetadata().hasPendingWrites()) return Tasks.forResult(null);
+            return Tasks.forResult(Rutina.leer(uid, id, doc.getData()));
         });
     }
 

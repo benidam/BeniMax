@@ -26,6 +26,7 @@ public class HistorialSesiones extends ViewModel {
     }
 
     private long desde, hasta;
+    private int lectura;
 
     void semana(Semana semana) {
         if (Integer.valueOf(R.string.historial_cargando).equals(mensaje.getValue())) return;
@@ -41,6 +42,13 @@ public class HistorialSesiones extends ViewModel {
         siguientePagina();
     }
 
+    void recargar() {
+        if (!esTitular()) return;
+        limpiar();
+        mensaje.setValue(R.string.historial_cargando);
+        siguientePagina();
+    }
+
     private void siguientePagina() {
         Query consulta = FirebaseFirestore.getInstance().collection("usuarios").document(uid)
                 .collection("sesiones").orderBy("finMs", Query.Direction.DESCENDING).limit(PAGINA + 1);
@@ -48,8 +56,9 @@ public class HistorialSesiones extends ViewModel {
                 .whereLessThan("finMs", hasta);
         // El cursor conserva el orden incluso si dos sesiones terminan en el mismo milisegundo.
         if (cursor != null) consulta = consulta.startAfter(cursor);
+        int turno = ++lectura;
         consulta.get(Source.SERVER).addOnCompleteListener(tarea -> {
-            if (!esTitular()) return;
+            if (!esTitular() || turno != lectura) return;
             if (!tarea.isSuccessful()) {
                 Exception error = tarea.getException();
                 boolean denegado = error instanceof FirebaseFirestoreException

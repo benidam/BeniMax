@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class EntrenamientoActivity extends AppCompatActivity {
-    private static final String ESTADO = "entrenamiento";
+    private static final String ID_ESTADO = "idEntrenamiento";
     private static final String EN_RESUMEN = "enResumen";
     private static final String EN_OPCIONES = "enOpciones";
     private static final int DIRECTO = 0;
@@ -72,7 +72,11 @@ public class EntrenamientoActivity extends AppCompatActivity {
         if (registro.entrenamiento == null) {
             Entrenamiento anterior = registro.archivo.leer();
             String solicitado = getIntent().getStringExtra("retomar");
-            if (estado != null && anterior == null) anterior = (Entrenamiento) estado.getSerializable(ESTADO);
+            if (estado != null && estado.getString(ID_ESTADO) != null) solicitado = estado.getString(ID_ESTADO);
+            if (anterior != null && new ColaSesiones(this, uid).contiene(anterior.id)) {
+                registro.archivo.retirar(anterior.id);
+                anterior = null;
+            }
             if (solicitado != null && (anterior == null || !solicitado.equals(anterior.id))) {
                 finish();
                 return;
@@ -93,6 +97,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.pantallas_entrenamiento);
+        new AvisoSincronizacion(this, findViewById(R.id.sincronizacionEntreno), uid);
         pantallas = findViewById(R.id.pantallasEntreno);
         nombreRutina = plan.nombre;
         if (nombreRutina.trim().isEmpty()) nombreRutina = getString(R.string.rutina_sin_nombre);
@@ -175,7 +180,7 @@ public class EntrenamientoActivity extends AppCompatActivity {
         findViewById(R.id.btnFinalizar).setOnClickListener(v -> resumen());
         findViewById(R.id.btnContinuarEntreno).setOnClickListener(v -> continuar());
         findViewById(R.id.btnCerrarEntreno).setOnClickListener(v -> {
-            if (sesion.pendiente == null && sesion.registradas() > 0) registro.finalizar(nombreRutina);
+            if (sesion.pendiente == null && sesion.registradas() > 0) registro.finalizar(this, nombreRutina);
         });
         findViewById(R.id.guardarSalida).setOnClickListener(v -> {
             if (persistir()) finish();
@@ -872,29 +877,17 @@ public class EntrenamientoActivity extends AppCompatActivity {
 
     private void mostrarCierre(RegistroSeries.Cierre estado) {
         actualizarTiempoEntrenando();
-        if (estado == RegistroSeries.Cierre.GUARDADA) {
-            Toast.makeText(this, R.string.sesion_guardada, Toast.LENGTH_SHORT).show();
+        if (estado == RegistroSeries.Cierre.GUARDADA_LOCAL) {
+            Toast.makeText(this, R.string.sesion_guardada_local, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
         actualizarReloj();
         actualizarResumen();
-        boolean enviando = estado == RegistroSeries.Cierre.ENVIANDO;
-        findViewById(R.id.guardarSalida).setEnabled(!enviando);
-        int aviso = R.string.sesion_error;
-        if (enviando) aviso = R.string.sesion_enviando;
-        if (estado == RegistroSeries.Cierre.PERMISO) aviso = R.string.sesion_permiso;
-        if (estado == RegistroSeries.Cierre.CONFLICTO) aviso = R.string.sesion_conflicto;
-        texto(R.id.avisoResumen, getString(aviso));
-        Button cerrar = findViewById(R.id.btnCerrarEntreno);
-        cerrar.setEnabled(!enviando && estado != RegistroSeries.Cierre.CONFLICTO);
-        cerrar.setText(enviando ? R.string.sesion_enviando : R.string.sesion_reintentar);
-        findViewById(R.id.btnContinuarEntreno).setVisibility(View.GONE);
-        findViewById(R.id.btnSalirSinHistorial).setVisibility(enviando ? View.GONE : View.VISIBLE);
+        texto(R.id.avisoResumen, getString(R.string.sesion_error_local));
     }
 
     private void confirmarSalida() {
-        if (registro.cierre.getValue() == RegistroSeries.Cierre.ENVIANDO) return;
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.sesion_salir)
                 .setMessage(sesion.registradas() == 0 && sesion.pendiente == null
@@ -936,8 +929,8 @@ public class EntrenamientoActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(Bundle estado) {
         if (peso != null) {
-            guardarBorrador();
-            estado.putSerializable(ESTADO, sesion);
+            persistir();
+            estado.putString(ID_ESTADO, sesion.id);
             estado.putBoolean(EN_RESUMEN, pantallas.getDisplayedChild() == RESUMEN);
             estado.putBoolean(EN_OPCIONES, pantallas.getDisplayedChild() == OPCIONES);
         }

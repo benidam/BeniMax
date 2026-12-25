@@ -23,6 +23,7 @@ public class MainActivity extends AppCompatActivity {
     private ListenerRegistration escuchaRutinas;
     private HistorialSesiones historial;
     private int consulta;
+    private boolean indicadorInicializado;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +45,10 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
+        if (!indicadorInicializado) {
+            new AvisoSincronizacion(this, findViewById(R.id.sincronizacionInicio), usuario.getUid());
+            indicadorInicializado = true;
+        }
 
         TextView saludo = findViewById(R.id.tvSaludo);
         String nombre = usuario.getDisplayName();
@@ -55,12 +60,14 @@ public class MainActivity extends AppCompatActivity {
         TextView hoy = findViewById(R.id.hoyPlan);
         hoy.setText(PlanActivity.tituloHoy(PlanActivity.hoy(this, usuario.getUid()), null));
         Entrenamiento pendiente = new BorradorEntreno(this, usuario.getUid()).leer();
+        if (pendiente != null && new ColaSesiones(this, usuario.getUid()).contiene(pendiente.id)) pendiente = null;
         android.widget.Button retomar = findViewById(R.id.retomar);
         retomar.setVisibility(pendiente == null ? View.GONE : View.VISIBLE);
         if (pendiente != null) {
+            Entrenamiento borrador = pendiente;
             retomar.setText(getString(R.string.continuar_sesion) + " · " + pendiente.plan.nombre);
             retomar.setOnClickListener(v -> startActivity(new Intent(this, EntrenamientoActivity.class)
-                    .putExtra(Rutina.EXTRA, pendiente.plan).putExtra("retomar", pendiente.id)));
+                    .putExtra(Rutina.EXTRA, borrador.plan).putExtra("retomar", borrador.id)));
         }
         if (!historial.esTitular()) { finish(); return; }
         historial.semana(new Semana(System.currentTimeMillis()));

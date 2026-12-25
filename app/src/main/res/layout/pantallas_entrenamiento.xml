@@ -51,6 +51,11 @@
         android:textColor="@color/lima"
         android:visibility="gone" />
 
+    <TextView android:id="@+id/sincronizacionEntreno" style="@style/BodyText"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:textSize="13sp" android:visibility="gone" />
+
     <ViewFlipper
         android:id="@+id/pantallasEntreno"
         android:layout_width="match_parent"

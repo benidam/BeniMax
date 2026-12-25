@@ -56,7 +56,7 @@
     <string name="rutinas_cargando">Cargando tus rutinas…</string>
     <string name="rutinas_sincronizando">Sincronizando tus rutinas…</string>
     <string name="rutinas_sin_conexion">Pendiente de conexión para actualizar tus rutinas.</string>
-    <string name="rutinas_cache">Mostrando las rutinas disponibles en este dispositivo.</string>
+    <string name="rutinas_cache">Rutinas guardadas en este dispositivo. Puedes entrenar. Para editar o archivar una rutina existente, conéctate.</string>
     <string name="rutinas_error">No se han podido cargar tus rutinas.</string>
     <string name="rutinas_vacio">No tienes rutinas activas. Crea una desde el inicio o recupera una de las archivadas.</string>
     <string name="rutina_sin_nombre">Rutina sin nombre</string>

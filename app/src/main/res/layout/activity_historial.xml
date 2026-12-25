@@ -31,6 +31,23 @@
                 android:text="@string/historial" />
         </LinearLayout>
 
+        <TextView android:id="@+id/sincronizacionHistorial" style="@style/BodyText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/panelPendientesHistorial"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginTop="16dp" android:visibility="gone">
+            <TextView style="@style/PanelTitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" android:text="@string/sesiones_guardadas_dispositivo" />
+            <LinearLayout android:id="@+id/filasPendientesHistorial"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/reintentarSesionesPendientes"
+                style="@style/BotonFicha" android:text="@string/sesiones_reintentar" />
+        </LinearLayout>
+
         <LinearLayout
             android:id="@+id/resumenSemanal"
             style="@style/Panel"

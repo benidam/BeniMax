@@ -26,7 +26,7 @@
     <string name="rutina_permiso">Firestore ha denegado el guardado. Revisa los permisos de rutinas.</string>
     <string name="rutina_error_guardar">No se ha podido confirmar el cambio. Comprueba la conexión y vuelve a intentarlo.</string>
     <string name="rutina_conflicto">La rutina ha cambiado. Vuelve a abrirla para consultar su versión actual.</string>
-    <string name="rutina_comprobar_error">Hace falta conexión y permiso de lectura para confirmar que la rutina sigue activa.</string>
+    <string name="rutina_comprobar_error">La rutina cambió o no está disponible en este dispositivo. Vuelve a abrir la lista y, si aún no se ha descargado, conéctate.</string>
     <string name="rutina_numero">%1$d. %2$s</string>
     <string name="rutina_subir">Subir posición</string>
     <string name="rutina_bajar">Bajar posición</string>

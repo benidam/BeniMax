@@ -28,6 +28,7 @@ public class HistorialActivity extends AppCompatActivity {
     private LinearLayout filas;
     private Button accion;
     private AlertDialog dialogo;
+    private ColaSesiones cola;
     private final FirebaseAuth.AuthStateListener cambioCuenta = auth -> comprobarCuenta();
 
     @Override
@@ -36,12 +37,24 @@ public class HistorialActivity extends AppCompatActivity {
         setContentView(R.layout.activity_historial);
         historial = new ViewModelProvider(this).get(HistorialSesiones.class);
         if (!comprobarCuenta()) return;
+        String uid = FirebaseAuth.getInstance().getUid();
+        cola = new ColaSesiones(this, uid);
+        new AvisoSincronizacion(this, findViewById(R.id.sincronizacionHistorial), uid);
+        findViewById(R.id.reintentarSesionesPendientes).setOnClickListener(v -> SincronizarSesiones.reintentar(this, uid));
         filas = findViewById(R.id.filasHistorial);
         accion = findViewById(R.id.accionHistorial);
         accion.setOnClickListener(v -> historial.cargar());
         findViewById(R.id.volverHistorial).setOnClickListener(v -> finish());
         findViewById(R.id.btnCargas).setOnClickListener(v -> elegirEjercicio());
         historial.mensaje.observe(this, this::mostrar);
+        ColaSesiones.cambios().observe(this, cambio -> {
+            if (!uid.equals(cambio.uid) || !historial.esTitular()) return;
+            mostrarPendientes();
+            if (cambio.confirmado) {
+                filas.removeAllViews();
+                historial.recargar();
+            }
+        });
         if (historial.mensaje.getValue() == null) historial.cargar();
     }
 
@@ -56,6 +69,7 @@ public class HistorialActivity extends AppCompatActivity {
         accion.setVisibility(error || (mensaje == 0 && historial.hayMas) ? View.VISIBLE : View.GONE);
         if (historial.sesiones.isEmpty()) filas.removeAllViews();
         for (int i = filas.getChildCount(); i < historial.sesiones.size(); i++) agregarFila(i);
+        mostrarPendientes();
         mostrarSemana();
     }
 
@@ -88,17 +102,20 @@ public class HistorialActivity extends AppCompatActivity {
     }
 
     private void detalle(int posicion) {
-        SesionGuardada sesion = historial.sesiones.get(posicion);
+        detalle(historial.sesiones.get(posicion), posicion);
+    }
+
+    private void detalle(SesionGuardada sesion, int posicion) {
         StringBuilder texto = new StringBuilder(getString(R.string.historial_detalle,
                 fecha.format(new Date(sesion.inicio)), fecha.format(new Date(sesion.fin)),
                 duracion(sesion.duracion), sesion.series.size(), numero.format(sesion.volumen)));
-        SesionGuardada anterior = Estadisticas.anterior(historial.sesiones, posicion);
+        SesionGuardada anterior = posicion < 0 ? null : Estadisticas.anterior(historial.sesiones, posicion);
         if (anterior != null) {
             double diferencia = sesion.volumen - anterior.volumen;
             texto.append(getString(R.string.historial_comparacion, fecha.format(new Date(anterior.fin)),
                     sesion.series.size() - anterior.series.size(),
                     (diferencia > 0 ? "+" : "") + numero.format(diferencia)));
-        } else {
+        } else if (posicion >= 0) {
             texto.append(getString(historial.hayMas ? R.string.historial_falta_anterior
                     : R.string.historial_sin_anterior));
         }
@@ -124,6 +141,29 @@ public class HistorialActivity extends AppCompatActivity {
         }
         if (n > 0) new TarjetaRutina(panel,ultimoNombre,texto.toString().trim(),null);
         dialogo = new MaterialAlertDialogBuilder(this).setTitle(sesion.nombre).setView(scroll).setPositiveButton(android.R.string.ok,null).show();
+    }
+
+    private void mostrarPendientes() {
+        if (!historial.esTitular() || cola == null) return;
+        LinearLayout locales = findViewById(R.id.filasPendientesHistorial);
+        locales.removeAllViews();
+        boolean reintentar = false;
+        for (SesionPendiente entrada : cola.listar()) {
+            SesionGuardada sesion = entrada.detalle();
+            if (entrada.estado == SesionPendiente.Estado.PENDIENTE
+                    && historial.sesiones.stream().anyMatch(remota -> remota.id.equals(sesion.id))) continue;
+            int estado;
+            switch (entrada.estado) {
+                case PERMISO: estado = R.string.sesion_pendiente_permiso; reintentar = true; break;
+                case CONFLICTO: estado = R.string.sesion_pendiente_conflicto; break;
+                case RECHAZADA: estado = R.string.sesion_pendiente_rechazada; break;
+                default: estado = R.string.sesion_pendiente_red; reintentar = true; break;
+            }
+            String subtitulo = fecha.format(new Date(sesion.fin)) + "\n" + getString(estado);
+            new TarjetaRutina(locales, sesion.nombre, subtitulo, () -> detalle(sesion, -1));
+        }
+        findViewById(R.id.panelPendientesHistorial).setVisibility(locales.getChildCount() == 0 ? View.GONE : View.VISIBLE);
+        findViewById(R.id.reintentarSesionesPendientes).setVisibility(reintentar ? View.VISIBLE : View.GONE);
     }
 
     private void elegirEjercicio() {
@@ -176,6 +216,7 @@ public class HistorialActivity extends AppCompatActivity {
         if (comprobarCuenta()) {
             FirebaseAuth.getInstance().addAuthStateListener(cambioCuenta);
             mostrarSemana();
+            mostrarPendientes();
         }
     }
 

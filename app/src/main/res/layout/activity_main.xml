@@ -89,6 +89,9 @@
 
                 <androidx.appcompat.widget.AppCompatButton android:id="@+id/abrirPlan"
                     style="@style/BotonFicha" android:text="@string/planificador" />
+                <TextView android:id="@+id/sincronizacionInicio" style="@style/BodyText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:visibility="gone" />
                 <androidx.appcompat.widget.AppCompatButton android:id="@+id/retomar"
                     style="@style/BotonFicha" android:visibility="gone" android:textColor="@color/lima"
                     android:text="@string/continuar_sesion" />

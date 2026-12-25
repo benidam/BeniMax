@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="entreno_sin_conexion">Sin conexión</string>
+    <string name="sincronizacion_conexion_y_pendientes">%1$s · %2$s</string>
+    <plurals name="sesiones_por_sincronizar">
+        <item quantity="one">%d sesión sin confirmar</item>
+        <item quantity="other">%d sesiones sin confirmar</item>
+    </plurals>
+    <string name="sesion_guardada_local">Entrenamiento guardado en el dispositivo. Se sincronizará al recuperar la conexión.</string>
+    <string name="sesion_error_local">No se pudo guardar localmente. Libera espacio y vuelve a intentarlo. El borrador sigue disponible.</string>
+    <string name="sesiones_guardadas_dispositivo">Guardadas en el dispositivo</string>
+    <string name="sesiones_reintentar">Reintentar sincronización</string>
+    <string name="sesion_pendiente_red">Pendiente de confirmación de Firebase</string>
+    <string name="sesion_pendiente_permiso">Firebase no autorizó el envío. El entrenamiento sigue guardado aquí.</string>
+    <string name="sesion_pendiente_conflicto">El historial remoto ya contiene otra versión. Se conservó esta copia local.</string>
+    <string name="sesion_pendiente_rechazada">Firebase rechazó los datos de esta sesión. Se conservó esta copia local.</string>
+</resources>

@@ -57,9 +57,11 @@ final class BorradorEntreno {
         }
     }
 
-    void retirar(String id) {
+    boolean retirar(String id) {
         Entrenamiento anterior = leer();
-        if (anterior != null && id.equals(anterior.id)) archivo.delete();
+        if (anterior == null || !id.equals(anterior.id)) return true;
+        archivo.delete();
+        return !archivo.getBaseFile().exists() && !new File(archivo.getBaseFile() + ".bak").exists();
     }
 
     void borrarDatosCuenta() {
